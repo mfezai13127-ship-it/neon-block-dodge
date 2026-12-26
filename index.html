@@ -698,6 +698,34 @@
         });
       }catch(e){}
     },1200);
+    worlds.push(
+      {id:4,n:'W5: Solar Spire',req:5000,bg:'#2e1a05',grid:'rgba(251,191,36,.2)',obs:'#facc15',sp:2.2,rate:15,cm:6},
+      {id:5,n:'W6: Cryo Vault',req:10000,bg:'#082f49',grid:'rgba(56,189,248,.22)',obs:'#38bdf8',sp:2.45,rate:14,cm:8},
+      {id:6,n:'W7: Chrono Ruin',req:20000,bg:'#291d12',grid:'rgba(217,119,6,.2)',obs:'#d97706',sp:2.7,rate:13,cm:11},
+      {id:7,n:'W8: Bio Overgrowth',req:40000,bg:'#042f1e',grid:'rgba(16,185,129,.22)',obs:'#10b981',sp:3.0,rate:12,cm:15}
+    );
+    const gamerCss=document.createElement('style');
+    gamerCss.textContent='#mScr{background:radial-gradient(circle at top,#3b0764,#020617 75%)!important}#mScr .box{background:rgba(15,23,42,.88)!important;border:2px solid #38bdf8;box-shadow:0 0 18px rgba(56,189,248,.3)}#ti{font-size:32px;background:linear-gradient(90deg,#f472b6,#38bdf8,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 12px rgba(56,189,248,.8))}';
+    document.head.appendChild(gamerCss);
+    setInterval(()=>{if(run&&!paused&&combo>=5){ctx.save();ctx.strokeStyle=combo>=15?'#f472b6':'#38bdf8';ctx.lineWidth=8+Math.min(12,combo);ctx.strokeRect(4,4,952,532);ctx.restore();}},16);
+    drawUI();
+    const wImgs=['w1.jpg','w2.jpg','w3.jpg','w4.jpg','w5.jpg','w6.jpg','w7.jpg','w8.jpg'].map(s=>{const i=new Image();i.src=s;return i;});
+    const menuBgCss=document.createElement('style');
+    menuBgCss.textContent="#mScr{background:linear-gradient(rgba(2,6,23,.55),rgba(2,6,23,.78)),url('menu.jpg') center/cover no-repeat,radial-gradient(circle at top,#3b0764,#020617 75%)!important}";
+    document.head.appendChild(menuBgCss);
+    const oldFillRect=ctx.fillRect.bind(ctx);
+    ctx.fillRect=(x,y,w,h)=>{
+      if(x===0&&y===0&&w===960&&h===540&&run){
+        const im=wImgs[curW.id];
+        if(im&&im.complete&&im.naturalWidth>0){
+          ctx.drawImage(im,0,0,960,540);
+          ctx.fillStyle='rgba(2,6,23,0.35)';
+          oldFillRect(0,0,960,540);
+          return;
+        }
+      }
+      oldFillRect(x,y,w,h);
+    };
   </script>
 </body>
 </html>
