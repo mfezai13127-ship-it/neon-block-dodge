@@ -726,6 +726,107 @@
       }
       oldFillRect(x,y,w,h);
     };
+    const lobbyStyle=document.createElement('style');
+    lobbyStyle.textContent=`
+      #coopLobby{background:linear-gradient(rgba(2,6,23,.48),rgba(2,6,23,.72)),url('menu.jpg') center/cover no-repeat!important;justify-content:space-between;padding:14px 18px}
+      .lbTop{width:100%;display:flex;justify-content:space-between;align-items:center}
+      .lbGrp{background:rgba(15,23,42,.88);border:2px solid #38bdf8;border-radius:14px;padding:6px 14px;font-weight:900;font-size:13px;display:flex;align-items:center;gap:8px}
+      .lbMid{display:flex;align-items:center;justify-content:center;gap:70px;flex:1}
+      .invCircle{width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.16);border:3px solid rgba(255,255,255,.65);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;color:#fff;cursor:pointer;box-shadow:0 0 20px rgba(56,189,248,.4);transition:.15s}
+      .invCircle:hover{transform:scale(1.08);background:rgba(56,189,248,.35)}
+      .lbBot{width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+      .lbBarWrap{flex:1;max-width:440px;margin:0 auto;cursor:pointer}
+      .lbBarHint{text-align:center;font-size:11px;font-weight:900;text-shadow:0 1px 3px #000;margin-bottom:3px}
+      .lbMiniBar{background:rgba(15,23,42,.82);border:2px solid rgba(255,255,255,.25);border-radius:10px;padding:7px 12px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800}
+      #bigChatBox{position:absolute;top:46px;left:14px;width:430px;max-width:92vw;height:330px;background:rgba(15,23,42,.92);border:2px solid #475569;border-radius:14px;display:flex;flex-direction:column;padding:8px;z-index:120;backdrop-filter:blur(6px)}
+      .bcRow{display:flex;align-items:center;gap:8px;background:rgba(30,41,59,.75);padding:5px 8px;border-radius:8px;margin-bottom:4px;font-size:12px}
+      .bcAva{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:11px;color:#fff;flex-shrink:0}
+    `;
+    document.head.appendChild(lobbyStyle);
+    const coopScr=document.createElement('div');coopScr.id='coopLobby';coopScr.className='scr hide';coopScr.style.zIndex='88';
+    document.getElementById('wrap').appendChild(coopScr);
+    let chatScope='monde',bigChatOpen=false,mutedUsers={},lobbySeenChat=globalChat.length;
+    function openCoopLobby(){
+      mScr.classList.add('hide');pScr.classList.add('hide');coopScr.classList.remove('hide');
+      renderCoopLobby();
+    }
+    function closeCoopLobby(){coopScr.classList.add('hide');bigChatOpen=false;mScr.classList.remove('hide');drawUI();}
+    window.sendLobbyChat=async()=>{
+      const inp=document.getElementById('bcInp'),txt=inp?inp.value.trim():'';
+      if(!txt)return;
+      const msg={u:st.name,full:fullTag(),adm:st.cre||st.adm,scope:chatScope,grp:curDuoId||st.uid,txt:txt.slice(0,90)};
+      globalChat.push(msg);lobbySeenChat=globalChat.length;lastChatSeen=globalChat.length;inp.value='';
+      if(hasDB())try{await fetch(DB_URL.replace(/\/$/,'')+'/gchat.json',{method:'POST',body:JSON.stringify(msg)});}catch(e){}
+      renderCoopLobby();
+    };
+    function renderCoopLobby(){
+      if(coopScr.classList.contains('hide'))return;
+      const au=auras.find(x=>x.id===st.au)||auras[0];
+      const petsRow=st.petBag.filter(x=>st.eqPets.includes(x.uid)).slice(0,4).map(inst=>{const po=allPets.find(z=>z.id===inst.pid);return po?po.ico:'';}).join(' ');
+      const visMsgs=globalChat.filter(m=>!mutedUsers[m.u]&&(chatScope==='monde'||m.grp===(curDuoId||st.uid)));
+      const lastM=visMsgs[visMsgs.length-1],hasNew=globalChat.length>lobbySeenChat;
+      const colsAva=['#ef4444','#3b82f6','#22c55e','#a855f7','#f59e0b','#ec4899'];
+      const chatModal=bigChatOpen?`<div id="bigChatBox">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:12px;font-weight:800">
+          <span>Signaler / Couper le son 🚫</span>
+          <div style="display:flex;gap:4px">
+            <button class="it ${chatScope==='monde'?'on':''}" onclick="chatScope='monde';renderCoopLobby()">Monde</button>
+            <button class="it ${chatScope==='serveur'?'on':''}" onclick="chatScope='serveur';renderCoopLobby()">Serveur</button>
+            <button class="closeX" style="padding:2px 8px;font-size:12px" onclick="bigChatOpen=false;renderCoopLobby()">✖</button>
+          </div>
+        </div>
+        <div style="flex:1;overflow-y:auto" id="bcList">${visMsgs.map((m,i)=>{
+          const nm=(m.u||'Joueur').replace(/\[.*?\]/g,'').trim()||'J';
+          const bg=colsAva[nm.charCodeAt(0)%colsAva.length];
+          return '<div class="bcRow"><div class="bcAva" style="background:'+bg+'">'+nm[0].toUpperCase()+'</div><div style="flex:1"><b style="color:'+bg+'">'+nm+':</b> '+m.txt+'</div><button style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:14px" title="Couper le son" onclick="mutedUsers[\''+m.u+'\']=1;renderCoopLobby()">🚫</button></div>';
+        }).join('')||'<div style="text-align:center;color:#94a3b8;margin-top:90px">Aucun message. Dis bonjour à tes potes !</div>'}</div>
+        <div style="display:flex;gap:6px;margin-top:6px"><input id="bcInp" placeholder="Entrez du texte ..." style="text-align:left;border-radius:16px;padding:7px 12px;margin:0;border-color:#64748b" onkeydown="if(event.key==='Enter')sendLobbyChat()"><button style="background:none;border:none;color:#fff;font-size:22px;cursor:pointer" onclick="sendLobbyChat()">➤</button></div>
+      </div>`:'';
+      coopScr.innerHTML=`${chatModal}
+        <div class="lbTop">
+          <button class="sbtn" onclick="closeCoopLobby()">⬅ MENU</button>
+          <div style="display:flex;gap:8px;align-items:center">
+            <div class="lbGrp">👥 GROUPE ${curDuoId?'2':'1'}/3</div>
+            <button class="sbtn" style="border-color:#38bdf8;color:#38bdf8;padding:6px 12px" onclick="openPhoneMenu()">📱 TEL [P]</button>
+          </div>
+        </div>
+        <div class="lbMid">
+          <div style="text-align:center"><div class="invCircle" onclick="inviteFriendCG()">+</div><div style="font-size:12px;font-weight:800;margin-top:4px">Inviter</div></div>
+          <div style="display:flex;flex-direction:column;align-items:center">
+            <div style="font-size:22px;margin-bottom:6px;min-height:26px">${petsRow}</div>
+            <div style="width:94px;height:94px;border-radius:50%;border:4px solid ${au.col};display:flex;align-items:center;justify-content:center;box-shadow:0 0 24px ${au.col}">
+              <div style="width:66px;height:66px;background:${st.col};box-shadow:0 0 18px ${st.col};border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:34px">${st.ico||''}</div>
+            </div>
+            <div style="margin-top:8px;background:rgba(15,23,42,.88);border:2px solid #fbbf24;border-radius:10px;padding:4px 12px;font-weight:900;font-size:13px">👑 ${st.name.toUpperCase()}</div>
+            <button class="btn ad" style="margin-top:8px;padding:7px 18px;font-size:13px" onclick="coopScr.classList.add('hide');go(false)">▶ LANCER LA PARTIE</button>
+          </div>
+          <div style="text-align:center"><div class="invCircle" onclick="inviteFriendCG()">+</div><div style="font-size:12px;font-weight:800;margin-top:4px">Inviter</div></div>
+        </div>
+        <div class="lbBot">
+          <div style="display:flex;gap:6px">
+            <button class="sbtn" onclick="coopScr.classList.add('hide');qScr.classList.remove('hide');renderQuests()">📋 Quêtes</button>
+            <button class="sbtn" onclick="closeCoopLobby()">🏆 Top</button>
+            <button class="sbtn" onclick="coopScr.classList.add('hide');cScr.classList.remove('hide');renderClan()">🛡️ ${st.clanTag||'Clan'}</button>
+            <button class="sbtn" onclick="coopScr.classList.add('hide');sScr.classList.remove('hide');setTab('pets',document.getElementById('tabPets'))">🛒 Boutique</button>
+          </div>
+          <div class="lbBarWrap" onclick="bigChatOpen=true;lobbySeenChat=globalChat.length;renderCoopLobby()">
+            <div class="lbBarHint">Appuyez sur <span style="color:#ef4444">[Entrée]</span> pour discuter</div>
+            <div class="lbMiniBar">
+              <div style="position:relative;font-size:20px">💬${hasNew?'<span class="dot" style="top:-3px;right:-4px;width:10px;height:10px"></span>':''}</div>
+              <div style="overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${lastM?'<span style="color:#f43f5e">'+lastM.u+':</span> '+lastM.txt:'<span style="color:#94a3b8">Clique ici pour discuter avec tes amis...</span>'}</div>
+            </div>
+          </div>
+        </div>`;
+      if(bigChatOpen){const l=document.getElementById('bcList'),i=document.getElementById('bcInp');if(l)l.scrollTop=l.scrollHeight;if(i)i.focus();}
+    }
+    const prevPhoneGoCoop=phoneGo;
+    phoneGo=app=>{if(app==='duo'){openCoopLobby();return;}prevPhoneGoCoop(app);};
+    window.addEventListener('keydown',e=>{
+      if(e.key==='Enter'&&!coopScr.classList.contains('hide')&&document.activeElement.tagName!=='INPUT'){
+        e.preventDefault();bigChatOpen=true;lobbySeenChat=globalChat.length;renderCoopLobby();
+      }
+    });
+    setInterval(()=>{if(!coopScr.classList.contains('hide')&&document.activeElement.id!=='bcInp')renderCoopLobby();},1500);
   </script>
 </body>
 </html>
