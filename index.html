@@ -1,6 +1,4 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
+<html lang="fr"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
   <title>Neon Block Dodge</title>
@@ -68,46 +66,46 @@
     .cDots{background:transparent;border:none;color:#fff;font-size:18px;font-weight:900;cursor:pointer}
     .hide{display:none!important}
   </style>
-</head>
+<style>@keyframes admRgb{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}#aScr{background:linear-gradient(120deg,#ef4444,#f59e0b,#22c55e,#06b6d4,#3b82f6,#a855f7,#ec4899,#ef4444)!important;background-size:300% 300%!important;animation:admRgb 6s ease infinite!important}#aScr .box{background:rgba(2,6,23,.86)!important}#mScr{background:linear-gradient(rgba(2,6,23,.55),rgba(2,6,23,.78)),url('menu.jpg') center/cover no-repeat,radial-gradient(circle at top,#3b0764,#020617 75%)!important}#mScr .box{background:rgba(15,23,42,.86)!important;border:2px solid #38bdf8}#ti{font-size:32px;background:linear-gradient(90deg,#f472b6,#38bdf8,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent}#coopLobby{background:linear-gradient(rgba(2,6,23,.48),rgba(2,6,23,.72)),url('menu.jpg') center/cover no-repeat!important;justify-content:space-between;padding:14px 18px}.lbTop,.lbBot{width:100%;display:flex;justify-content:space-between;align-items:center}.lbGrp{background:rgba(15,23,42,.88);border:2px solid #38bdf8;border-radius:14px;padding:6px 14px;font-weight:900;font-size:13px}.lbMid{display:flex;align-items:center;justify-content:center;gap:70px;flex:1}.invCircle{width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.16);border:3px solid rgba(255,255,255,.65);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;color:#fff;cursor:pointer}.lbBarWrap{flex:1;max-width:440px;margin:0 auto;cursor:pointer}.lbMiniBar{background:rgba(15,23,42,.82);border:2px solid rgba(255,255,255,.25);border-radius:10px;padding:7px 12px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800}#bigChatBox{position:absolute;top:46px;left:14px;width:430px;max-width:92vw;height:330px;background:rgba(15,23,42,.92);border:2px solid #475569;border-radius:14px;display:flex;flex-direction:column;padding:8px;z-index:120}.bcRow{display:flex;align-items:center;gap:8px;background:rgba(30,41,59,.75);padding:5px 8px;border-radius:8px;margin-bottom:4px;font-size:12px}.bcAva{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:11px;color:#fff;flex-shrink:0}</style></head>
 <body>
   <div id="wrap">
     <canvas id="c" width="960" height="540"></canvas>
     <div id="hud">
       <div>SCORE: <span id="sc" style="color:#38bdf8">0</span></div>
-      <div id="wHud" style="color:#22c55e">W1: NEON CITY</div>
-      <div id="evHud" style="color:#fbbf24">EVENT: NONE</div>
-      <div>RB: <span id="rbHud" style="color:#f472b6">0</span> | LVL: <span id="lvHud" style="color:#38bdf8">1</span></div>
-      <div>COINS: <span id="cn" style="color:#fbbf24">0</span></div>
-      <div>BEST: <span id="bs" style="color:#a855f7">0</span></div>
+      <div id="wHud" style="color: rgb(239, 68, 68);">W1: NEON CITY</div>
+      <div id="evHud" style="color:#fbbf24">YIN YANG 7x</div>
+      <div>RB: <span id="rbHud" style="color:#f472b6">32</span> | LVL: <span id="lvHud" style="color:#38bdf8">2Ud</span></div>
+      <div>COINS: <span id="cn" style="color:#fbbf24">78.61Ud</span></div>
+      <div>BEST: <span id="bs" style="color:#a855f7">205.40Qi</span></div>
       <div class="hbtns">
-        <button class="sbtn" id="phoneHudBtn" style="border-color:#38bdf8;color:#38bdf8">📱 [P]<span id="hudPhoneDot" class="dot hide"></span></button>
-        <button class="sbtn hide" id="admHudBtn" style="border-color:#ef4444;color:#ef4444">ADMIN</button>
+        <button class="sbtn" id="phoneHudBtn" style="border-color:#38bdf8;color:#38bdf8">📱 [P]<span id="hudPhoneDot" class="dot"></span></button>
+        <button class="sbtn" id="admHudBtn" style="border-color:#ef4444;color:#ef4444">ADMIN</button>
         <button class="sbtn" id="muteBtn">SOUND: ON</button>
       </div>
     </div>
     <div id="mScr" class="scr">
       <h1 id="ti">NEON BLOCK DODGE</h1>
-      <div class="sign" id="eventSign">⚡ EVENTS AUTO (5m/15m)</div>
+      <div class="sign" id="eventSign">⚡ EVENTS (1): Lava (x6)</div>
       <div class="cols">
         <div class="box">
-          <h3>PLAYER, MODES & WORLD</h3>
+          <h3>PLAYER, MODES &amp; WORLD</h3>
           <div>
             <input id="pName" maxlength="12" placeholder="Nickname">
-            <div class="grid" id="wGrid"></div>
-            <div class="grid" id="seasGrid"></div>
-            <div class="grid" id="ttGrid"></div>
+            <div class="grid" id="wGrid"><button class="it on" style="opacity:1" onclick="setW(0)">W1: Neon City</button><button class="it" style="opacity:1" onclick="setW(1)">W2: Magma Core</button><button class="it" style="opacity:1" onclick="setW(2)">W3: Toxic Lab</button><button class="it" style="opacity:1" onclick="setW(3)">W4: Void Realm</button><button class="it" style="opacity:1" onclick="setW(4)">W5: Solar Spire</button><button class="it" style="opacity:1" onclick="setW(5)">W6: Cryo Vault</button><button class="it" style="opacity:1" onclick="setW(6)">W7: Chrono Ruin</button><button class="it" style="opacity:1" onclick="setW(7)">W8: Bio Overgrowth</button></div>
+            <div class="grid" id="seasGrid"><button class="it on" style="opacity:1" onclick="pickSeason('xmas')">🎄 NOËL: ON</button><button class="it" style="opacity:0.45" onclick="pickSeason('halo')">🎃 HALLOWEEN: 🔒 INDISPO</button><button class="it" style="opacity:0.45" onclick="pickSeason('val')">❤️ ST-VALENTIN: 🔒 INDISPO</button><button class="it" style="opacity:0.45" onclick="pickSeason('sum')">🏝️ ÉTÉ: 🔒 INDISPO</button></div>
+            <div class="grid" id="ttGrid"><span style="font-size:10px;color:#fbbf24;font-weight:900;width:100%;text-align:center">⏱️ COURSE CONTRE LA MONTRE :</span><button class="it" style="border-color:#f59e0b" onclick="startTT('easy')">EASY</button><button class="it" style="border-color:#f59e0b" onclick="startTT('medium')">MEDIUM</button><button class="it" style="border-color:#f59e0b" onclick="startTT('hard')">HARD</button><button class="it" style="border-color:#f59e0b" onclick="startTT('impossible')">IMPOSSIBLE</button></div>
           </div>
           <div>
             <button class="btn" id="playBtn">PLAY</button>
             <div style="display:flex;gap:3px">
               <button class="btn" style="background:linear-gradient(90deg,#10b981,#059669);color:#fff" id="clanOpenBtn">🛡️ CLAN</button>
-              <button class="btn" style="background:linear-gradient(90deg,#06b6d4,#3b82f6);color:#fff" id="questOpenBtn">📋 QUÊTES<span id="qDot" class="dot hide"></span></button>
+              <button class="btn" style="background:linear-gradient(90deg,#06b6d4,#3b82f6);color:#fff" id="questOpenBtn">📋 QUÊTES<span id="qDot" class="dot"></span></button>
               <button class="btn" style="background:linear-gradient(90deg,#8b5cf6,#6366f1);color:#fff" id="idxOpenBtn">📖 INDEX<span id="idxMenuDot" class="dot hide"></span></button>
-              <button class="btn" style="background:linear-gradient(90deg,#2563eb,#38bdf8);color:#fff" id="menuPhoneBtn">📱 TEL<span id="menuPhoneDot" class="dot hide"></span></button>
+              <button class="btn" style="background:linear-gradient(90deg,#2563eb,#38bdf8);color:#fff" id="menuPhoneBtn">📱 TEL<span id="menuPhoneDot" class="dot"></span></button>
             </div>
-            <button class="btn" style="background:linear-gradient(90deg,#ec4899,#8b5cf6);color:#fff" id="rbBtn">🔄 REBIRTH (0/32)</button>
+            <button class="btn" style="background:linear-gradient(90deg,#ec4899,#8b5cf6);color:#fff" id="rbBtn">🔄 MAX REBIRTH (32/32 | x7.97Qi)</button>
             <button class="btn" style="background:linear-gradient(90deg,#f59e0b,#ef4444);color:#fff" id="bpBtn">🎖️ DODGE PASS (LVL 1-100)<span id="bpDot" class="dot hide"></span></button>
-            <button class="btn" style="background:linear-gradient(90deg,#fbbf24,#f59e0b)" id="shopBtn">🛒 SHOP, EGGS, FUSE & POTIONS</button>
+            <button class="btn" style="background:linear-gradient(90deg,#fbbf24,#f59e0b)" id="shopBtn">🛒 SHOP, EGGS, FUSE &amp; POTIONS</button>
           </div>
         </div>
         <div class="box">
@@ -118,15 +116,15 @@
             <button class="it" id="lb_rb" onclick="setLb('rb')">🔄 Rebirth</button>
             <button class="it" id="lb_lvl" onclick="setLb('lvl')">📘 Niveaux</button>
           </div>
-          <div id="rows"></div>
-          <div id="myRank">YOUR RANK: #--</div>
+          <div id="rows"><div class="row"><span>#1 [GOD] Nova</span><span>3.50K</span></div><div class="row"><span>#2 [PRO] Rex</span><span>3.34K</span></div><div class="row"><span>#3 [KING] Zara</span><span>3.19K</span></div><div class="row"><span>#4 [NEON] Kai</span><span>3.05K</span></div><div class="row"><span>#5 [VOID] Leo</span><span>2.91K</span></div><div class="row"><span>#6 Vex</span><span>2.78K</span></div><div class="row"><span>#7 [GOD] Lynx</span><span>2.65K</span></div><div class="row"><span>#8 [PRO] Axel</span><span>2.54K</span></div><div class="row"><span>#9 [KING] Sora</span><span>2.42K</span></div><div class="row"><span>#10 [NEON] Nyx</span><span>2.31K</span></div><div class="row"><span>#11 [VOID] Blaze</span><span>2.21K</span></div><div class="row"><span>#12 Echo</span><span>2.11K</span></div><div class="row"><span>#13 [GOD] Jett</span><span>2.01K</span></div><div class="row"><span>#14 [PRO] Kira</span><span>1.92K</span></div><div class="row"><span>#15 [KING] Zero</span><span>1.84K</span></div><div class="row"><span>#16 [NEON] Dash</span><span>1.75K</span></div><div class="row"><span>#17 [VOID] Flux</span><span>1.68K</span></div><div class="row"><span>#18 Raze</span><span>1.60K</span></div><div class="row"><span>#19 [GOD] Onyx</span><span>1.53K</span></div><div class="row"><span>#20 [PRO] Volt</span><span>1.46K</span></div><div class="row"><span>#21 [KING] Nova_21</span><span>1.39K</span></div><div class="row"><span>#22 [NEON] Rex_22</span><span>1.33K</span></div><div class="row"><span>#23 [VOID] Zara_23</span><span>1.27K</span></div><div class="row"><span>#24 Kai_24</span><span>1.21K</span></div><div class="row"><span>#25 [GOD] Leo_25</span><span>1.16K</span></div><div class="row"><span>#26 [PRO] Vex_26</span><span>1.11K</span></div><div class="row"><span>#27 [KING] Lynx_27</span><span>1.06K</span></div><div class="row"><span>#28 [NEON] Axel_28</span><span>1.01K</span></div><div class="row"><span>#29 [VOID] Sora_29</span><span>964</span></div><div class="row"><span>#30 Nyx_30</span><span>920</span></div><div class="row"><span>#31 [GOD] Blaze_31</span><span>879</span></div><div class="row"><span>#32 [PRO] Echo_32</span><span>839</span></div><div class="row"><span>#33 [KING] Jett_33</span><span>802</span></div><div class="row"><span>#34 [NEON] Kira_34</span><span>765</span></div><div class="row"><span>#35 [VOID] Zero_35</span><span>731</span></div><div class="row"><span>#36 Dash_36</span><span>698</span></div><div class="row"><span>#37 [GOD] Flux_37</span><span>667</span></div><div class="row"><span>#38 [PRO] Raze_38</span><span>637</span></div><div class="row"><span>#39 [KING] Onyx_39</span><span>608</span></div><div class="row"><span>#40 [NEON] Volt_40</span><span>581</span></div><div class="row"><span>#41 [VOID] Nova_41</span><span>554</span></div><div class="row"><span>#42 Rex_42</span><span>529</span></div><div class="row"><span>#43 [GOD] Zara_43</span><span>506</span></div><div class="row"><span>#44 [PRO] Kai_44</span><span>483</span></div><div class="row"><span>#45 [KING] Leo_45</span><span>461</span></div><div class="row"><span>#46 [NEON] Vex_46</span><span>440</span></div><div class="row"><span>#47 [VOID] Lynx_47</span><span>420</span></div><div class="row"><span>#48 Axel_48</span><span>402</span></div><div class="row"><span>#49 [GOD] Sora_49</span><span>383</span></div><div class="row"><span>#50 [PRO] Nyx_50</span><span>366</span></div><div class="row"><span>#51 [KING] Blaze_51</span><span>350</span></div><div class="row"><span>#52 [NEON] Echo_52</span><span>334</span></div><div class="row"><span>#53 [VOID] Jett_53</span><span>319</span></div><div class="row"><span>#54 Kira_54</span><span>304</span></div><div class="row"><span>#55 [GOD] Zero_55</span><span>291</span></div><div class="row"><span>#56 [PRO] Dash_56</span><span>278</span></div><div class="row"><span>#57 [KING] Flux_57</span><span>265</span></div><div class="row"><span>#58 [NEON] Raze_58</span><span>253</span></div><div class="row"><span>#59 [VOID] Onyx_59</span><span>242</span></div><div class="row"><span>#60 Volt_60</span><span>231</span></div><div class="row"><span>#61 [GOD] Nova_61</span><span>220</span></div><div class="row"><span>#62 [PRO] Rex_62</span><span>210</span></div><div class="row"><span>#63 [KING] Zara_63</span><span>201</span></div><div class="row"><span>#64 [NEON] Kai_64</span><span>192</span></div><div class="row"><span>#65 [VOID] Leo_65</span><span>183</span></div><div class="row"><span>#66 Vex_66</span><span>175</span></div><div class="row"><span>#67 [GOD] Lynx_67</span><span>167</span></div><div class="row"><span>#68 [PRO] Axel_68</span><span>160</span></div><div class="row"><span>#69 [KING] Sora_69</span><span>152</span></div><div class="row"><span>#70 [NEON] Nyx_70</span><span>145</span></div><div class="row"><span>#71 [VOID] Blaze_71</span><span>139</span></div><div class="row"><span>#72 Echo_72</span><span>133</span></div><div class="row"><span>#73 [GOD] Jett_73</span><span>127</span></div><div class="row"><span>#74 [PRO] Kira_74</span><span>121</span></div><div class="row"><span>#75 [KING] Zero_75</span><span>115</span></div><div class="row"><span>#76 [NEON] Dash_76</span><span>110</span></div><div class="row"><span>#77 [VOID] Flux_77</span><span>105</span></div><div class="row"><span>#78 Raze_78</span><span>101</span></div><div class="row"><span>#79 [GOD] Onyx_79</span><span>96</span></div><div class="row"><span>#80 [PRO] Volt_80</span><span>92</span></div><div class="row"><span>#81 [KING] Nova_81</span><span>87</span></div><div class="row"><span>#82 [NEON] Rex_82</span><span>84</span></div><div class="row"><span>#83 [VOID] Zara_83</span><span>80</span></div><div class="row"><span>#84 Kai_84</span><span>76</span></div><div class="row"><span>#85 [GOD] Leo_85</span><span>73</span></div><div class="row"><span>#86 [PRO] Vex_86</span><span>69</span></div><div class="row"><span>#87 [KING] Lynx_87</span><span>66</span></div><div class="row"><span>#88 [NEON] Axel_88</span><span>63</span></div><div class="row"><span>#89 [VOID] Sora_89</span><span>60</span></div><div class="row"><span>#90 Nyx_90</span><span>58</span></div><div class="row"><span>#91 [GOD] Blaze_91</span><span>55</span></div><div class="row"><span>#92 [PRO] Echo_92</span><span>53</span></div><div class="row"><span>#93 [KING] Jett_93</span><span>50</span></div><div class="row"><span>#94 [NEON] Kira_94</span><span>48</span></div><div class="row"><span>#95 [VOID] Zero_95</span><span>46</span></div><div class="row"><span>#96 Dash_96</span><span>44</span></div><div class="row"><span>#97 [GOD] Flux_97</span><span>42</span></div><div class="row"><span>#98 [PRO] Raze_98</span><span>40</span></div><div class="row"><span>#99 [KING] Onyx_99</span><span>38</span></div></div>
+          <div id="myRank">TON RANG : NON CLASSÉ</div>
         </div>
       </div>
     </div>
     <div id="tutoScr" class="scr hide" style="z-index:99">
       <div class="shopWin" style="max-width:480px;text-align:center">
         <h2 style="color:#38bdf8;margin-bottom:8px">🎮 BIENVENUE SUR NEON BLOCK DODGE !</h2>
-        <p style="font-size:13px;line-height:1.5;color:#e2e8f0;margin-bottom:12px">• <b>Déplacement :</b> Flèches, A/D ou glisse ta souris/doigt pour esquiver les blocs.<br>• <b>Œufs, Traits & Index :</b> Ouvre des Œufs (40% d'obtenir un des 23 Traits !), fusionne 3 Pets identiques et complète ton <b>📖 Index</b>.<br>• <b>Clans, Échanges & Duo :</b> Rejoins un Clan (1★ à 3★), échange sans scam ou joue en Duo Co-op depuis le <b>Téléphone [P]</b> !</p>
+        <p style="font-size:13px;line-height:1.5;color:#e2e8f0;margin-bottom:12px">• <b>Déplacement :</b> Flèches, A/D ou glisse ta souris/doigt pour esquiver les blocs.<br>• <b>Œufs, Traits &amp; Index :</b> Ouvre des Œufs (40% d'obtenir un des 23 Traits !), fusionne 3 Pets identiques et complète ton <b>📖 Index</b>.<br>• <b>Clans, Échanges &amp; Duo :</b> Rejoins un Clan (1★ à 3★), échange sans scam ou joue en Duo Co-op depuis le <b>Téléphone [P]</b> !</p>
         <button class="btn ad" id="closeTutBtn">✅ J'AI COMPRIS, JOUER !</button>
       </div>
     </div>
@@ -141,95 +139,95 @@
             <div class="app" onclick="phoneGo('gchat')"><div class="appIco" style="background:#38bdf8">💬</div>Chat Global<span id="dotChat" class="dot hide" style="top:0;right:6px"></span></div>
             <div class="app" onclick="phoneGo('trade')"><div class="appIco" style="background:linear-gradient(180deg,#4ade80,#16a34a)">⇅</div>Échange</div>
             <div class="app" onclick="phoneGo('duo')"><div class="appIco" style="background:#ec4899">🤝</div>Duo Co-op</div>
-            <div class="app" onclick="phoneGo('quests')"><div class="appIco" style="background:#06b6d4">📋</div>Quêtes XP<span id="dotQuest" class="dot hide" style="top:0;right:6px"></span></div>
+            <div class="app" onclick="phoneGo('quests')"><div class="appIco" style="background:#06b6d4">📋</div>Quêtes XP<span id="dotQuest" class="dot" style="top:0;right:6px"></span></div>
             <div class="app" onclick="phoneGo('index')"><div class="appIco" style="background:linear-gradient(180deg,#a855f7,#7e22ce)">📖</div>Index<span id="dotIdx" class="dot hide" style="top:0;right:6px"></span></div>
             <div class="app" onclick="phoneGo('clan')"><div class="appIco" style="background:#10b981">🛡️</div>Clan</div>
-            <div class="app" onclick="phoneGo('7d')"><div class="appIco" style="background:#f97316">7D</div>7 Jours<span id="dot7d" class="dot hide" style="top:0;right:6px"></span></div>
+            <div class="app" onclick="phoneGo('7d')"><div class="appIco" style="background:#f97316">7D</div>7 Jours<span id="dot7d" class="dot" style="top:0;right:6px"></span></div>
             <div class="app" onclick="phoneGo('promo')"><div class="appIco" style="background:#a855f7">🎟️</div>Code Promo</div>
             <div class="app" onclick="phoneGo('set')"><div class="appIco" style="background:#94a3b8">⚙️</div>Paramètres</div>
             <div class="app" onclick="phoneGo('help')"><div class="appIco" style="background:#ef4444">❓</div>Aide</div>
-            <div class="app hide" id="phoneAdmApp" onclick="phoneGo('adm')"><div class="appIco" style="background:#dc2626">👑</div>Admin</div>
+            <div class="app" id="phoneAdmApp" onclick="phoneGo('adm')"><div class="appIco" style="background:#dc2626">👑</div>Admin</div>
           </div>
           <button class="btn" style="margin-top:6px" onclick="togglePhone(false)">▶ REPRENDRE LA PARTIE</button>
-          <button class="btn adm" id="phoneQuitBtn" onclick="quitToMenu()">🚪 QUITTER LA PARTIE</button>
+          <button class="btn adm hide" id="phoneQuitBtn" onclick="quitToMenu()">🚪 QUITTER LA PARTIE</button>
         </div>
         <div id="phoneSub" class="hide" style="min-height:280px;display:flex;flex-direction:column;justify-content:space-between"></div>
       </div>
     </div>
     <div id="qScr" class="scr hide">
       <div class="shopWin">
-        <div class="topTabs"><h3 style="color:#fbbf24;font-size:15px">📋 20 QUÊTES QUOTIDIENNES & 30 SAISONNIÈRES (XP DODGE PASS)</h3><button class="closeX" id="closeQuestBtn">X</button></div>
+        <div class="topTabs"><h3 style="color:#fbbf24;font-size:15px">📋 20 QUÊTES QUOTIDIENNES &amp; 30 SAISONNIÈRES (XP DODGE PASS)</h3><button class="closeX" id="closeQuestBtn">X</button></div>
         <div id="questBody" class="cols" style="height:310px;width:100%"></div>
       </div>
     </div>
-    <div id="cScr" class="scr hide"><div id="clanRoot" style="width:100%;display:flex;justify-content:center"></div></div>
+    <div id="cScr" class="scr hide"><div id="clanRoot" style="width:100%;display:flex;justify-content:center"><div class="clanBg"><div class="cTop"><div class="cBack" onclick="closeClan()"><div class="cCircle">&lt;</div><span>Clans</span></div><div style="display:flex;gap:6px"><button class="it on" onclick="clanView='main';renderClan()">🔍 RECHERCHER</button><button class="it " onclick="clanView='rank';renderClan()">🏆 CLASSEMENT</button></div><button class="cCreateBtn" onclick="clanView='create';renderClan()">CRÉER UN CLAN</button></div><div style="overflow-y:auto;flex:1;max-width:540px;width:100%;margin:4px auto"><div style="text-align:center;color:#cbd5e1;margin-top:40px">Aucun clan créé. Clique sur <b>CRÉER UN CLAN</b> !</div></div><div class="cSearchBar"><input placeholder="ID ou nom du clan" value="" oninput="clanSearch=this.value.toLowerCase();renderClan()"><button>🔍</button></div></div></div></div>
     <div id="sScr" class="scr hide">
       <div class="shopWin">
         <div class="topTabs">
-          <button class="tab act" id="tabPass" onclick="setTab('pass',this)">🎖️ Pass<span id="tabBpDot" class="dot hide"></span></button>
-          <button class="tab" id="tabPets" onclick="setTab('pets',this)">🥚 Eggs, Fuse & Pets</button>
+          <button class="tab" id="tabPass" onclick="setTab('pass',this)">🎖️ Pass<span id="tabBpDot" class="dot hide"></span></button>
+          <button class="tab act" id="tabPets" onclick="setTab('pets',this)">🥚 Eggs, Fuse &amp; Pets</button>
           <button class="tab" onclick="setTab('auras',this)">✨ Auras</button>
           <button class="tab" onclick="setTab('trails',this)">🔥 Trails</button>
-          <button class="tab" onclick="setTab('powers',this)">Powers, Sac & Potions</button>
+          <button class="tab" onclick="setTab('powers',this)">Powers, Sac &amp; Potions</button>
           <button class="tab" onclick="setTab('passes',this)">VIP</button>
           <button class="tab" onclick="setTab('skins',this)">Skins</button>
           <button class="tab" onclick="setTab('rewards',this)">Spin</button>
           <button class="tab" onclick="setTab('coins',this)">Coins</button>
           <button class="closeX" id="backBtn">X</button>
         </div>
-        <div id="shopBody" class="cards"></div>
+        <div id="shopBody" class="cards"><div style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:0 6px"><span style="color:#38bdf8;font-weight:900;font-size:12px">🎒 ÉQUIPÉS : 3 / 3 | 60% Sans Trait, 40% Trait Rare</span><button class="buyBtn" onclick="equipBestPets()">⚡ ÉQUIPER MEILLEURS</button></div><div style="width:100%;text-align:center"><button class="buyBtn" style="background:linear-gradient(90deg,#a855f7,#ec4899);margin:2px" onclick="fusePet('pet_om5',2)">🔮 FUSE 3x 👁️‍🗨️ Omnipotent Architect (F2 -&gt; F3)</button></div><div class="card" style="width:240px;min-height:130px;border-color:#94a3b8"><h4>🥚 Cracked Egg (Œuf 1)</h4><p style="font-size:10px">🐶 Dog (25%)<br>🐕 Corgi (25%)<br>🐱 Cat (25%)<br>🦎 Axolotl (25%)</p><button class="buyBtn" onclick="openEgg('e1')">OUVRIR (🪙 90)</button></div><div class="card" style="width:240px;min-height:130px;border-color:#f472b6"><h4>🥚 Blossom Egg (Œuf 9)</h4><p style="font-size:10px">🐰 White Bunny (62.5%)<br>🐔 Chicken (37.34%)<br>🦩 Flamingo (0.16%)</p><button class="buyBtn" onclick="openEgg('e9')">OUVRIR (🪙 20K)</button></div><div class="card" style="width:240px;min-height:130px;border-color:#ef4444"><h4>🥚 Mushroom Egg (Œuf 20)</h4><p style="font-size:10px">🟢 Slime (40%)<br>👁️ Cyclops (40%)<br>🦅 Shadow Griffin (16.45%)<br>👿 Agony (3.55%)</p><button class="buyBtn" onclick="openEgg('e20')">OUVRIR (🪙 6.50M)</button></div><div class="card" style="width:240px;min-height:130px;border-color:#c084fc"><h4>🥚 Astral Egg (75M)</h4><p style="font-size:10px">🦊 Stardust Fox (45%)<br>🦉 Nebula Owl (30%)<br>🐺 Comet Wolf (18%)<br>🐉 Galaxy Dragon (6.5%)<br>🦅 Celestial Phoenix (0.5%)</p><button class="buyBtn" onclick="openEgg('e_astral')">OUVRIR (🪙 75M)</button></div><div class="card" style="width:240px;min-height:130px;border-color:#f43f5e"><h4>🥚 Void Egg (850M)</h4><p style="font-size:10px">👿 Shadow Imp (48%)<br>🦈 Abyssal Stalker (30%)<br>🐍 Eclipse Serpent (15%)<br>🐋 Oblivion Leviathan (6.7%)<br>⏳ Chrono Overlord (0.3%)</p><button class="buyBtn" onclick="openEgg('e_void')">OUVRIR (🪙 850M)</button></div><div class="card" style="width:240px;min-height:130px;border-color:#00f5d4"><h4>🥚 Omega Egg (10B)</h4><p style="font-size:10px">🗿 Aether Golem (50%)<br>👼 Solar Valkyrie (28%)<br>🐲 Infinity Hydra (15%)<br>🤖 Genesis Titan (6.85%)<br>👁️‍🗨️ Omnipotent Architect (0.15%)</p><button class="buyBtn" onclick="openEgg('e_omega')">OUVRIR (🪙 10B)</button></div><div style="width:100%;display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-top:4px"><div class="card" style="width:128px;min-height:115px;border-color:#00f5d4"><h4>👁️‍🗨️ Omnipotent Architect ⭐2</h4><div style="color:#00f5d4;font-size:10px;font-weight:900">x97.50M</div><div style="font-size:10px;color:#f43f5e">❤️ Heart</div><button class="buyBtn owned" onclick="toggleEqPet('p_1798297353404_lqio')">ÉQUIPÉ ★</button></div><div class="card" style="width:128px;min-height:115px;border-color:#00f5d4"><h4>👁️‍🗨️ Omnipotent Architect ⭐2</h4><div style="color:#00f5d4;font-size:10px;font-weight:900">x97.50M</div><div style="font-size:10px;color:#f43f5e">❤️ Heart</div><button class="buyBtn owned" onclick="toggleEqPet('p_1798297355745_hnli')">ÉQUIPÉ ★</button></div><div class="card" style="width:128px;min-height:115px;border-color:#00f5d4"><h4>👁️‍🗨️ Omnipotent Architect ⭐2</h4><div style="color:#00f5d4;font-size:10px;font-weight:900">x97.50M</div><div style="font-size:10px;color:#f43f5e">❤️ Heart</div><button class="buyBtn owned" onclick="toggleEqPet('p_1798297359280_tlgf')">ÉQUIPÉ ★</button></div></div><div style="width:100%;text-align:center;margin-top:4px;border-top:1px solid #334155;padding-top:4px"><span style="font-size:11px;color:#c084fc;font-weight:800">🔮 ENCHANTER TRAIT (🪙 5,000) : </span><button class="it" style="border-color:#a855f7" onclick="rerollTrait('p_1798297353404_lqio')">✨ 👁️‍🗨️ Omnipotent Architect</button><button class="it" style="border-color:#a855f7" onclick="rerollTrait('p_1798297355745_hnli')">✨ 👁️‍🗨️ Omnipotent Architect</button><button class="it" style="border-color:#a855f7" onclick="rerollTrait('p_1798297359280_tlgf')">✨ 👁️‍🗨️ Omnipotent Architect</button></div></div>
       </div>
     </div>
     <div id="aScr" class="scr hide">
-      <h1 style="color:#ef4444">ADMIN ABUSE & CONTROL</h1>
+      <h1 style="color:#ef4444">ADMIN ABUSE &amp; CONTROL</h1>
       <div class="cols" style="height:390px">
         <div class="box" style="overflow-y:auto">
-          <h3>🪩 ADMIN ABUSE, EVENTS & MINI-EVENTS (15S)</h3>
+          <h3>🪩 ADMIN ABUSE, EVENTS &amp; MINI-EVENTS (15S)</h3>
           <div style="display:flex;gap:3px"><input id="annInp" placeholder="Annonce mondiale (Admin: ...)" style="margin:0"><button class="btn adm" style="width:auto;margin:0" id="annBtn">ANNONCER</button></div>
           <div style="display:flex;gap:3px"><button class="btn adm" id="abuseNowBtn">🪩 ADMIN ABUSE x100 (15M)</button><button class="btn alt" style="width:auto" id="stopAbBtn">🛑 STOP</button></div>
           <div style="display:flex;gap:3px"><input id="schedMin" type="number" placeholder="Dans X min" style="margin:0"><button class="btn" style="width:auto;margin:0" id="schedBtn">PRÉVOIR</button></div>
-          <div style="display:flex;gap:3px"><select id="evSelect" style="margin:0"></select><button class="btn" style="width:auto;margin:0;background:#a855f7;color:#fff" id="forceEvBtn">⚡ +EVENT</button><button class="btn alt" style="width:auto;margin:0" id="clrEvBtn">STOP</button></div>
+          <div style="display:flex;gap:3px"><select id="evSelect" style="margin:0"><option value="blood">Bloodmoon Event (Bloodrot 2x)</option><option value="candy">Candy Aurora Event (Candy 4x)</option><option value="molten">Molten Event (Lava 6x)</option><option value="galaxy">Galaxy Event (Galaxy 7x)</option><option value="yinyang">Yin-Yang Event (Yin Yang 7.5x)</option><option value="radio">Radioactive Event (Radioactive 8.5x)</option><option value="cursed">Cursed Event (Cursed 9x)</option><option value="divine">Divine Event (Divine 10x)</option><option value="cyber">Cyber Event (Cyber 11x)</option><option value="phantom">Phantom Event (Phantom 12x)</option><option value="crystal">Crystal Event (Crystal 13x)</option><option value="eclipse">Eclipse Event (Eclipse 14x)</option></select><button class="btn" style="width:auto;margin:0;background:#a855f7;color:#fff" id="forceEvBtn">⚡ +EVENT</button><button class="btn alt" style="width:auto;margin:0" id="clrEvBtn">STOP</button></div>
           <div style="display:flex;gap:3px"><select id="miniEvSel" style="margin:0"><option value="gold">🪙 Pluie d'Or x2.5 (15s)</option><option value="slow">🐢 Slow-Motion (15s)</option><option value="mag">🧲 Super Aimant (15s)</option><option value="shield">🛡️ Bouclier Éclair (15s)</option></select><button class="btn" style="width:auto;margin:0;background:#06b6d4;color:#0f172a" id="forceMiniBtn">🎲 MINI-EVENT</button></div>
-          <div class="grid" id="admSeasBox" style="background:#020617;border:1px solid #38bdf8;border-radius:8px;padding:3px"></div>
+          <div class="grid" id="admSeasBox" style="background:#020617;border:1px solid #38bdf8;border-radius:8px;padding:3px"><button class="it on" onclick="toggleSeasonAdm('xmas')">🎄 NOËL: DISPO</button><button class="it adm" onclick="toggleSeasonAdm('halo')">🎃 HALLOWEEN: INDISPO</button><button class="it adm" onclick="toggleSeasonAdm('val')">❤️ ST-VALENTIN: INDISPO</button><button class="it adm" onclick="toggleSeasonAdm('sum')">🏝️ ÉTÉ: INDISPO</button></div>
           <div style="display:flex;gap:3px"><button class="btn alt" id="godBtn">GOD: OFF</button><button class="btn alt" id="rktBtn">🚀 ROCKET: OFF</button></div>
           <div style="display:flex;gap:3px"><button class="btn alt" id="frzBtn">❄️ FREEZE: OFF</button><button class="btn alt" id="gigBtn">👑 GÉANT: OFF</button></div>
           <div style="display:flex;gap:3px"><button class="btn alt" id="mulBtn">SCORE x10: OFF</button><button class="btn alt" id="magBtn">🧲 AIMANT: OFF</button></div>
-          <div style="display:flex;gap:3px"><button class="btn alt" id="aurBtn">🌈 AURA: OFF</button><button class="btn alt" id="creBtn">✅ BADGE ADMIN: OFF</button></div>
+          <div style="display:flex;gap:3px"><button class="btn alt" id="aurBtn">🌈 AURA: OFF</button><button class="btn alt" id="creBtn">✅ BADGE ADMIN: ON</button></div>
           <div style="display:flex;gap:3px"><button class="btn alt" id="infShBtn">🛡️ BOUCLIER INF: OFF</button><button class="btn alt" id="flsBtn">⚡ FLASH: OFF</button></div>
           <div style="display:flex;gap:3px"><button class="btn adm" id="nukeBtn">💥 NUKE PIÈCES</button><button class="btn" style="background:#fbbf24" id="rainBtn">🪙 PLUIE D'OR</button><button class="btn" style="background:linear-gradient(90deg,#ef4444,#f59e0b);color:#fff" id="laserBtn">⚡ LASER</button><button class="btn" style="background:#f59e0b" id="mystRainBtn">🧰 COFFRES</button></div>
           <button class="btn" id="unlBagBtn">🎒 SAC ILLIMITÉ (50 PETS) + TOUT DÉBLOQUER</button>
         </div>
         <div class="box" style="overflow-y:auto">
-          <h3>🎁 DONS PET+TRAIT, CLANS, REBIRTH 32 & CODES</h3>
-          <div class="grid" id="addCoinGrid"></div>
-          <div class="grid" id="addLvlGrid"></div>
+          <h3>🎁 DONS PET+TRAIT, CLANS, REBIRTH 32 &amp; CODES</h3>
+          <div class="grid" id="addCoinGrid"><button class="it" onclick="admAddC(1000)">+1K</button><button class="it" onclick="admAddC(1000000)">+1M</button><button class="it" onclick="admAddC(1000000000)">+1B</button><button class="it" onclick="admAddC(1000000000000)">+1T</button><button class="it" onclick="admAddC(1000000000000000)">+1Qa</button><button class="it" onclick="admAddC(1000000000000000000)">+1Qi</button><button class="it" onclick="admAddC(1e+27)">+1Qad</button><button class="it" onclick="admAddC(1e+36)">+1Ud</button></div>
+          <div class="grid" id="addLvlGrid"><button class="it" onclick="admAddL(1000)">+1K</button><button class="it" onclick="admAddL(1000000)">+1M</button><button class="it" onclick="admAddL(1000000000)">+1B</button><button class="it" onclick="admAddL(1000000000000)">+1T</button><button class="it" onclick="admAddL(1000000000000000)">+1Qa</button><button class="it" onclick="admAddL(1000000000000000000)">+1Qi</button><button class="it" onclick="admAddL(1e+27)">+1Qad</button><button class="it" onclick="admAddL(1e+36)">+1Ud</button></div>
           <button class="btn" style="background:#ec4899;color:#fff" id="maxRbBtn">👑 ME METTRE REBIRTH MAX (32/32)</button>
           <div style="background:#020617;border:1px solid #38bdf8;border-radius:8px;padding:3px;margin:2px 0">
-            <div style="display:flex;gap:2px"><select id="petTargetSel" style="margin:0"></select><select id="petPickSel" style="margin:0"></select><select id="traitPickSel" style="margin:0"></select><button class="btn" style="width:auto;margin:0" id="giveCustomPetBtn">+PET</button></div>
+            <div style="display:flex;gap:2px"><select id="petTargetSel" style="margin:0"><option value="me">Moi (MHD)</option></select><select id="petPickSel" style="margin:0"><option value="pet1">🐶 Dog</option><option value="pet2">🐕 Corgi</option><option value="pet3">🐱 Cat</option><option value="pet4">🦎 Axolotl</option><option value="pet5">🐰 White Bunny</option><option value="pet6">🐔 Chicken</option><option value="pet7">🦩 Flamingo</option><option value="pet8">🟢 Slime</option><option value="pet9">👁️ Cyclops</option><option value="pet10">🦅 Shadow Griffin</option><option value="pet11">👿 Agony</option><option value="pet_ast1">🦊 Stardust Fox</option><option value="pet_ast2">🦉 Nebula Owl</option><option value="pet_ast3">🐺 Comet Wolf</option><option value="pet_ast4">🐉 Galaxy Dragon</option><option value="pet_ast5">🦅 Celestial Phoenix</option><option value="pet_vd1">👿 Shadow Imp</option><option value="pet_vd2">🦈 Abyssal Stalker</option><option value="pet_vd3">🐍 Eclipse Serpent</option><option value="pet_vd4">🐋 Oblivion Leviathan</option><option value="pet_vd5">⏳ Chrono Overlord</option><option value="pet_om1">🗿 Aether Golem</option><option value="pet_om2">👼 Solar Valkyrie</option><option value="pet_om3">🐲 Infinity Hydra</option><option value="pet_om4">🤖 Genesis Titan</option><option value="pet_om5">👁️‍🗨️ Omnipotent Architect</option><option value="bp_p1">🐕‍🦺 Cyber Dog</option><option value="bp_p2">🦊 Neon Fox</option><option value="bp_p3">🐲 Pass Dragon</option><option value="bp_p4">🦅 Astral Griffin</option><option value="bp_p5">👑 Void King</option></select><select id="traitPickSel" style="margin:0"><option value="">Aucun Trait</option><option value="tr_sleepy">Zzz Sleepy (x0.5)</option><option value="tr_rain">💧 Rain (x2)</option><option value="tr_snow">❄️ Snow (x2.5)</option><option value="tr_star">🌠 Starfall (x3)</option><option value="tr_ufo">🛸 UFO (x3)</option><option value="tr_taco">🌮 Taco (x3)</option><option value="tr_10b">10B 10B (x3.5)</option><option value="tr_santa">🎅 Santa Hat (x4)</option><option value="tr_matteo">🎩 Matteo's Hat (x4)</option><option value="tr_tie">👔 Tie (x4.25)</option><option value="tr_choco">🍫 Chocolate (x4.5)</option><option value="tr_26">26 26 (x5)</option><option value="tr_paint">🎨 Paint (x5)</option><option value="tr_dragon">⚡🐉 Lightning Dragon (x5)</option><option value="tr_crab">🦀 Crab Rave (x5)</option><option value="tr_reindeer">🦌 Reindeer (x5)</option><option value="tr_gatito">:3 :3 Gatito (x5)</option><option value="tr_glitch">👾 Glitch (x5.5)</option><option value="tr_solar">🔥 Solar Flare (x5.5)</option><option value="tr_1yr">1YR 1YR (x5.5)</option><option value="tr_nyan">🌈 Nyan Cats (x6)</option><option value="tr_brazil">🇧🇷 Brazil (x6)</option><option value="tr_heart">❤️ Heart (x6.5)</option></select><button class="btn" style="width:auto;margin:0" id="giveCustomPetBtn">+PET</button></div>
           </div>
           <div style="background:#020617;border:1px solid #fbbf24;border-radius:8px;padding:3px;margin:2px 0">
-            <div style="display:flex;gap:2px"><select id="giftPlSel" style="margin:0"></select><select id="giftTypeSel" style="margin:0"><option value="coins">🪙 Coins</option><option value="lvl">📘 Niveaux</option><option value="rb">🔄 Rebirths</option><option value="vip">👑 VIP</option><option value="aura">🔥 Aura</option><option value="trail">⏳ Trail</option></select><select id="giftAmtSel" style="margin:0;width:70px"><option value="1">x1</option><option value="5">x5</option><option value="32">x32</option><option value="1000">1K</option><option value="1000000">1M</option><option value="1000000000">1B</option><option value="1000000000000">1T</option><option value="1000000000000000">1Qa</option><option value="1000000000000000000">1Qi</option></select><button class="btn ad" style="width:auto;margin:0" id="sendGiftBtn">OFFRIR</button></div>
+            <div style="display:flex;gap:2px"><select id="giftPlSel" style="margin:0"><option value="">Aucun joueur</option></select><select id="giftTypeSel" style="margin:0"><option value="coins">🪙 Coins</option><option value="lvl">📘 Niveaux</option><option value="rb">🔄 Rebirths</option><option value="vip">👑 VIP</option><option value="aura">🔥 Aura</option><option value="trail">⏳ Trail</option></select><select id="giftAmtSel" style="margin:0;width:70px"><option value="1">x1</option><option value="5">x5</option><option value="32">x32</option><option value="1000">1K</option><option value="1000000">1M</option><option value="1000000000">1B</option><option value="1000000000000">1T</option><option value="1000000000000000">1Qa</option><option value="1000000000000000000">1Qi</option></select><button class="btn ad" style="width:auto;margin:0" id="sendGiftBtn">OFFRIR</button></div>
           </div>
           <div style="background:#020617;border:1px solid #a855f7;border-radius:8px;padding:3px;margin:2px 0">
             <div style="display:flex;gap:2px"><input id="newCode" placeholder="Code" style="margin:0"><select id="codeTypeSel" style="margin:0"><option value="coins">🪙 Coins</option><option value="lvl">📘 Niveaux</option><option value="rb">🔄 Rebirths</option><option value="vip">👑 VIP</option><option value="pet">👿 Pet Agony</option><option value="aura">🔥 Aura</option><option value="trail">⏳ Trail</option></select><select id="codeAmtSel" style="margin:0;width:70px"><option value="1">x1</option><option value="5">x5</option><option value="1000">1K</option><option value="1000000">1M</option><option value="1000000000">1B</option><option value="1000000000000">1T</option><option value="1000000000000000">1Qa</option><option value="1000000000000000000">1Qi</option></select><button class="btn" style="width:auto;margin:0;background:#a855f7;color:#fff" id="addCodeBtn">CRÉER</button><button class="btn adm" style="width:auto;margin:0" id="delCodeBtn">SUPPR</button></div>
           </div>
-          <div id="admClanBox" style="background:#020617;border:1px solid #10b981;border-radius:8px;padding:3px;margin:2px 0;font-size:11px"></div>
+          <div id="admClanBox" style="background:#020617;border:1px solid #10b981;border-radius:8px;padding:3px;margin:2px 0;font-size:11px"><div style="display:flex;gap:3px;margin-bottom:2px"><select style="margin:0" onchange="admSelClan=this.value;drawUI()"><option value="">Aucun clan</option></select><button class="btn adm" style="width:auto;margin:0" onclick="admDelClan()">SUPPR CLAN</button></div><div style="max-height:48px;overflow-y:auto"><div style="color:#64748b;text-align:center">Aucun clan actif</div></div></div>
           <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:11px;margin:2px 0"><input type="checkbox" id="rankChk" style="width:auto;margin:0"> 📊 Afficher mon score au classement</label>
-          <div id="admRows" style="overflow-y:auto;flex:1;min-height:35px;border-top:1px solid #334155"></div>
+          <div id="admRows" style="overflow-y:auto;flex:1;min-height:35px;border-top:1px solid #334155"><div style="font-size:11px;color:#64748b;text-align:center">Aucun vrai joueur</div></div>
         </div>
       </div>
       <button class="btn" id="closeAdmBtn" style="width:240px;margin-top:4px">CLOSE ADMIN</button>
     </div>
     <div id="oScr" class="scr hide">
       <h1 style="color:#ef4444">GAME OVER</h1>
-      <p id="oTxt" style="font-size:18px;margin-bottom:12px"></p>
+      <p id="oTxt" style="font-size:18px;margin-bottom:12px">Score: <b>153.56B</b> | Best: <b>205.40Qi</b></p>
       <div style="width:310px">
         <button class="btn ad" id="adBtn">WATCH AD TO RESPAWN (3 LEFT)</button>
         <button class="btn" id="reBtn">PLAY AGAIN</button>
         <button class="btn alt" id="menuBtn">MAIN MENU</button>
       </div>
     </div>
-  </div>
+  <div class="scr hide" style="z-index: 94;"></div><div class="scr hide" style="z-index: 96;"></div></div>
   <script>
     const DB_URL = "https://" + "neon-block-dodge-default-rtdb.europe-west1.firebasedatabase.app";
     function fmt(n){if(!isFinite(n)||isNaN(n)||n>1e300)return 'MAX (∞)';if(n<1e3)return Math.floor(n).toString();const u=[{v:1e36,s:'Ud'},{v:1e27,s:'Qad'},{v:1e18,s:'Qi'},{v:1e15,s:'Qa'},{v:1e12,s:'T'},{v:1e9,s:'B'},{v:1e6,s:'M'},{v:1e3,s:'K'}];for(const x of u)if(n>=x.v)return (n/x.v).toFixed(2).replace(/\.00$/,'')+x.s;return Math.floor(n).toString();}
@@ -699,134 +697,827 @@
       }catch(e){}
     },1200);
     worlds.push(
-      {id:4,n:'W5: Solar Spire',req:5000,bg:'#2e1a05',grid:'rgba(251,191,36,.2)',obs:'#facc15',sp:2.2,rate:15,cm:6},
-      {id:5,n:'W6: Cryo Vault',req:10000,bg:'#082f49',grid:'rgba(56,189,248,.22)',obs:'#38bdf8',sp:2.45,rate:14,cm:8},
-      {id:6,n:'W7: Chrono Ruin',req:20000,bg:'#291d12',grid:'rgba(217,119,6,.2)',obs:'#d97706',sp:2.7,rate:13,cm:11},
-      {id:7,n:'W8: Bio Overgrowth',req:40000,bg:'#042f1e',grid:'rgba(16,185,129,.22)',obs:'#10b981',sp:3.0,rate:12,cm:15}
+      {id:4,n:'W5: Solar Spire',req:5000,bg:'#2e1a05',grid:'rgba(251,191,36,.2)',obs:'#facc15',sp:1.2,rate:22,cm:6},
+      {id:5,n:'W6: Cryo Vault',req:10000,bg:'#082f49',grid:'rgba(56,189,248,.22)',obs:'#38bdf8',sp:1.3,rate:20,cm:8},
+      {id:6,n:'W7: Chrono Ruin',req:20000,bg:'#291d12',grid:'rgba(217,119,6,.2)',obs:'#d97706',sp:1.4,rate:19,cm:11},
+      {id:7,n:'W8: Bio Overgrowth',req:40000,bg:'#042f1e',grid:'rgba(16,185,129,.22)',obs:'#10b981',sp:1.5,rate:18,cm:15}
     );
-    const gamerCss=document.createElement('style');
-    gamerCss.textContent='#mScr{background:radial-gradient(circle at top,#3b0764,#020617 75%)!important}#mScr .box{background:rgba(15,23,42,.88)!important;border:2px solid #38bdf8;box-shadow:0 0 18px rgba(56,189,248,.3)}#ti{font-size:32px;background:linear-gradient(90deg,#f472b6,#38bdf8,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 12px rgba(56,189,248,.8))}';
-    document.head.appendChild(gamerCss);
-    setInterval(()=>{if(run&&!paused&&combo>=5){ctx.save();ctx.strokeStyle=combo>=15?'#f472b6':'#38bdf8';ctx.lineWidth=8+Math.min(12,combo);ctx.strokeRect(4,4,952,532);ctx.restore();}},16);
-    drawUI();
     const wImgs=['w1.jpg','w2.jpg','w3.jpg','w4.jpg','w5.jpg','w6.jpg','w7.jpg','w8.jpg'].map(s=>{const i=new Image();i.src=s;return i;});
-    const menuBgCss=document.createElement('style');
-    menuBgCss.textContent="#mScr{background:linear-gradient(rgba(2,6,23,.55),rgba(2,6,23,.78)),url('menu.jpg') center/cover no-repeat,radial-gradient(circle at top,#3b0764,#020617 75%)!important}";
-    document.head.appendChild(menuBgCss);
+    const pecheImg=new Image();pecheImg.src='peche.jpg';
+    const extraCss=document.createElement('style');
+    extraCss.textContent="@keyframes admRgb{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}#aScr{background:linear-gradient(120deg,#ef4444,#f59e0b,#22c55e,#06b6d4,#3b82f6,#a855f7,#ec4899,#ef4444)!important;background-size:300% 300%!important;animation:admRgb 6s ease infinite!important}#aScr .box{background:rgba(2,6,23,.86)!important}#mScr{background:linear-gradient(rgba(2,6,23,.55),rgba(2,6,23,.78)),url('menu.jpg') center/cover no-repeat,radial-gradient(circle at top,#3b0764,#020617 75%)!important}#mScr .box{background:rgba(15,23,42,.86)!important;border:2px solid #38bdf8}#ti{font-size:32px;background:linear-gradient(90deg,#f472b6,#38bdf8,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent}#coopLobby{background:linear-gradient(rgba(2,6,23,.48),rgba(2,6,23,.72)),url('menu.jpg') center/cover no-repeat!important;justify-content:space-between;padding:14px 18px}.lbTop,.lbBot{width:100%;display:flex;justify-content:space-between;align-items:center}.lbGrp{background:rgba(15,23,42,.88);border:2px solid #38bdf8;border-radius:14px;padding:6px 14px;font-weight:900;font-size:13px}.lbMid{display:flex;align-items:center;justify-content:center;gap:70px;flex:1}.invCircle{width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.16);border:3px solid rgba(255,255,255,.65);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;color:#fff;cursor:pointer}.lbBarWrap{flex:1;max-width:440px;margin:0 auto;cursor:pointer}.lbMiniBar{background:rgba(15,23,42,.82);border:2px solid rgba(255,255,255,.25);border-radius:10px;padding:7px 12px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800}#bigChatBox{position:absolute;top:46px;left:14px;width:430px;max-width:92vw;height:330px;background:rgba(15,23,42,.92);border:2px solid #475569;border-radius:14px;display:flex;flex-direction:column;padding:8px;z-index:120}.bcRow{display:flex;align-items:center;gap:8px;background:rgba(30,41,59,.75);padding:5px 8px;border-radius:8px;margin-bottom:4px;font-size:12px}.bcAva{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:11px;color:#fff;flex-shrink:0}";
+    document.head.appendChild(extraCss);
     const oldFillRect=ctx.fillRect.bind(ctx);
-    ctx.fillRect=(x,y,w,h)=>{
-      if(x===0&&y===0&&w===960&&h===540&&run){
-        const im=wImgs[curW.id];
-        if(im&&im.complete&&im.naturalWidth>0){
-          ctx.drawImage(im,0,0,960,540);
-          ctx.fillStyle='rgba(2,6,23,0.35)';
-          oldFillRect(0,0,960,540);
-          return;
-        }
+    ctx.fillRect=(x,y,w,h)=>{if(x===0&&y===0&&w===960&&h===540&&run){const im=wImgs[curW.id];if(im&&im.complete&&im.naturalWidth>0){ctx.drawImage(im,0,0,960,540);ctx.fillStyle='rgba(2,6,23,0.35)';oldFillRect(0,0,960,540);return;}}oldFillRect(x,y,w,h);};
+    getActiveMulti=()=>{const now=Date.now(),slot=Math.floor(now/900000);let act=[];if(now%900000<300000&&liveData.skipAutoSlot!==slot)act.push(eventsList[slot%eventsList.length]);if(liveData.multiEv)Object.entries(liveData.multiEv).forEach(([id,end])=>{if(end>now){const f=eventsList.find(e=>e.id===id);if(f&&!act.some(x=>x.id===f.id))act.push(f);}});return act;};
+    document.getElementById('clrEvBtn').onclick=async()=>{liveData.multiEv={};liveData.skipAutoSlot=Math.floor(Date.now()/900000);await pushLive();drawUI();alert('🛑 Tous les Events arrêtés !');};
+    const worldRebReq=[0,2,3,4,5,6,7,8],wModal=document.createElement('div');wModal.className='scr hide';wModal.style.zIndex='94';document.getElementById('wrap').appendChild(wModal);
+    window.openWorldPicker=()=>{mScr.classList.add('hide');pScr.classList.add('hide');wModal.classList.remove('hide');wModal.innerHTML='<div class="shopWin" style="max-width:840px"><div class="topTabs"><h3 style="color:#38bdf8;font-size:16px">🌍 CHOISIR UN MONDE</h3><button class="closeX" onclick="wModal.classList.add(\'hide\');if(!run)mScr.classList.remove(\'hide\');else{paused=false;c.focus();requestAnimationFrame(loop);}">X</button></div><div class="cards">'+worlds.map((w,i)=>{const req=worldRebReq[i]||0,unl=st.adm||st.allW||st.rb>=req,cur=st.wId===w.id;return '<div class="card" style="width:185px;min-height:130px;border-color:'+(cur?'#22c55e':(unl?'#38bdf8':'#475569'))+'"><h4 style="color:'+w.obs+'">'+w.n+'</h4><p>Coins: <b>x'+w.cm+'</b><br>'+(req>0?'Requis: <b>RB '+req+'</b>':'Débloqué')+'</p><button class="buyBtn'+(cur?' owned':'')+'" onclick="tpToWorld('+w.id+')">'+(cur?'ACTUEL ✓':(unl?'🚀 TÉLÉPORTER':'🔒 RB '+req))+'</button></div>';}).join('')+'</div></div>';};
+    window.tpToWorld=id=>{const req=worldRebReq[id]||0;if(!st.adm&&!st.allW&&st.rb<req){alert('🔒 Rebirth '+req+' requis !');return;}st.wId=id;curW=worlds[id];save();wModal.classList.add('hide');if(run){score=Math.max(score,curW.req);warnTimer=90;paused=false;c.focus();requestAnimationFrame(loop);}else{mScr.classList.remove('hide');drawUI();}};
+    updateWorld=()=>{const w=worlds[st.wId]||worlds[0];curW=w;wHud.textContent=w.n.toUpperCase();wHud.style.color=w.obs;};
+    const rbScr=document.createElement('div');rbScr.className='scr hide';rbScr.style.zIndex='96';document.getElementById('wrap').appendChild(rbScr);
+    window.doRebirthNow=()=>{if(st.rb>=32)return;const nxt=rebirths[st.rb];if(st.lvl<nxt.req&&!st.adm){alert('Level '+nxt.req+' requis !');return;}st.rb++;st.lvl=1;st.xp=0;st.coins=0;st.bpF=[];st.bpP=[];triggerHappy();save();drawUI();renderRebirthModal();};
+    window.skipRebirthNow=()=>{if(st.rb>=32)return;if(st.adm){st.rb++;triggerHappy();save();drawUI();renderRebirthModal();alert('👑 Renaissance passée en gardant TOUT !');return;}alert('Passer la renaissance ($0.50) te permet de tout garder ! Disponible au lancement officiel.');};
+    window.renderRebirthModal=()=>{mScr.classList.add('hide');pScr.classList.add('hide');rbScr.classList.remove('hide');const curM=(st.rb>0&&rebirths[st.rb-1])?rebirths[st.rb-1].m:1,nxt=st.rb<32?rebirths[st.rb]:null,pct=nxt?Math.min(100,Math.floor((st.lvl/nxt.req)*100)):100,ok=nxt&&(st.lvl>=nxt.req||st.adm);rbScr.innerHTML='<div style="width:92%;max-width:480px;background:linear-gradient(180deg,#38bdf8,#0284c7);border:4px solid #0f172a;border-radius:18px;padding:14px;text-align:center;position:relative"><button class="closeX" style="position:absolute;top:10px;right:10px" onclick="rbScr.classList.add(\'hide\');if(!run)mScr.classList.remove(\'hide\');else{paused=false;c.focus();requestAnimationFrame(loop);}">X</button><h2 style="font-size:28px;font-weight:900;color:#fff;margin-bottom:8px">~Rebirth~</h2><div style="display:inline-block;background:#facc15;color:#0f172a;border:3px solid #0f172a;border-radius:12px;padding:5px 24px;font-weight:900;font-size:18px;margin-bottom:12px">'+(nxt?'Level '+fmt(nxt.req):'MAX (32/32)')+'</div><div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><div style="flex:1;background:#4ade80;border:3px solid #14532d;border-radius:12px;padding:12px 6px;font-weight:900">🪙 x'+fmt(curM)+' Coins</div><div style="font-size:24px">▶</div><div style="flex:1;background:#4ade80;border:3px solid #14532d;border-radius:12px;padding:12px 6px;font-weight:900">🪙 x'+fmt(nxt?nxt.m:curM)+' Coins</div></div><div style="font-weight:900;font-size:12px;margin-bottom:8px">Reset Lvl &amp; Coins (VIP &amp; Pets conservés) — ou garde TOUT avec Passer !</div><div style="position:relative;height:30px;background:#1e3a8a;border:3px solid #0f172a;border-radius:10px;overflow:hidden;margin-bottom:12px"><div style="height:100%;width:'+pct+'%;background:#60a5fa"></div><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px">Level '+fmt(st.lvl)+' / '+(nxt?fmt(nxt.req):'MAX')+'</div></div>'+(nxt?'<div style="display:flex;gap:8px"><button class="btn" style="flex:1;padding:10px;font-size:14px;border:3px solid #0f172a;background:'+(ok?'#22c55e':'#94a3b8')+';color:#fff" onclick="doRebirthNow()">'+(ok?'REBIRTH !':'Need level '+fmt(nxt.req))+'</button><button class="btn" style="flex:1;padding:10px;font-size:12px;border:3px solid #0f172a;background:#34d399;color:#fff" onclick="skipRebirthNow()">Passer la renaissance ($0.50)</button></div>':'')+'</div>';};
+    document.getElementById('rbBtn').onclick=()=>renderRebirthModal();
+    rarities.Transcendant={c:'#00f5d4'};
+    eggs.push(
+      {id:'e_astral',n:'Astral Egg (75M)',p:75000000,col:'#c084fc',pool:[{id:'pet_ast1',n:'Stardust Fox',ico:'🦊',r:'Commun',ch:45,m:4000},{id:'pet_ast2',n:'Nebula Owl',ico:'🦉',r:'Rare',ch:30,m:6500},{id:'pet_ast3',n:'Comet Wolf',ico:'🐺',r:'Epique',ch:18,m:10000},{id:'pet_ast4',n:'Galaxy Dragon',ico:'🐉',r:'Legendaire',ch:6.5,m:18500},{id:'pet_ast5',n:'Celestial Phoenix',ico:'🦅',r:'Mythique',ch:0.5,m:35000}]},
+      {id:'e_void',n:'Void Egg (850M)',p:850000000,col:'#f43f5e',pool:[{id:'pet_vd1',n:'Shadow Imp',ico:'👿',r:'Commun',ch:48,m:45000},{id:'pet_vd2',n:'Abyssal Stalker',ico:'🦈',r:'Rare',ch:30,m:75000},{id:'pet_vd3',n:'Eclipse Serpent',ico:'🐍',r:'Epique',ch:15,m:120000},{id:'pet_vd4',n:'Oblivion Leviathan',ico:'🐋',r:'Legendaire',ch:6.7,m:220000},{id:'pet_vd5',n:'Chrono Overlord',ico:'⏳',r:'Divin',ch:0.3,m:500000}]},
+      {id:'e_omega',n:'Omega Egg (10B)',p:10000000000,col:'#00f5d4',pool:[{id:'pet_om1',n:'Aether Golem',ico:'🗿',r:'Commun',ch:50,m:600000},{id:'pet_om2',n:'Solar Valkyrie',ico:'👼',r:'Rare',ch:28,m:1000000},{id:'pet_om3',n:'Infinity Hydra',ico:'🐲',r:'Epique',ch:15,m:1800000},{id:'pet_om4',n:'Genesis Titan',ico:'🤖',r:'Legendaire',ch:6.85,m:3500000},{id:'pet_om5',n:'Omnipotent Architect',ico:'👁️‍🗨️',r:'Transcendant',ch:0.15,m:10000000}]}
+    );
+    allPets.push(...eggs[3].pool,...eggs[4].pool,...eggs[5].pool,{id:'bp_p1',n:'Cyber Dog',ico:'🐕‍🦺',r:'Rare',ch:0,m:5},{id:'bp_p2',n:'Neon Fox',ico:'🦊',r:'Epique',ch:0,m:20},{id:'bp_p3',n:'Pass Dragon',ico:'🐲',r:'Legendaire',ch:0,m:75},{id:'bp_p4',n:'Astral Griffin',ico:'🦅',r:'Mythique',ch:0,m:250},{id:'bp_p5',n:'Void King',ico:'👑',r:'Divin',ch:0,m:800});
+    document.getElementById('petPickSel').innerHTML=allPets.map(p=>'<option value="'+p.id+'">'+p.ico+' '+p.n+'</option>').join('');
+    for(let i=1;i<=100;i++){let p={t:'coins',v:i*1500,lbl:'🪙 '+fmt(i*1500)};if(i%10===2)p={t:'pot',v:'coins',lbl:'🧪 Potion Coins'};else if(i%10===4)p={t:'pot',v:'xp',lbl:'⚗️ Potion XP'};else if(i%10===6)p={t:'free_egg',v:i>=70?2:(i>=30?1:0),lbl:i>=70?'🍄 Mushroom Egg':(i>=30?'🌸 Blossom Egg':'🥚 Kraken Egg')};else if(i%10===8)p={t:'pot',v:'luck',lbl:'🍀 Potion Luck'};if(i===10)p={t:'bp_pet',v:'bp_p1',lbl:'🐕‍🦺 Cyber Dog (x5)'};if(i===30)p={t:'bp_pet',v:'bp_p2',lbl:'🦊 Neon Fox (x20)'};if(i===50)p={t:'bp_pet',v:'bp_p3',lbl:'🐲 Pass Dragon (x75)'};if(i===80)p={t:'bp_pet',v:'bp_p4',lbl:'🦅 Astral Griffin (x250)'};if(i===100)p={t:'bp_100',v:'bp_p5',lbl:'👑 Void King (x800)'};bpTiers[i-1].p=p;}
+    const prevGrant=grantReward;grantReward=rew=>{prevGrant(rew);if(rew.t==='pot')st.pots[rew.v]=Math.max(Date.now(),st.pots[rew.v]||0)+900000;if(rew.t==='free_egg')openEggFree(eggs[rew.v]);if(rew.t==='bp_pet')addPetToBag(rew.v,'',1);if(rew.t==='bp_100')addPetToBag('bp_p5','tr_heart',1);};
+    const lasersList=[
+      {id:'l1',n:'1. Pulse Cyan',r:'Commun',p:0,dmg:14,rate:13,col:'#38bdf8',w:4},{id:'l2',n:'2. Rayon Emeraude',r:'Commun',p:1500,dmg:25,rate:12,col:'#22c55e',w:5},{id:'l3',n:'3. Trait Solaire',r:'Peu commun',p:8000,dmg:45,rate:12,col:'#facc15',w:5},{id:'l4',n:'4. Flamme Plasma',r:'Peu commun',p:35000,dmg:85,rate:11,col:'#f97316',w:6},{id:'l5',n:'5. Onde Electrique',r:'Rare',p:150000,dmg:160,rate:11,col:'#22d3ee',w:6},{id:'l6',n:'6. Faisceau Rubis',r:'Rare',p:600000,dmg:300,rate:10,col:'#ef4444',w:7},{id:'l7',n:'7. Lance Amethyste',r:'Epique',p:2500000,dmg:550,rate:10,col:'#a855f7',w:8},{id:'l8',n:'8. Double Proton',r:'Epique',p:10000000,dmg:1050,rate:9,col:'#ec4899',w:8},{id:'l9',n:'9. Eclair Stellaire',r:'Legendaire',p:45000000,dmg:2000,rate:9,col:'#fde047',w:9},{id:'l10',n:'10. Canon Magma',r:'Legendaire',p:180000000,dmg:3800,rate:8,col:'#fb923c',w:10},{id:'l11',n:'11. Fissure Astrale',r:'Mythique',p:750000000,dmg:7200,rate:8,col:'#c084fc',w:11},{id:'l12',n:'12. Rayon du Neant',r:'Mythique',p:3000000000,dmg:14000,rate:7,col:'#f43f5e',w:12},{id:'l13',n:'13. Supernova Pure',r:'Secret',p:12000000000,dmg:27000,rate:7,col:'#10b981',w:14},{id:'l14',n:'14. Jugement Divin',r:'Divin',p:50000000000,dmg:55000,rate:6,col:'#fbbf24',w:16},{id:'l15',n:'15. Omnipotence RGB',r:'Transcendant',p:250000000000,dmg:110000,rate:5,col:'#00f5d4',w:18}
+    ];
+    if(!st.ol)st.ol=['l1'];if(!st.ls)st.ls='l1';
+    window.buyLaser=(id,pr)=>{if(st.ol.includes(id))st.ls=id;else if(st.coins>=pr||st.adm){if(!st.adm)st.coins-=pr;st.ol.push(id);st.ls=id;}else{alert('Pas assez de pièces !');return;}save();renderShop();};
+    const lTabBtn=document.createElement('button');lTabBtn.className='tab';lTabBtn.textContent='🔫 Lasers';lTabBtn.onclick=()=>setTab('lasers',lTabBtn);const tRef=document.getElementById('tabTrails')||document.querySelector('#sScr .topTabs .tab:last-of-type');if(tRef)tRef.after(lTabBtn);
+
+    const prevShopAll=renderShop;
+    renderShop=()=>{
+      prevShopAll();
+      if(curTab==='lasers')document.getElementById('shopBody').innerHTML=lasersList.map(x=>{const ow=st.ol.includes(x.id),eq=st.ls===x.id,rc=(rarities[x.r]||{c:'#fff'}).c;return '<div class="card" style="width:155px;min-height:170px;border-color:'+rc+'"><h4>'+x.n+'</h4><div style="color:'+rc+';font-size:10px;font-weight:900">['+x.r.toUpperCase()+']</div><div style="color:#4ade80;font-weight:900">⚔️ '+fmt(x.dmg)+' DMG</div><div style="width:60px;height:'+x.w+'px;background:'+x.col+';margin:4px auto"></div><button class="buyBtn'+(ow?' owned':'')+'" onclick="buyLaser(\''+x.id+'\','+x.p+')">'+(eq?'ÉQUIPÉ ★':(ow?'ÉQUIPER':'🪙 '+fmt(x.p)))+'</button></div>';}).join('');
+      if(curTab==='passes')document.getElementById('shopBody').innerHTML='<div class="card" style="width:220px;border-color:#38bdf8"><h4>XP PASS (3x XP)</h4><div class="ico">📘</div><p>Level up 3x faster!</p><button class="buyBtn'+(st.pass.xp?' owned':'')+'" onclick="buyPass(\'xp\',2500)">'+(st.pass.xp?'OWNED ✓':'🪙 2,500')+'</button></div><div class="card" style="width:220px;border-color:#22c55e"><h4>2x SCORE PASS</h4><div class="ico">⚡</div><p>Permanent 2x Score!</p><button class="buyBtn'+(st.pass.x2?' owned':'')+'" onclick="buyPass(\'x2\',2500)">'+(st.pass.x2?'OWNED ✓':'🪙 2,500')+'</button></div><div class="card" style="width:240px;border-color:#fbbf24"><h4>👑 VIP PASS</h4><div class="ico">👑</div><p>100 Paliers Dodge Pass+ + 3x Coins + 2x XP + Shield!</p><button class="buyBtn'+(st.pass.vip?' owned':'')+'" onclick="buyPass(\'vip\',50000)">'+(st.pass.vip?'OWNED ✓':'🪙 50,000')+'</button><button class="buyBtn" style="margin-top:4px;background:linear-gradient(180deg,#fbbf24,#d97706)" onclick="alert(\'VIP Pass ($14.99) unlocks at Full Launch!\')">OR $14.99</button></div>';
+      if(curTab==='pets')document.querySelectorAll('#shopBody .card').forEach(card=>{const btn=card.querySelector('button[onclick^="toggleEqPet"]');if(btn){const uid=btn.getAttribute('onclick').match(/'([^']+)'/)[1];card.style.position='relative';const del=document.createElement('button');del.textContent='🗑️';del.style.cssText='position:absolute;top:4px;right:4px;background:#ef4444;border:none;border-radius:6px;padding:2px 5px;cursor:pointer;font-size:11px';del.onclick=()=>{if(confirm('Supprimer ce Pet ?')){st.petBag=st.petBag.filter(x=>x.uid!==uid);st.eqPets=st.eqPets.filter(id=>id!==uid);save();renderShop();}};card.appendChild(del);}});
+    };
+    const fishBtn=document.createElement('button');fishBtn.className='btn';fishBtn.style.cssText='background:linear-gradient(90deg,#0284c7,#06b6d4);color:#fff';document.getElementById('playBtn').after(fishBtn);
+    const fishScr=document.createElement('div');fishScr.className='scr hide';fishScr.style.zIndex='999';document.getElementById('wrap').appendChild(fishScr);
+    let directFish=false,fishGauge=25,fishCaught=null,fishInfo=false;
+    function openEggFree(eg){let r=Math.random()*100,acc=0,win=eg.pool[0];for(const pt of eg.pool){acc+=pt.ch;if(r<=acc){win=pt;break;}}const trId=rollEggTrait(),trObj=eggTraits.find(x=>x.id===trId);addPetToBag(win.id,trId,1);progQ('egg',1);return win.ico+' '+win.n+(trObj?' ['+trObj.ico+' '+trObj.n+']':'');}
+    function rollFishPool(){const r=Math.random()*100;if(r<0.05)return {ico:'💠',label:'Omega Egg -> '+openEggFree(eggs[5])};if(r<0.15)return {ico:'🕳️',label:'Void Egg -> '+openEggFree(eggs[4])};if(r<0.45)return {ico:'🌌',label:'Astral Egg -> '+openEggFree(eggs[3])};if(r<0.95){st.pass.vip=1;return {ico:'👑',label:'VIP PASS DÉBLOQUÉ !'};}if(r<1.75){if(!st.ot.includes('t8'))st.ot.push('t8');st.tr='t8';return {ico:'💫',label:'Vitesse Lumière Trail x3'};}if(r<2.95)return {ico:'🍄',label:'Mushroom Egg -> '+openEggFree(eggs[2])};if(r<5.45){if(st.rb<32)st.rb++;return {ico:'🔄',label:'+1 Renaissance offerte !'};}if(r<9.45){if(!st.oa.includes('a2'))st.oa.push('a2');st.au='a2';return {ico:'🌪️',label:'Wind Aura x1.5'};}if(r<15.45)return {ico:'🌸',label:'Blossom Egg -> '+openEggFree(eggs[1])};if(r<27.45)return {ico:'🥚',label:'Kraken Egg -> '+openEggFree(eggs[0])};if(r<45.45){const pk=['xp','coins','luck'][Math.floor(Math.random()*3)];return {t:'pot',v:pk,ico:'🧪',label:'Potion 2x '+pk.toUpperCase()+' (15m)'};}if(r<65.45){const l=[1,3,5][Math.floor(Math.random()*3)];return {t:'l',v:l,ico:'📘',label:'+'+l+' Niveaux'};}const c=[100,500,2500][Math.floor(Math.random()*3)];return {t:'c',v:c,ico:'🪙',label:'+'+fmt(c)+' Pièces'};}
+    window.doReel=()=>{if(!directFish||fishCaught)return;fishGauge=Math.min(100,fishGauge+20);beep(520+fishGauge*4,'sine',.08);if(fishGauge>=100){fishCaught=rollFishPool();beep(880,'triangle',.25);}drawFishBox();};
+    window.drawFishBox=()=>{fishScr.classList.remove('hide');fishScr.style.background="linear-gradient(rgba(2,6,23,.35),rgba(2,6,23,.55)),url('peche.jpg') center/cover no-repeat,#0284c7";const hdr='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><h3 style="color:#38bdf8">🎣 PÊCHE INFINIE</h3><div style="display:flex;gap:4px"><button class="sbtn" onclick="fishInfo=!fishInfo;drawFishBox()">ℹ️</button><button class="closeX" style="padding:3px 9px" onclick="directFish=false;fishScr.classList.add(\'hide\');mScr.classList.remove(\'hide\');drawUI()">QUITTER</button></div></div>';if(fishInfo){fishScr.innerHTML='<div class="shopWin" style="max-width:410px;text-align:left">'+hdr+'<p style="font-size:12px">Clique vite sur <b>⚡ REMONTER</b> jusqu\'à 100% !<br>• Pièces: 34,5% | Niveaux: 20% | Potions: 18% | Kraken: 12% | Blossom: 6% | Wind Aura: 4% | +1 RB: 2,5% | Mushroom: 1,2% | Trail: 0,8% | VIP: 0,5% | Astral: 0,3% | Void: 0,1% | Omega: 0,05%</p></div>';return;}if(!fishCaught)fishScr.innerHTML='<div class="shopWin" style="max-width:340px;text-align:center">'+hdr+'<div style="position:relative;width:44px;height:160px;background:#0f172a;border:3px solid #fff;border-radius:12px;margin:8px auto;overflow:hidden"><div id="fgB" style="position:absolute;bottom:0;width:100%;height:'+fishGauge+'%;background:#22c55e"></div></div><button class="btn ad" style="padding:10px;font-size:14px" onclick="doReel()">⚡ REMONTER LA LIGNE !</button></div>';else fishScr.innerHTML='<div class="shopWin" style="max-width:350px;text-align:center">'+hdr+'<div style="font-size:48px;margin:6px 0">'+fishCaught.ico+'</div><div style="font-size:14px;font-weight:900;margin-bottom:10px">'+fishCaught.label+'</div><div style="display:flex;gap:10px"><button class="btn" style="background:#2563eb;color:#fff" onclick="if(fishCaught.t===\'c\')st.coins+=fishCaught.v;if(fishCaught.t===\'l\')st.lvl+=fishCaught.v;if(fishCaught.t===\'pot\')st.pots[fishCaught.v]=Math.max(Date.now(),st.pots[fishCaught.v]||0)+900000;save();fishCaught=null;fishGauge=25;drawFishBox()">✅ PRENDRE</button><button class="btn adm" onclick="fishCaught=null;fishGauge=25;drawFishBox()">❌ RELÂCHER</button></div></div>';};
+    fishBtn.onclick=()=>{if(st.rb<2&&!st.adm){alert('🔒 Rebirth 2 requis !');return;}mScr.classList.add('hide');directFish=true;fishCaught=null;fishGauge=25;drawFishBox();};
+    const telG=document.querySelector('#pScr .appGrid');if(telG){[['🎣','Pêche','#0284c7',()=>fishBtn.click()],['🌍','Mondes','#38bdf8',()=>openWorldPicker()],['🔄','Rebirth','#0ea5e9',()=>renderRebirthModal()]].forEach(a=>{const d=document.createElement('div');d.className='app';d.innerHTML='<div class="appIco" style="background:'+a[2]+'">'+a[0]+'</div>'+a[1];d.onclick=()=>{pScr.classList.add('hide');paused=false;a[3]();};telG.appendChild(d);});}
+    const bossMeta=[{n:'CYBER OVERLORD (W1)',hp:320,atk:12,col:'#38bdf8',rew:2500},{n:'MAGMA TITAN (W2)',hp:1100,atk:16,col:'#f97316',rew:12000},{n:'TOXIC HYDRA (W3)',hp:4200,atk:20,col:'#22c55e',rew:60000},{n:'VOID ARCHITECT (W4)',hp:16000,atk:24,col:'#a855f7',rew:300000},{n:'SOLAR SERAPH (W5)',hp:70000,atk:28,col:'#facc15',rew:1500000},{n:'CRYO LEVIATHAN (W6)',hp:300000,atk:32,col:'#22d3ee',rew:8000000},{n:'CHRONO SPHINX (W7)',hp:1300000,atk:36,col:'#d97706',rew:45000000},{n:'BIO GOD-CORE (W8)',hp:5500000,atk:42,col:'#10b981',rew:250000000}];
+    let activeBoss=null,pShots=[],bShots=[],pHp=100,pMaxHp=100,bossKilledW={},lastW8BossT=0,abGauge=0,abNeed=30,abOverdriveEnd=0,lastCoinN=0;
+    window.spawnWorldBoss=wIdx=>{const bm=bossMeta[Math.min(7,wIdx)]||bossMeta[0];obs=[];coins=[];pShots=[];bShots=[];pMaxHp=100+st.rb*15;pHp=pMaxHp;activeBoss={wIdx,n:bm.n,x:480,y:105,vx:3.0,hp:bm.hp,maxHp:bm.hp,atk:bm.atk,col:bm.col,rew:bm.rew,warnX:-1,warnT:0};beep(220,'sawtooth',.4);};
+    const admBossBtn=document.createElement('button');admBossBtn.className='btn adm';admBossBtn.textContent='👾 SPAWN BOSS DU MONDE';admBossBtn.onclick=()=>{aScr.classList.add('hide');if(!run)go(false);setTimeout(()=>spawnWorldBoss(curW.id),80);};document.querySelector('#aScr .cols .box:first-child').appendChild(admBossBtn);
+    const prevDrawAll=drawUI;drawUI=()=>{prevDrawAll();const cw=worlds[st.wId]||worlds[0];document.getElementById('wGrid').innerHTML='<button class="btn" style="background:linear-gradient(90deg,#0284c7,#38bdf8);color:#fff" onclick="openWorldPicker()">🌍 CHOISIR UN MONDE ('+cw.n+')</button>';document.getElementById('rbBtn').textContent='🔄 Rebirth';const unl=st.rb>=2||st.adm;fishBtn.textContent=unl?"🎣 PÊCHE À L'ŒUF":"🔒 PÊCHE À L'ŒUF (REBIRTH 2)";};
+    setInterval(()=>{
+      if(directFish&&!fishCaught&&!fishInfo){fishGauge=Math.max(0,fishGauge-1.1);const b=document.getElementById('fgB');if(b)b.style.height=fishGauge+'%';}
+      if(!run){activeBoss=null;pShots=[];bShots=[];bossKilledW={};abGauge=0;abNeed=30;abOverdriveEnd=0;lastCoinN=0;return;}
+      if(paused||ttMode)return;
+      const slowStep=Math.min(4.6,2.4+(curW.id*0.2)+(fc/24000));
+      obs.forEach(o=>{if(!freeze)o.v=slowStep;});coins.forEach(g=>{if(!freeze)g.v=slowStep*0.95;});
+      const ab=liveData.abuseEnd>Date.now();
+      if(ab){
+        const curC=st.qD.coin||0;if(curC>lastCoinN&&lastCoinN>0&&Date.now()>abOverdriveEnd){abGauge+=(curC-lastCoinN);if(abGauge>=abNeed){abGauge=0;abNeed+=15;abOverdriveEnd=Date.now()+5000;comboTxt='🔥 OVERDRIVE (5S IMMORTEL) ! PROCHAIN : '+abNeed+' 🪙';comboT=95;beep(920,'triangle',.35);}}
+        lastCoinN=curC;
+        if(Date.now()<abOverdriveEnd){inv=10;obs.forEach(o=>{boom(o.x+o.w/2,o.y+15,'#fbbf24');coins.push({x:o.x+o.w/2,y:o.y+15,r:14,v:3.5,gift:true});});obs=[];}
+        ctx.save();ctx.fillStyle='rgba(15,23,42,0.85)';ctx.fillRect(330,506,300,18);ctx.strokeStyle='#fbbf24';ctx.lineWidth=2;ctx.strokeRect(330,506,300,18);
+        const pOv=Date.now()<abOverdriveEnd?((abOverdriveEnd-Date.now())/5000):Math.min(1,abGauge/abNeed);
+        ctx.fillStyle=Date.now()<abOverdriveEnd?'#ef4444':'#fbbf24';ctx.fillRect(332,508,296*pOv,14);
+        ctx.fillStyle='#fff';ctx.font='900 10px sans-serif';ctx.textAlign='center';ctx.fillText(Date.now()<abOverdriveEnd?'🔥 IMMORTEL DESTRUCTEUR !':'⚡ JAUGE ABUSE : '+abGauge+'/'+abNeed+' PIÈCES',480,518);ctx.restore();
       }
-      oldFillRect(x,y,w,h);
+      if(!activeBoss){const endScore=curW.req+800+(curW.id*400);if(curW.id<7&&score>=endScore&&!bossKilledW[curW.id]){bossKilledW[curW.id]=1;spawnWorldBoss(curW.id);}if(curW.id===7&&Date.now()-lastW8BossT>=300000){lastW8BossT=Date.now();spawnWorldBoss(7);}return;}
+      obs=[];const b=activeBoss,curLs=lasersList.find(x=>x.id===st.ls)||lasersList[0];
+      b.x+=b.vx;if(b.x<120||b.x>840)b.vx*=-1;
+      if(fc%curLs.rate===0){pShots.push({x:p.x+p.w/2,y:p.y-8,dmg:curLs.dmg,col:curLs.col,w:curLs.w});beep(720,'square',.04);}
+      if(fc%55===0){bShots.push({x:b.x-45,y:b.y+35,vx:(p.x+25-(b.x-45))*0.011,vy:4.8});bShots.push({x:b.x+45,y:b.y+35,vx:(p.x+25-(b.x+45))*0.011,vy:4.8});}
+      if(fc%155===0){b.warnX=p.x+p.w/2;b.warnT=48;}
+      if(b.warnT>0){b.warnT--;if(b.warnT===1&&Math.abs((p.x+p.w/2)-b.warnX)<34&&inv<=0&&!god){pHp-=b.atk*1.5;inv=35;boom(p.x+25,p.y+25,'#ef4444');}}
+      for(let i=pShots.length-1;i>=0;i--){const s=pShots[i];s.y-=14;if(Math.abs(s.x-b.x)<68&&Math.abs(s.y-b.y)<45){b.hp-=s.dmg;boom(s.x,s.y,s.col);pShots.splice(i,1);if(b.hp<=0){const rw=b.rew*(st.rb+1);st.coins+=rw;addXP(1500);activeBoss=null;pShots=[];bShots=[];comboTxt='🏆 BOSS VAINCU ! +🪙 '+fmt(rw);comboT=110;save();return;}}else if(s.y<0)pShots.splice(i,1);}
+      for(let i=bShots.length-1;i>=0;i--){const s=bShots[i];s.x+=s.vx;s.y+=s.vy;if(Math.hypot(s.x-(p.x+p.w/2),s.y-(p.y+p.h/2))<26&&inv<=0&&!god){pHp-=b.atk;inv=30;boom(p.x+25,p.y+25,'#ef4444');bShots.splice(i,1);if(pHp<=0){activeBoss=null;over();return;}}else if(s.y>550)bShots.splice(i,1);}
+      if(pHp<=0){activeBoss=null;over();return;}
+      ctx.save();ctx.translate(b.x,b.y);ctx.strokeStyle=b.col;ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,0,58,fc*0.05,fc*0.05+Math.PI*1.5);ctx.stroke();const wf=Math.sin(fc*0.15)*10;ctx.fillStyle='#1e293b';ctx.strokeStyle=b.col;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-78,-10+wf);ctx.lineTo(-25,-30);ctx.lineTo(-25,25);ctx.closePath();ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(78,-10+wf);ctx.lineTo(25,-30);ctx.lineTo(25,25);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#0f172a';ctx.beginPath();ctx.moveTo(0,-42);ctx.lineTo(44,0);ctx.lineTo(0,42);ctx.lineTo(-44,0);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle=b.col;ctx.beginPath();ctx.arc(0,0,18,0,Math.PI*2);ctx.fill();ctx.resetTransform();
+      if(b.warnT>0){ctx.fillStyle=b.warnT<10?'rgba(239,68,68,0.75)':'rgba(239,68,68,0.22)';ctx.fillRect(b.warnX-22,b.y+35,44,505);}
+      pShots.forEach(s=>{ctx.fillStyle=s.col;ctx.fillRect(s.x-s.w/2,s.y,s.w,22);});bShots.forEach(s=>{ctx.fillStyle='#ef4444';ctx.beginPath();ctx.arc(s.x,s.y,9,0,Math.PI*2);ctx.fill();});
+      ctx.fillStyle='rgba(15,23,42,0.88)';ctx.fillRect(230,36,500,22);ctx.fillStyle='#ef4444';ctx.fillRect(232,38,496*Math.max(0,b.hp/b.maxHp),18);ctx.fillStyle='#fff';ctx.font='900 12px sans-serif';ctx.textAlign='center';ctx.fillText('👾 '+b.n+' : '+fmt(Math.max(0,b.hp))+' / '+fmt(b.maxHp),480,51);
+      ctx.fillStyle='#0f172a';ctx.fillRect(p.x-5,p.y-14,p.w+10,8);ctx.fillStyle='#22c55e';ctx.fillRect(p.x-4,p.y-13,(p.w+8)*Math.max(0,pHp/pMaxHp),6);ctx.restore();
+    },25);
+    const new3Eggs=[
+      {id:'e_astral',n:'Astral Egg (75M)',p:75000000,col:'#c084fc',pool:[
+        {id:'pet_ast1',n:'Stardust Fox',ico:'🦊',r:'Commun',ch:45,m:4000},
+        {id:'pet_ast2',n:'Nebula Owl',ico:'🦉',r:'Rare',ch:30,m:6500},
+        {id:'pet_ast3',n:'Comet Wolf',ico:'🐺',r:'Epique',ch:18,m:10000},
+        {id:'pet_ast4',n:'Galaxy Dragon',ico:'🐉',r:'Legendaire',ch:6.5,m:18500},
+        {id:'pet_ast5',n:'Celestial Phoenix',ico:'🦅',r:'Mythique',ch:0.5,m:35000}
+      ]},
+      {id:'e_void',n:'Void Egg (850M)',p:850000000,col:'#f43f5e',pool:[
+        {id:'pet_vd1',n:'Shadow Imp',ico:'👿',r:'Commun',ch:48,m:45000},
+        {id:'pet_vd2',n:'Abyssal Stalker',ico:'🦈',r:'Rare',ch:30,m:75000},
+        {id:'pet_vd3',n:'Eclipse Serpent',ico:'🐍',r:'Epique',ch:15,m:120000},
+        {id:'pet_vd4',n:'Oblivion Leviathan',ico:'🐋',r:'Legendaire',ch:6.7,m:220000},
+        {id:'pet_vd5',n:'Chrono Overlord',ico:'⏳',r:'Divin',ch:0.3,m:500000}
+      ]},
+      {id:'e_omega',n:'Omega Egg (10B)',p:10000000000,col:'#00f5d4',pool:[
+        {id:'pet_om1',n:'Aether Golem',ico:'🗿',r:'Commun',ch:50,m:600000},
+        {id:'pet_om2',n:'Solar Valkyrie',ico:'👼',r:'Rare',ch:28,m:1000000},
+        {id:'pet_om3',n:'Infinity Hydra',ico:'🐲',r:'Epique',ch:15,m:1800000},
+        {id:'pet_om4',n:'Genesis Titan',ico:'🤖',r:'Legendaire',ch:6.85,m:3500000},
+        {id:'pet_om5',n:'Omnipotent Architect',ico:'👁️‍🗨️',r:'Transcendant',ch:0.15,m:10000000}
+      ]}
+    ];
+    new3Eggs.forEach(ne=>{
+      if(!eggs.find(e=>e.id===ne.id))eggs.push(ne);
+      ne.pool.forEach(p=>{if(!allPets.find(ap=>ap.id===p.id))allPets.push(p);});
+    });
+    const prevShopEggsVip=renderShop;
+    renderShop=()=>{
+      prevShopEggsVip();
+      if(curTab==='passes'){
+        document.getElementById('shopBody').innerHTML='<div class="card" style="border-color:#38bdf8"><h4>XP PASS (3x XP)</h4><div class="ico">📘</div><button class="buyBtn'+(st.pass.xp?' owned':'')+'" onclick="buyPass(\'xp\',2500)">'+(st.pass.xp?'OWNED ✓':'🪙 2,500')+'</button></div><div class="card" style="border-color:#22c55e"><h4>2x SCORE PASS</h4><div class="ico">⚡</div><button class="buyBtn'+(st.pass.x2?' owned':'')+'" onclick="buyPass(\'x2\',2500)">'+(st.pass.x2?'OWNED ✓':'🪙 2,500')+'</button></div><div class="card" style="width:230px;border-color:#fbbf24"><h4>👑 VIP PASS (DODGE PASS+)</h4><div class="ico">👑</div><p>100 Paliers Pass+ + 3x Coins + 2x XP + Shield!</p><button class="buyBtn'+(st.pass.vip?' owned':'')+'" onclick="buyPass(\'vip\',50000)">'+(st.pass.vip?'OWNED ✓':'🪙 50K')+'</button><button class="buyBtn" style="background:#d97706" onclick="if(st.adm){st.pass.vip=1;save();renderShop();alert(\'👑 VIP Pass activé (Test Admin) !\');}else alert(\'VIP Pass ($14.99) disponible au lancement officiel !\')">OR $14.99</button></div>';
+      }
     };
-    const lobbyStyle=document.createElement('style');
-    lobbyStyle.textContent=`
-      #coopLobby{background:linear-gradient(rgba(2,6,23,.48),rgba(2,6,23,.72)),url('menu.jpg') center/cover no-repeat!important;justify-content:space-between;padding:14px 18px}
-      .lbTop{width:100%;display:flex;justify-content:space-between;align-items:center}
-      .lbGrp{background:rgba(15,23,42,.88);border:2px solid #38bdf8;border-radius:14px;padding:6px 14px;font-weight:900;font-size:13px;display:flex;align-items:center;gap:8px}
-      .lbMid{display:flex;align-items:center;justify-content:center;gap:70px;flex:1}
-      .invCircle{width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.16);border:3px solid rgba(255,255,255,.65);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;color:#fff;cursor:pointer;box-shadow:0 0 20px rgba(56,189,248,.4);transition:.15s}
-      .invCircle:hover{transform:scale(1.08);background:rgba(56,189,248,.35)}
-      .lbBot{width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
-      .lbBarWrap{flex:1;max-width:440px;margin:0 auto;cursor:pointer}
-      .lbBarHint{text-align:center;font-size:11px;font-weight:900;text-shadow:0 1px 3px #000;margin-bottom:3px}
-      .lbMiniBar{background:rgba(15,23,42,.82);border:2px solid rgba(255,255,255,.25);border-radius:10px;padding:7px 12px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800}
-      #bigChatBox{position:absolute;top:46px;left:14px;width:430px;max-width:92vw;height:330px;background:rgba(15,23,42,.92);border:2px solid #475569;border-radius:14px;display:flex;flex-direction:column;padding:8px;z-index:120;backdrop-filter:blur(6px)}
-      .bcRow{display:flex;align-items:center;gap:8px;background:rgba(30,41,59,.75);padding:5px 8px;border-radius:8px;margin-bottom:4px;font-size:12px}
-      .bcAva{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:11px;color:#fff;flex-shrink:0}
-    `;
-    document.head.appendChild(lobbyStyle);
-    const coopScr=document.createElement('div');coopScr.id='coopLobby';coopScr.className='scr hide';coopScr.style.zIndex='88';
-    document.getElementById('wrap').appendChild(coopScr);
-    let chatScope='monde',bigChatOpen=false,mutedUsers={},lobbySeenChat=globalChat.length;
-    function openCoopLobby(){
-      mScr.classList.add('hide');pScr.classList.add('hide');coopScr.classList.remove('hide');
-      renderCoopLobby();
+    const chatDayKey='nbd_chat_'+Math.floor(Date.now()/86400000);
+    let savedChat24=JSON.parse(localStorage.getItem(chatDayKey)||'null');
+    if(!savedChat24){savedChat24={m:[{u:'Player-1916',c:'#ef4444',t:'Salut tout le monde !'},{u:'_NooB0_0',c:'#22c55e',t:'Prêt pour farmer ?'}],s:[{u:'ThunderMouse',c:'#38bdf8',t:'GG !'}]};localStorage.setItem(chatDayKey,JSON.stringify(savedChat24));}
+    liveData.worldChat=savedChat24.m;srvChat=savedChat24.s;
+    const saveChat24=()=>localStorage.setItem(chatDayKey,JSON.stringify({m:liveData.worldChat,s:srvChat}));
+    window.sendCoopMsg=()=>{const i=document.getElementById('coopMsgI')||document.getElementById('menuMsgI'),v=i&&i.value.trim();if(!v)return;const msg={u:st.name,c:'#38bdf8',t:v};if(chatChan==='Monde')liveData.worldChat.push(msg);else srvChat.push(msg);saveChat24();if(!document.getElementById('coopLobby')?.classList.contains('hide'))openCoopLobby();renderMenuChat();};
+var chatChan='Monde',srvChat=[{u:'ThunderMouse',c:'#38bdf8',t:'GG !'}];
+    let menuChatPop=false;
+    function renderMenuChat(){
+      const rBox=document.querySelector('#mScr .cols .box:last-child');if(!rBox)return;
+      document.getElementById('rows').style.maxHeight='195px';
+      let mc=document.getElementById('menuChatArea');if(!mc){mc=document.createElement('div');mc.id='menuChatArea';mc.style.marginTop='6px';rBox.appendChild(mc);}
+      const list=chatChan==='Monde'?liveData.worldChat:srvChat,last=list[list.length-1]||{u:'Système',c:'#38bdf8',t:'Chat réinitialisé toutes les 24h'};
+      mc.innerHTML='<div style="cursor:pointer;background:#020617;border:2px solid #334155;border-radius:10px;padding:5px 8px;font-size:11px" onclick="menuChatPop=!menuChatPop;renderMenuChat()"><div style="color:#cbd5e1;font-size:10px">Appuyez sur <span style="color:#ef4444">[Entrée]</span> pour discuter (Reset 24h)</div><div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b style="color:'+(last.c||'#ef4444')+'">'+last.u+':</b> '+last.t+'</div></div>';
+      let pop=document.getElementById('menuBigChat');if(menuChatPop){if(!pop){pop=document.createElement('div');pop.id='menuBigChat';pop.style.cssText='position:absolute;top:40px;left:14px;width:430px;max-width:92vw;height:340px;background:rgba(15,23,42,.95);border:2px solid #475569;border-radius:14px;display:flex;flex-direction:column;padding:8px;z-index:130';document.getElementById('wrap').appendChild(pop);}pop.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span style="font-size:11px;color:#cbd5e1">Signaler/Couper le son 🚫</span><div style="display:flex;gap:4px"><button class="tab'+(chatChan==='Monde'?' act':'')+'" onclick="chatChan=\'Monde\';renderMenuChat()">Monde</button><button class="tab'+(chatChan==='Serveur'?' act':'')+'" onclick="chatChan=\'Serveur\';renderMenuChat()">Serveur</button></div><button class="closeX" onclick="menuChatPop=false;renderMenuChat()">X</button></div><div style="flex:1;overflow-y:auto">'+list.map(m=>'<div class="bcRow"><div class="bcAva" style="background:'+(m.c||'#38bdf8')+'">'+m.u[0].toUpperCase()+'</div><div style="flex:1"><b style="color:'+(m.c||'#38bdf8')+'">'+m.u+':</b> '+m.t+'</div><span style="opacity:.6">🚫</span></div>').join('')+'</div><div style="display:flex;gap:4px;margin-top:4px"><input id="menuMsgI" style="border-radius:14px;text-align:left" placeholder="Entrez du texte ..." onkeydown="if(event.key===\'Enter\')sendCoopMsg()"><button class="btn ad" style="width:auto;border-radius:14px" onclick="sendCoopMsg()">➤</button></div>';}else if(pop)pop.remove();
     }
-    function closeCoopLobby(){coopScr.classList.add('hide');bigChatOpen=false;mScr.classList.remove('hide');drawUI();}
-    window.sendLobbyChat=async()=>{
-      const inp=document.getElementById('bcInp'),txt=inp?inp.value.trim():'';
-      if(!txt)return;
-      const msg={u:st.name,full:fullTag(),adm:st.cre||st.adm,scope:chatScope,grp:curDuoId||st.uid,txt:txt.slice(0,90)};
-      globalChat.push(msg);lobbySeenChat=globalChat.length;lastChatSeen=globalChat.length;inp.value='';
-      if(hasDB())try{await fetch(DB_URL.replace(/\/$/,'')+'/gchat.json',{method:'POST',body:JSON.stringify(msg)});}catch(e){}
-      renderCoopLobby();
+    const pBtn=document.getElementById('playBtn');
+    if(pBtn&&!document.getElementById('menuFishBtn')){const fb=document.createElement('button');fb.id='menuFishBtn';fb.className='btn';fb.style.background='linear-gradient(90deg,#0284c7,#06b6d4)';fb.style.color='#fff';fb.onclick=()=>openFishMode();pBtn.after(fb);}
+    const prevShopF1=renderShop;
+    renderShop=()=>{prevShopF1();if(curTab==='passes')document.getElementById('shopBody').innerHTML='<div class="card" style="border-color:#38bdf8"><h4>XP PASS (3x XP)</h4><div class="ico">📘</div><button class="buyBtn'+(st.pass.xp?' owned':'')+'" onclick="buyPass(\'xp\',2500)">'+(st.pass.xp?'OWNED ✓':'🪙 2,500')+'</button></div><div class="card" style="border-color:#22c55e"><h4>2x SCORE PASS</h4><div class="ico">⚡</div><button class="buyBtn'+(st.pass.x2?' owned':'')+'" onclick="buyPass(\'x2\',2500)">'+(st.pass.x2?'OWNED ✓':'🪙 2,500')+'</button></div><div class="card" style="width:230px;border-color:#fbbf24"><h4>👑 VIP PASS (DODGE PASS+)</h4><div class="ico">👑</div><p>100 Paliers Pass+ + 3x Coins + 2x XP + Shield!</p><button class="buyBtn'+(st.pass.vip?' owned':'')+'" onclick="buyPass(\'vip\',50000)">'+(st.pass.vip?'OWNED ✓':'🪙 50K')+'</button><button class="buyBtn" style="background:#d97706" onclick="if(st.adm){st.pass.vip=1;save();renderShop();alert(\'👑 VIP Pass activé (Test Admin) !\');}else alert(\'VIP Pass ($14.99) disponible au lancement officiel !\')">OR $14.99</button></div>';};
+
+    let fishMode=false,fishPct=20,fishPrize=null,fishHelp=false;
+    window.openFishMode=()=>{if(st.rb<1&&!st.adm){alert('🔒 Rebirth 1 requis pour pêcher !');return;}document.getElementById('sScr').classList.remove('hide');fishMode=true;fishPrize=null;fishHelp=false;fishPct=20;drawFishMode();};
+    function rollFish13(){
+      const r=Math.random()*100;
+      if(r<0.05){addPetToBag('pet_om5');return{ico:'💠',txt:'Omega Egg -> Omnipotent Architect [TRANSCENDANT] !'};}
+      if(r<0.15){addPetToBag('pet_vd5');return{ico:'🕳️',txt:'Void Egg -> Chrono Overlord [DIVIN] !'};}
+      if(r<0.55){addPetToBag('pet_ast5');return{ico:'🌌',txt:'Astral Egg -> Celestial Phoenix [MYTHIQUE] !'};}
+      if(r<1.05){st.pass.vip=1;return{ico:'👑',txt:'VIP PASS [TRÈS RARE] débloqué !'};}
+      if(r<1.85){if(!st.ot.includes('t8'))st.ot.push('t8');st.tr='t8';return{ico:'💫',txt:'Vitesse Lumière Traînée [LÉGENDAIRE] x3 !'};}
+      if(r<3.05){addPetToBag('p11');return{ico:'🍄',txt:'Mushroom Egg -> Agony !'};}
+      if(r<5.55){st.rb=Math.min(32,st.rb+1);return{ico:'🔄',txt:'+1 Renaissance offerte !'};}
+      if(r<9.55){if(!st.oa.includes('a2'))st.oa.push('a2');st.au='a2';return{ico:'🌪️',txt:'Wind Aura [RARE] x1.5 !'};}
+      if(r<15.55){addPetToBag('p8');return{ico:'🌸',txt:'Blossom Egg -> Blossom Dragon !'};}
+      if(r<27.55){addPetToBag('p4');return{ico:'🥚',txt:'Kraken Egg -> Kraken !'};}
+      if(r<45.55){const k=['xp','coins','luck'][Math.floor(Math.random()*3)];return{ico:'🧪',txt:'+1 Potion 2x '+k.toUpperCase()+' (15 min)',t:'pot',k};}
+      if(r<65.55){const l=[1,3,5][Math.floor(Math.random()*3)];return{ico:'📘',txt:'+'+l+' Niveaux !',t:'lvl',v:l};}
+      const c=[100,500,2500][Math.floor(Math.random()*3)];return{ico:'🪙',txt:'+'+c+' Pièces !',t:'c',v:c};
+    }
+    function drawFishMode(){
+      if(!fishMode)return;
+      const b=document.getElementById('shopBody');
+      if(fishHelp){b.innerHTML='<div style="width:100%;max-width:560px;background:#0f172a;border:2px solid #38bdf8;border-radius:12px;padding:12px;text-align:left;font-size:11px;line-height:1.5"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><b style="color:#38bdf8;font-size:13px">ℹ️ GUIDE &amp; CHANCES DE PÊCHE (100%)</b><button class="sbtn" onclick="fishHelp=false;drawFishMode()">⬅ RETOUR</button></div><b>Comment pêcher :</b> Clique vite sur <b>⚡ REMONTER LA LIGNE !</b> jusqu\'à ce que la jauge bleue avec le poisson atteigne 100%, puis clique sur <b>PRENDRE</b> ou <b>RELÂCHER</b>.<br><br>• 🪙 Pièces (100, 500, 2 500) : <b>34,45 %</b> | 📘 +1/+3/+5 Niveaux : <b>20 %</b> | 🧪 +1 Potion (15m) : <b>18 %</b><br>• 🥚 +1 Kraken Egg : <b>12 %</b> | 🌸 +1 Blossom Egg : <b>6 %</b> | 🌪️ Wind Aura [RARE] x1.5 : <b>4 %</b><br>• 🔄 +1 Renaissance : <b>2,5 %</b> | 🍄 +1 Mushroom Egg : <b>1,2 %</b> | 💫 Vitesse Lumière Traînée x3 : <b>0,8 %</b><br>• 👑 + VIP [TRÈS RARE] : <b>0,5 %</b> | 🌌 +1 Astral Egg (75M) : <b>0,4 %</b> | 🕳️ +1 Void Egg (850M) : <b>0,1 %</b> | 💠 +1 Omega Egg (10B) : <b>0,05 %</b></div>';return;}
+      const infoBtn='<button class="sbtn" style="border-color:#38bdf8;color:#38bdf8;margin-bottom:6px" onclick="fishHelp=true;drawFishMode()">ℹ️ INFO &amp; CHANCES [I]</button>';
+      if(!fishPrize)b.innerHTML='<div style="width:100%;max-width:420px;background:linear-gradient(180deg,#0f294a,#09172e);border:3px solid #38bdf8;border-radius:16px;padding:14px;text-align:center"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="color:#38bdf8">🎣 REMONTE LA PRISE !</b>'+infoBtn+'</div><div style="position:relative;width:44px;height:165px;background:#020617;border:3px solid #fff;border-radius:14px;margin:8px auto;overflow:hidden"><div id="fishFill" style="position:absolute;bottom:0;width:100%;height:'+fishPct+'%;background:linear-gradient(180deg,#38bdf8,#0284c7)"></div><div id="fishIco" style="position:absolute;left:50%;transform:translateX(-50%);bottom:calc('+fishPct+'% - 14px);font-size:22px">🐟</div></div><button class="btn ad" style="padding:10px;font-size:13px" onclick="fishPct=Math.min(100,fishPct+20);if(fishPct>=100)fishPrize=rollFish13();drawFishMode()">⚡ REMONTER LA LIGNE !</button></div>';
+      else b.innerHTML='<div style="width:100%;max-width:420px;background:linear-gradient(180deg,#0f294a,#09172e);border:3px solid #38bdf8;border-radius:16px;padding:16px;text-align:center">'+infoBtn+'<div style="font-size:52px;margin:6px 0">'+fishPrize.ico+'</div><div style="font-weight:900;font-size:14px;margin-bottom:12px">'+fishPrize.txt+'</div><div style="display:flex;gap:10px"><button class="btn" style="background:#0284c7;color:#fff;padding:9px" onclick="if(fishPrize.t===\'pot\')st.pots[fishPrize.k]=Math.max(Date.now(),st.pots[fishPrize.k]||0)+900000;if(fishPrize.t===\'lvl\')st.lvl+=fishPrize.v;if(fishPrize.t===\'c\')st.coins+=fishPrize.v;save();drawUI();fishPrize=null;fishPct=20;drawFishMode()">✅ PRENDRE</button><button class="btn adm" style="padding:9px" onclick="fishPrize=null;fishPct=20;drawFishMode()">❌ RELÂCHER</button></div></div>';
+    }
+    window.addEventListener('keydown',e=>{if(fishMode&&(e.key==='i'||e.key==='I')){fishHelp=!fishHelp;drawFishMode();}});
+    setInterval(()=>{if(fishMode&&!fishPrize&&!fishHelp){fishPct=Math.max(0,fishPct-1.1);const f=document.getElementById('fishFill'),ic=document.getElementById('fishIco');if(f)f.style.height=fishPct+'%';if(ic)ic.style.bottom='calc('+fishPct+'% - 14px)';}},30);
+
+    const pHomeGrid=document.querySelector('#pScr .appGrid');
+    if(pHomeGrid&&!document.getElementById('appFish')){
+      pHomeGrid.innerHTML+='<div class="app" id="appFish" onclick="togglePhone(false);openFishMode()"><div class="appIco" style="background:#0284c7">🎣</div>Pêche</div><div class="app" onclick="phoneGo(\'tp\')"><div class="appIco" style="background:#0ea5e9">🌍</div>TP Monde</div><div class="app" onclick="phoneGo(\'evboard\')"><div class="appIco" style="background:#7c3aed">📅</div>Events</div><div class="app" onclick="togglePhone(false);openRbModal()"><div class="appIco" style="background:#ec4899">🔄</div>Rebirth</div>';
+    }
+    openRbModal=()=>{
+      const curM=st.rb>0?rebirths[st.rb-1].m:1,nxt=st.rb<32?rebirths[st.rb]:null,ok=nxt&&(st.lvl>=nxt.req||st.adm),pct=nxt?Math.min(100,Math.round((st.lvl/nxt.req)*100)):100;
+      document.getElementById('sScr').classList.remove('hide');fishMode=false;
+      document.getElementById('shopBody').innerHTML='<div style="width:100%;max-width:450px;background:linear-gradient(180deg,#38bdf8,#0284c7);border:4px solid #0f172a;border-radius:18px;padding:14px;text-align:center;box-shadow:0 0 25px rgba(56,189,248,.6)"><h2 style="font-size:24px;text-shadow:0 2px 4px #000;margin-bottom:6px">~Rebirth~</h2><div style="background:#facc15;color:#0f172a;border:2px solid #0f172a;display:inline-block;padding:4px 22px;border-radius:12px;font-weight:900;font-size:15px;margin-bottom:10px">'+(nxt?'Level '+nxt.req:'MAX (32/32)')+'</div><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><div style="flex:1;background:#4ade80;color:#0f172a;border:2px solid #0f172a;padding:10px;border-radius:12px;font-weight:900;font-size:15px">🪙 x'+curM+' Coins</div><div style="font-size:24px;text-shadow:0 2px 3px #000">▶</div><div style="flex:1;background:#4ade80;color:#0f172a;border:2px solid #0f172a;padding:10px;border-radius:12px;font-weight:900;font-size:15px">🪙 x'+(nxt?nxt.m:curM)+' Coins</div></div><p style="font-size:12px;font-weight:800;text-shadow:0 1px 2px #000;margin-bottom:6px">Rebirth resets your coins &amp; levels!</p><div style="position:relative;height:24px;background:#1e3a5f;border:2px solid #0f172a;border-radius:12px;overflow:hidden;margin-bottom:10px"><div style="width:'+pct+'%;height:100%;background:#38bdf8"></div><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;text-shadow:0 1px 2px #000">'+(nxt?'Level '+fmt(st.lvl)+' / '+nxt.req:'MAX')+'</div></div>'+(nxt?'<div style="display:flex;gap:8px"><button class="btn" style="background:'+(ok?'#22c55e':'#9ca3af')+';color:#fff;border:2px solid #0f172a;padding:9px;font-size:13px" onclick="if('+ok+'){st.rb++;st.lvl=1;st.xp=0;st.coins=0;save();openRbModal();drawUI();}else alert(\'Niveau insuffisant !\')">'+(ok?'REBIRTH !':'Need level '+nxt.req)+'</button><button class="btn" style="background:#2dd4bf;color:#0f172a;border:2px solid #0f172a;padding:9px;font-size:13px" onclick="if(st.adm){st.rb++;save();openRbModal();drawUI();alert(\'👑 Skip Rebirth : tout conservé !\');}else alert(\'Skip Rebirth ($0.50) garde tes Coins et Niveaux !\')">Skip Rebirth! ($0.50)</button></div>':'')+'</div>';
     };
-    function renderCoopLobby(){
-      if(coopScr.classList.contains('hide'))return;
-      const au=auras.find(x=>x.id===st.au)||auras[0];
-      const petsRow=st.petBag.filter(x=>st.eqPets.includes(x.uid)).slice(0,4).map(inst=>{const po=allPets.find(z=>z.id===inst.pid);return po?po.ico:'';}).join(' ');
-      const visMsgs=globalChat.filter(m=>!mutedUsers[m.u]&&(chatScope==='monde'||m.grp===(curDuoId||st.uid)));
-      const lastM=visMsgs[visMsgs.length-1],hasNew=globalChat.length>lobbySeenChat;
-      const colsAva=['#ef4444','#3b82f6','#22c55e','#a855f7','#f59e0b','#ec4899'];
-      const chatModal=bigChatOpen?`<div id="bigChatBox">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:12px;font-weight:800">
-          <span>Signaler / Couper le son 🚫</span>
-          <div style="display:flex;gap:4px">
-            <button class="it ${chatScope==='monde'?'on':''}" onclick="chatScope='monde';renderCoopLobby()">Monde</button>
-            <button class="it ${chatScope==='serveur'?'on':''}" onclick="chatScope='serveur';renderCoopLobby()">Serveur</button>
-            <button class="closeX" style="padding:2px 8px;font-size:12px" onclick="bigChatOpen=false;renderCoopLobby()">✖</button>
-          </div>
-        </div>
-        <div style="flex:1;overflow-y:auto" id="bcList">${visMsgs.map((m,i)=>{
-          const nm=(m.u||'Joueur').replace(/\[.*?\]/g,'').trim()||'J';
-          const bg=colsAva[nm.charCodeAt(0)%colsAva.length];
-          return '<div class="bcRow"><div class="bcAva" style="background:'+bg+'">'+nm[0].toUpperCase()+'</div><div style="flex:1"><b style="color:'+bg+'">'+nm+':</b> '+m.txt+'</div><button style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:14px" title="Couper le son" onclick="mutedUsers[\''+m.u+'\']=1;renderCoopLobby()">🚫</button></div>';
-        }).join('')||'<div style="text-align:center;color:#94a3b8;margin-top:90px">Aucun message. Dis bonjour à tes potes !</div>'}</div>
-        <div style="display:flex;gap:6px;margin-top:6px"><input id="bcInp" placeholder="Entrez du texte ..." style="text-align:left;border-radius:16px;padding:7px 12px;margin:0;border-color:#64748b" onkeydown="if(event.key==='Enter')sendLobbyChat()"><button style="background:none;border:none;color:#fff;font-size:22px;cursor:pointer" onclick="sendLobbyChat()">➤</button></div>
-      </div>`:'';
-      coopScr.innerHTML=`${chatModal}
-        <div class="lbTop">
-          <button class="sbtn" onclick="closeCoopLobby()">⬅ MENU</button>
-          <div style="display:flex;gap:8px;align-items:center">
-            <div class="lbGrp">👥 GROUPE ${curDuoId?'2':'1'}/3</div>
-            <button class="sbtn" style="border-color:#38bdf8;color:#38bdf8;padding:6px 12px" onclick="openPhoneMenu()">📱 TEL [P]</button>
-          </div>
-        </div>
-        <div class="lbMid">
-          <div style="text-align:center"><div class="invCircle" onclick="inviteFriendCG()">+</div><div style="font-size:12px;font-weight:800;margin-top:4px">Inviter</div></div>
-          <div style="display:flex;flex-direction:column;align-items:center">
-            <div style="font-size:22px;margin-bottom:6px;min-height:26px">${petsRow}</div>
-            <div style="width:94px;height:94px;border-radius:50%;border:4px solid ${au.col};display:flex;align-items:center;justify-content:center;box-shadow:0 0 24px ${au.col}">
-              <div style="width:66px;height:66px;background:${st.col};box-shadow:0 0 18px ${st.col};border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:34px">${st.ico||''}</div>
-            </div>
-            <div style="margin-top:8px;background:rgba(15,23,42,.88);border:2px solid #fbbf24;border-radius:10px;padding:4px 12px;font-weight:900;font-size:13px">👑 ${st.name.toUpperCase()}</div>
-            <button class="btn ad" style="margin-top:8px;padding:7px 18px;font-size:13px" onclick="coopScr.classList.add('hide');go(false)">▶ LANCER LA PARTIE</button>
-          </div>
-          <div style="text-align:center"><div class="invCircle" onclick="inviteFriendCG()">+</div><div style="font-size:12px;font-weight:800;margin-top:4px">Inviter</div></div>
-        </div>
-        <div class="lbBot">
-          <div style="display:flex;gap:6px">
-            <button class="sbtn" onclick="coopScr.classList.add('hide');qScr.classList.remove('hide');renderQuests()">📋 Quêtes</button>
-            <button class="sbtn" onclick="closeCoopLobby()">🏆 Top</button>
-            <button class="sbtn" onclick="coopScr.classList.add('hide');cScr.classList.remove('hide');renderClan()">🛡️ ${st.clanTag||'Clan'}</button>
-            <button class="sbtn" onclick="coopScr.classList.add('hide');sScr.classList.remove('hide');setTab('pets',document.getElementById('tabPets'))">🛒 Boutique</button>
-          </div>
-          <div class="lbBarWrap" onclick="bigChatOpen=true;lobbySeenChat=globalChat.length;renderCoopLobby()">
-            <div class="lbBarHint">Appuyez sur <span style="color:#ef4444">[Entrée]</span> pour discuter</div>
-            <div class="lbMiniBar">
-              <div style="position:relative;font-size:20px">💬${hasNew?'<span class="dot" style="top:-3px;right:-4px;width:10px;height:10px"></span>':''}</div>
-              <div style="overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${lastM?'<span style="color:#f43f5e">'+lastM.u+':</span> '+lastM.txt:'<span style="color:#94a3b8">Clique ici pour discuter avec tes amis...</span>'}</div>
-            </div>
-          </div>
-        </div>`;
-      if(bigChatOpen){const l=document.getElementById('bcList'),i=document.getElementById('bcInp');if(l)l.scrollTop=l.scrollHeight;if(i)i.focus();}
+    const prevPhoneGoF3=phoneGo;
+    phoneGo=app=>{
+      prevPhoneGoF3(app);const sub=document.getElementById('phoneSub');
+      if(app==='tp')sub.innerHTML='<h3>🌍 TP MONDE</h3><div style="overflow-y:auto;max-height:210px">'+worlds.map(w=>{const unl=st.adm||st.rb>=w.rb;return '<button class="btn '+(st.wId===w.id?'ad':'alt')+'" onclick="if('+unl+'){setW('+w.id+');togglePhone(false);}else alert(\'🔒 Rebirth '+w.rb+' requis !\')">'+w.n+' '+(unl?'(TP)':'🔒 RB '+w.rb)+'</button>';}).join('')+'</div><button class="btn alt" onclick="phoneGoBack()">⬅ RETOUR</button>';
+      if(app==='evboard'){const now=Date.now(),slot=Math.floor(now/900000),inS=now%900000,nxt=fullEvents[(slot+1)%fullEvents.length],rem=900000-inS,abTxt=liveData.abuseEnd>now?'🪩 ADMIN ABUSE x100 ACTIF !':"Pas d'Admin Abuse prévu pour le moment";sub.innerHTML='<div style="background:#1e1b4b;border:2px solid #a855f7;border-radius:10px;padding:6px;text-align:center;font-size:11px"><div style="color:#4ade80;font-weight:900">'+abTxt+'</div><div style="display:flex;justify-content:space-between;margin-top:6px;text-align:left"><div><small>Événement suivant</small><div style="color:'+nxt.col+';font-weight:900">'+nxt.n+'</div><div style="font-size:28px;margin:4px 0">'+nxt.ico+'</div><b>'+Math.floor(rem/60000)+'min '+Math.floor((rem%60000)/1000)+'s</b></div><div style="border-left:1px solid #475569;padding-left:6px"><small>En file d\'attente :</small>'+[1,2,3,4,5].map(k=>'<div>'+fullEvents[(slot+k)%fullEvents.length].ico+' '+Math.floor((rem+(k-1)*900000)/60000)+'m</div>').join('')+'</div></div></div><button class="btn alt" onclick="phoneGoBack()">⬅ RETOUR</button>';}
+    };
+    const prevDrawUIF3=drawUI;
+    drawUI=()=>{prevDrawUIF3();const rb=document.getElementById('rbBtn');if(rb)rb.textContent='🔄 REBIRTH';const fb=document.getElementById('menuFishBtn');if(fb)fb.textContent=(st.rb>=1||st.adm)?'🎣 PÊCHE':'🔒 PÊCHE (RB 1)';renderMenuChat();};
+    const oldFishBtn=document.getElementById('menuFishBtn');if(oldFishBtn)oldFishBtn.remove();
+    const pGridClean=document.querySelector('#pScr .appGrid');
+    if(pGridClean){
+      const baseApps=Array.from(pGridClean.children).slice(0,12);
+      pGridClean.innerHTML='';baseApps.forEach(a=>pGridClean.appendChild(a));
+      pGridClean.innerHTML+='<div class="app" onclick="togglePhone(false);if(typeof openDirectFish===\'function\')openDirectFish();else openFishMode()"><div class="appIco" style="background:#0284c7">🎣</div>Pêche</div><div class="app" onclick="phoneGo(\'tp\')"><div class="appIco" style="background:#0ea5e9">🌍</div>TP Monde</div><div class="app" onclick="phoneGo(\'evboard\')"><div class="appIco" style="background:#7c3aed">📅</div>Events</div><div class="app" onclick="togglePhone(false);openRbModal()"><div class="appIco" style="background:#ec4899">🔄</div>Rebirth</div>';
     }
-    const prevPhoneGoCoop=phoneGo;
-    phoneGo=app=>{if(app==='duo'){openCoopLobby();return;}prevPhoneGoCoop(app);};
-    window.addEventListener('keydown',e=>{
-      if(e.key==='Enter'&&!coopScr.classList.contains('hide')&&document.activeElement.tagName!=='INPUT'){
-        e.preventDefault();bigChatOpen=true;lobbySeenChat=globalChat.length;renderCoopLobby();
+    const prevPhoneClean=phoneGo;
+    phoneGo=app=>{
+      if(app==='index'){togglePhone(false);openIdx();return;}
+      prevPhoneClean(app);const sub=document.getElementById('phoneSub');
+      if(app==='tp')sub.innerHTML='<h3>🌍 TP MONDE (LANCE LA PARTIE)</h3><div style="overflow-y:auto;max-height:210px">'+worlds.map(w=>{const unl=st.adm||st.rb>=w.rb;return '<button class="btn '+(st.wId===w.id?'ad':'alt')+'" onclick="if('+unl+'){setW('+w.id+');togglePhone(false);go();}else alert(\'🔒 Rebirth '+w.rb+' requis !\')">'+w.n+' '+(unl?'▶ JOUER':'🔒 RB '+w.rb)+'</button>';}).join('')+'</div><button class="btn alt" onclick="phoneGoBack()">⬅ RETOUR</button>';
+      if(app==='evboard'){const now=Date.now(),slot=Math.floor(now/900000),inS=now%900000,nxt=fullEvents[(slot+1)%fullEvents.length],rem=900000-inS,abTxt=liveData.abuseEnd>now?'🪩 ADMIN ABUSE x100 ACTIF !':"Pas d'Admin Abuse prévu pour le moment";sub.innerHTML='<div style="background:#1e1b4b;border:2px solid #a855f7;border-radius:10px;padding:6px;text-align:center;font-size:11px"><div style="color:#4ade80;font-weight:900">'+abTxt+'</div><div style="display:flex;justify-content:space-between;margin-top:6px;text-align:left"><div><small>Événement suivant</small><div style="color:'+nxt.col+';font-weight:900">'+nxt.n+'</div><div style="font-size:28px;margin:4px 0">'+nxt.ico+'</div><b>'+Math.floor(rem/60000)+'min '+Math.floor((rem%60000)/1000)+'s</b></div><div style="border-left:1px solid #475569;padding-left:6px"><small>En file d\'attente :</small>'+[1,2,3,4,5].map(k=>'<div>'+fullEvents[(slot+k)%fullEvents.length].ico+' '+Math.floor((rem+(k-1)*900000)/60000)+'m</div>').join('')+'</div></div></div><button class="btn alt" onclick="phoneGoBack()">⬅ RETOUR</button>';}
+    };
+    const prevDrawUIClean=drawUI;
+    drawUI=()=>{prevDrawUIClean();const b=document.getElementById('menuFishBtn');if(b)b.remove();};
+    document.querySelectorAll('#pScr .app').forEach(a=>{
+      const t=a.textContent.trim();
+      if(t==='Events'||t==='TP Monde'||t==='Mondes'||t==='Monde')a.remove();
+    });
+    function cleanPhoneApps(){
+      const g=document.querySelector('#pScr .appGrid');if(!g)return;
+      Array.from(g.children).forEach(a=>{const t=a.textContent.trim();if(['Events','TP Monde','Mondes','Monde','Rebirth'].includes(t))a.remove();});
+      if(!document.getElementById('appIdea')){const d=document.createElement('div');d.id='appIdea';d.className='app';d.innerHTML='<div class="appIco" style="background:linear-gradient(180deg,#facc15,#eab308)">💡</div>Idée';d.onclick=()=>{togglePhone(false);openReportModal();};g.appendChild(d);}
+    }
+    const prevTogglePhoneI1=togglePhone;
+    togglePhone=show=>{prevTogglePhoneI1(show);cleanPhoneApps();};
+    cleanPhoneApps();
+    let repStep=1,repSub='',repDet='',repDesc='',repWhen='',repUser='';
+    const repSubjects=[
+      {id:'pet',ico:'❓',lbl:'Pet disparu',q:'Comment a-t-il disparu ?',opts:['Il a été volé','Disparu après un échange','Disparu après être revenu dans le jeu','Disparu après la renaissance','Disparu dans la machine de fusion','Disparu tout seul de l\'inventaire','Je ne sais pas']},
+      {id:'scam',ico:'⇅',lbl:'On m\'a arnaqué',q:'Comment l\'arnaque s\'est-elle passée ?',opts:['Pendant un échange (Trade)','Fausse promesse de don','Usurpation de pseudo','Autre méthode']},
+      {id:'cheat',ico:'🚫',lbl:'Signaler un tricheur',q:'Quel type de triche ?',opts:['Score impossible / Speedhack','Duplication de Pets ou Pièces','Insultes ou spam dans le chat','Autre triche']},
+      {id:'buy',ico:'🛍️',lbl:'Problème d\'achat',q:'Quel achat pose problème ?',opts:['VIP Pass / Dodge Pass+','Pack de Pièces','Skip Rebirth','Œuf ou Potion non reçu']},
+      {id:'bug',ico:'👾',lbl:'Bug dans le jeu',q:'Où se trouve le bug ?',opts:['Pendant une partie (blocs / score)','Boutique / Œufs / Fusion','Téléphone / Clans / Chat','Pêche à l\'œuf']},
+      {id:'idea',ico:'💡',lbl:'Idée pour le jeu',q:'Quelle catégorie d\'idée ?',opts:['Nouveau Monde ou Événement','Nouveaux Œufs, Pets ou Traits','Nouvelle fonctionnalité Téléphone / Clan','Amélioration du gameplay']},
+      {id:'other',ico:'💬',lbl:'Autre',q:'De quoi s\'agit-il ?',opts:['Question sur le jeu','Partenariat / Création de contenu','Autre demande']}
+    ];
+    window.openReportModal=()=>{repStep=1;repSub='';repDet='';repDesc='';repWhen='';repUser=st.name||'Player';renderReportModal();};
+    function renderReportModal(){
+      let sc=document.getElementById('repScr');if(!sc){sc=document.createElement('div');sc.id='repScr';sc.className='scr';sc.style.zIndex='140';document.getElementById('wrap').appendChild(sc);}
+      sc.classList.remove('hide');
+      const curS=repSubjects.find(x=>x.id===repSub);
+      const steps=['1 Sujet','2 Détails','3 Description','4 Contact','5 Envoi'].map((s,i)=>'<span style="padding:3px 10px;border-radius:12px;font-size:11px;font-weight:900;background:'+(repStep===i+1?'#fff':'#1e293b')+';color:'+(repStep===i+1?'#0f172a':'#94a3b8')+';border:1px solid #475569">'+s+'</span>').join(' ');
+      let body='',hint='',canNext=false;
+      if(repStep===1){
+        hint='Choisissez un sujet';canNext=!!repSub;
+        body='<h3 style="margin-bottom:10px;font-size:16px">De quoi voulez-vous nous parler ?</h3><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">'+repSubjects.map(s=>'<div onclick="repSub=\''+s.id+'\';repDet=\'\';renderReportModal()" style="background:'+(repSub===s.id?'#334155':'#263040')+';border:2px solid '+(repSub===s.id?'#38bdf8':'#3b4759')+';border-radius:10px;padding:12px 6px;text-align:center;cursor:pointer"><div style="font-size:28px;margin-bottom:4px">'+s.ico+'</div><div style="font-size:11px;font-weight:900">'+s.lbl+'</div></div>').join('')+'</div>';
+      }else if(repStep===2&&curS){
+        hint='Répondez : « '+curS.q+' »';canNext=!!repDet;
+        body='<h3 style="margin-bottom:10px;font-size:16px">'+curS.q+'</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+curS.opts.map(o=>'<div onclick="repDet=\''+o.replace(/'/g,"\\'")+'\';renderReportModal()" style="background:'+(repDet===o?'#334155':'#263040')+';border:2px solid '+(repDet===o?'#38bdf8':'#3b4759')+';border-radius:8px;padding:9px 12px;display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;font-weight:800"><span>'+(repDet===o?'🔘':'⚪')+'</span><span>'+o+'</span></div>').join('')+'</div>';
+      }else if(repStep===3){
+        hint='Expliquez quand et comment cela est arrivé';canNext=repDesc.trim().length>=3;
+        body='<h3 style="margin-bottom:8px;font-size:16px">Décrivez en détail (Quoi, Quand et Comment) :</h3><input id="repWhenI" value="'+repWhen+'" oninput="repWhen=this.value" placeholder="Quand est-ce arrivé ? (ex: Aujourd\'hui vers 13h, après un échange...)" style="text-align:left;margin-bottom:8px;padding:8px"><textarea id="repDescI" oninput="repDesc=this.value;document.getElementById(\'repNextB\').style.opacity=this.value.trim().length>=3?1:0.5" placeholder="Expliquez tout ici..." style="width:100%;height:110px;background:#020617;border:2px solid #38bdf8;border-radius:8px;color:#fff;padding:8px;font-size:12px;resize:none">'+repDesc+'</textarea>';
+      }else if(repStep===4){
+        hint='Vérifiez votre pseudo avant l\'envoi';canNext=true;
+        body='<h3 style="margin-bottom:8px;font-size:16px">Vos informations de joueur :</h3><input value="'+repUser+'" oninput="repUser=this.value" placeholder="Votre pseudo en jeu" style="text-align:left;padding:8px;margin-bottom:8px"><div style="background:#1e293b;padding:10px;border-radius:8px;font-size:12px;color:#cbd5e1">📊 Stats jointes automatiquement : <b>Lvl '+fmt(st.lvl)+' | RB '+st.rb+' | Coins '+fmt(st.coins)+'</b></div>';
+      }else if(repStep===5&&curS){
+        hint='Prêt à envoyer à mfezai13127@gmail.com';canNext=true;
+        body='<h3 style="margin-bottom:8px;font-size:16px;color:#4ade80">✅ Récapitulatif de votre message :</h3><div style="background:#1e293b;padding:10px;border-radius:8px;font-size:12px;line-height:1.6"><b>Sujet :</b> '+curS.lbl+'<br><b>Détail :</b> '+repDet+'<br><b>Quand :</b> '+(repWhen||'Non précisé')+'<br><b>Message :</b> '+repDesc+'<br><b>Destinataire :</b> mfezai13127@gmail.com</div>';
+      }
+      sc.innerHTML='<div style="width:94%;max-width:720px;background:#1f2733;border:3px solid #475569;border-radius:18px;padding:16px;position:relative;box-shadow:0 0 35px #000"><button onclick="document.getElementById(\'repScr\').classList.add(\'hide\')" style="position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:#111827;color:#fff;border:3px solid #fff;font-weight:900;font-size:16px;cursor:pointer">X</button><h2 style="text-align:center;font-size:20px;margin-bottom:8px">Signaler un problème / Idée</h2><div style="text-align:center;margin-bottom:12px">'+steps+'</div><div style="background:#171e29;border-radius:12px;padding:14px;min-height:220px">'+body+'</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">'+(repStep>1?'<button class="btn alt" style="width:120px;padding:9px" onclick="repStep--;renderReportModal()">Retour</button>':'<div style="width:120px"></div>')+'<span style="font-size:12px;font-weight:800;color:#cbd5e1">'+hint+'</span><button id="repNextB" class="btn" style="width:130px;padding:9px;background:linear-gradient(180deg,#38bdf8,#0284c7);color:#fff;opacity:'+(canNext?1:0.5)+'" onclick="nextReportStep('+canNext+')">'+(repStep===5?'Envoyer ✉️':'Suivant')+'</button></div></div>';
+    }
+    window.nextReportStep=ok=>{
+      if(repStep===3)ok=repDesc.trim().length>=3;
+      if(!ok)return;
+      if(repStep<5){repStep++;renderReportModal();return;}
+      const curS=repSubjects.find(x=>x.id===repSub);
+      const subj=encodeURIComponent('[Neon Block Dodge] '+curS.lbl+' - '+repUser);
+      const mailBody=encodeURIComponent('Joueur : '+repUser+'\nSujet : '+curS.lbl+'\nDétail : '+repDet+'\nQuand : '+repWhen+'\nDescription : '+repDesc+'\nStats : Lvl '+fmt(st.lvl)+' | RB '+st.rb+' | Coins '+fmt(st.coins));
+      window.open('mailto:mfezai13127@https://gmail.com');
+      document.getElementById('repScr').classList.add('hide');
+      alert('✅ Votre message a été préparé et envoyé vers mfezai13127@gmail.com !');
+    };
+    const wipeExtraApps=()=>document.querySelectorAll('#pScr .app').forEach(a=>{if(/TP Monde|Events|Rebirth|Mondes/i.test(a.textContent))a.remove();});
+    setInterval(wipeExtraApps,200);
+    wipeExtraApps();
+    drawUI();
+    function fixPhoneFishAndIdx(){
+      document.querySelectorAll('#pScr .app').forEach(a=>{
+        const txt=a.textContent.trim();
+        if(txt.includes('Pêche')){
+          a.innerHTML='<div class="appIco" style="background:#0284c7">🎣</div>Pêche à l\'œuf';
+          a.onclick=()=>{
+            togglePhone(false);
+            const mBtn=Array.from(document.querySelectorAll('#mScr button')).find(b=>b.textContent.includes('PÊCHE'));
+            if(mBtn)mBtn.click();
+          };
+        }
+        if(txt.includes('Index')){
+          a.onclick=()=>{
+            document.getElementById('pScr').classList.add('hide');
+            const iBtn=document.getElementById('idxOpenBtn');
+            if(iBtn)iBtn.click();else openIdx();
+          };
+        }
+      });
+    }
+    const prevToggleFix=togglePhone;
+    togglePhone=show=>{prevToggleFix(show);fixPhoneFishAndIdx();};
+    fixPhoneFishAndIdx();
+    function bindRealPhoneApps(){
+      document.querySelectorAll('#pScr .app').forEach(a=>{
+        const txt=a.textContent.trim();
+        if(txt.includes('Pêche')){
+          const na=a.cloneNode(true);
+          na.removeAttribute('onclick');
+          na.innerHTML='<div class="appIco" style="background:#0284c7">🎣</div>Pêche à l\'œuf';
+          na.addEventListener('click',()=>{
+            document.getElementById('pScr').classList.add('hide');
+            const mBtn=Array.from(document.querySelectorAll('#mScr button')).find(b=>b.textContent.toUpperCase().includes('PÊCHE'));
+            if(mBtn)mBtn.click();
+          });
+          a.replaceWith(na);
+        }else if(txt.includes('Index')){
+          const na=a.cloneNode(true);
+          na.removeAttribute('onclick');
+          na.addEventListener('click',()=>{
+            document.getElementById('pScr').classList.add('hide');
+            const iBtn=document.getElementById('idxOpenBtn');
+            if(iBtn)iBtn.click();
+          });
+          a.replaceWith(na);
+        }
+      });
+    }
+    setInterval(bindRealPhoneApps,400);
+    bindRealPhoneApps();
+    document.querySelectorAll('#pScr .app').forEach(a=>{
+      if(a.textContent.includes('Pêche'))a.innerHTML='<div class="appIco" style="background:#0284c7">🎣</div>Pêche à l\'œuf';
+    });
+    const lastPhoneGo=window.phoneGo;
+    window.phoneGo=function(app){
+      if(app==='index'){
+        document.getElementById('pScr').classList.add('hide');
+        if(typeof renderIdx==='function')renderIdx();
+        else if(typeof openIdx==='function')openIdx();
+        return;
+      }
+      if(app==='fish'||app==='peche'){
+        document.getElementById('pScr').classList.add('hide');
+        const btn=Array.from(document.querySelectorAll('#mScr button')).find(b=>b.textContent.toUpperCase().includes('PÊCHE'));
+        if(btn)btn.click();
+        return;
+      }
+      lastPhoneGo(app);
+    };
+    const realIdxFn=document.getElementById('idxOpenBtn')?.onclick;
+    if(realIdxFn)window.openIdx=realIdxFn;
+    window.launchRealFish=()=>{
+      if(st.rb<1&&!st.adm){alert('🔒 Rebirth 1 requis pour pêcher !');return;}
+      directFish=true;fishCaught=null;fishInfo=false;fishGauge=25;
+      drawFishBox();
+    };
+    function fixPhoneExact(){
+      document.querySelectorAll('#pScr .app').forEach(a=>{
+        const t=a.textContent.trim();
+        if(t.includes('Pêche')){
+          a.innerHTML='<div class="appIco" style="background:#0284c7">🎣</div>Pêche à l\'œuf';
+          a.setAttribute('onclick','document.getElementById("pScr").classList.add("hide");launchRealFish();');
+        }
+        if(t.includes('Index')){
+          a.setAttribute('onclick','document.getElementById("pScr").classList.add("hide");if(typeof openIdx==="function")openIdx();');
+        }
+      });
+    }
+    setInterval(fixPhoneExact,300);
+    fixPhoneExact();
+    const origIdxClick=document.getElementById('idxOpenBtn')?.onclick;
+    if(origIdxClick)window.openIdx=origIdxClick;
+    const origPhoneGoFix=window.phoneGo;
+    window.phoneGo=function(app){
+      if(app==='index'){
+        document.getElementById('pScr').classList.add('hide');
+        if(origIdxClick)origIdxClick();
+        return;
+      }
+      origPhoneGoFix(app);
+    };
+    document.querySelectorAll('#pScr .app').forEach(a=>{
+      const t=a.textContent.trim();
+      if(t.includes('Pêche')){
+        const cl=a.cloneNode(true);
+        cl.removeAttribute('onclick');
+        cl.innerHTML='<div class="appIco" style="background:#0284c7">🎣</div>Pêche à l\'œuf';
+        cl.onclick=()=>{
+          if(st.rb<1&&!st.adm){alert('🔒 Rebirth 1 requis !');return;}
+          document.getElementById('pScr').classList.add('hide');
+          directFish=true;fishCaught=null;fishInfo=false;fishGauge=25;
+          drawFishBox();
+        };
+        a.replaceWith(cl);
+      }else if(t.includes('Index')){
+        const cl=a.cloneNode(true);
+        cl.removeAttribute('onclick');
+        cl.onclick=()=>{
+          document.getElementById('pScr').classList.add('hide');
+          if(origIdxClick)origIdxClick();
+        };
+        a.replaceWith(cl);
       }
     });
-    setInterval(()=>{if(!coopScr.classList.contains('hide')&&document.activeElement.id!=='bcInp')renderCoopLobby();},1500);
+    window.openIdx=function(){
+      document.getElementById('idxScr').classList.remove('hide');
+      if(typeof renderIdx==='function')renderIdx();
+    };
+    const origPhoneGoEnd=window.phoneGo;
+    window.phoneGo=function(app){
+      if(app==='index'){
+        document.getElementById('pScr').classList.add('hide');
+        window.openIdx();
+        return;
+      }
+      origPhoneGoEnd(app);
+    };
+    document.querySelectorAll('#pScr .app').forEach(a=>{
+      const t=a.textContent.trim();
+      if(t.includes('Pêche')){
+        const cl=a.cloneNode(true);
+        cl.removeAttribute('onclick');
+        cl.innerHTML='<div class="appIco" style="background:#0284c7">🎣</div>Pêche à l\'œuf';
+        cl.onclick=()=>{
+          if(st.rb<1&&!st.adm){alert('🔒 Rebirth 1 requis !');return;}
+          document.getElementById('pScr').classList.add('hide');
+          directFish=true;fishCaught=null;fishInfo=false;fishGauge=25;
+          drawFishBox();
+        };
+        a.replaceWith(cl);
+      }else if(t.includes('Index')){
+        const cl=a.cloneNode(true);
+        cl.removeAttribute('onclick');
+        cl.onclick=()=>{
+          document.getElementById('pScr').classList.add('hide');
+          window.openIdx();
+        };
+        a.replaceWith(cl);
+      }
+    });
+    window.sendCoopMsg=()=>{
+      const i=document.getElementById('menuMsgI')||document.getElementById('coopMsgI');
+      const v=i&&i.value.trim();if(!v)return;
+      const msg={u:st.name||'Player',c:'#38bdf8',t:v};
+      if(chatChan==='Monde')liveData.worldChat.push(msg);else srvChat.push(msg);
+      if(typeof saveChat24==='function')saveChat24();
+      if(i)i.value='';
+      renderMenuChat();
+      const box=document.querySelector('#menuBigChat > div:nth-child(2)');
+      if(box)box.scrollTop=box.scrollHeight;
+    };
+    window.addEventListener('keydown',e=>{
+      const m=document.getElementById('mScr');
+      if(e.key==='Enter'&&m&&!m.classList.contains('hide')&&!menuChatPop&&document.activeElement.tagName!=='INPUT'){
+        menuChatPop=true;renderMenuChat();
+        setTimeout(()=>document.getElementById('menuMsgI')?.focus(),30);
+      }
+    });
+    const prevSendChat15=window.sendCoopMsg;
+    window.sendCoopMsg=()=>{
+      prevSendChat15();
+      while(liveData.worldChat.length>15)liveData.worldChat.shift();
+      while(srvChat.length>15)srvChat.shift();
+      if(typeof saveChat24==='function')saveChat24();
+      renderMenuChat();
+      const box=document.querySelector('#menuBigChat > div:nth-child(2)');
+      if(box)box.scrollTop=box.scrollHeight;
+    };
+    while(liveData.worldChat.length>15)liveData.worldChat.shift();
+    while(srvChat.length>15)srvChat.shift();
+    window.openCoopLobby=function(){
+      let lb=document.getElementById('coopLobby');
+      if(!lb){lb=document.createElement('div');lb.id='coopLobby';lb.className='scr';document.getElementById('wrap').appendChild(lb);}
+      lb.classList.remove('hide');
+      const eqP=(st.eqPets||[]).map(u=>{const it=(st.petBag||[]).find(x=>x.uid===u),po=it&&allPets.find(z=>z.id===it.pid);return po?po.ico:'';}).filter(Boolean);
+      const list=chatChan==='Monde'?liveData.worldChat:srvChat;
+      const last=list[list.length-1]||{u:st.name||'Player',c:'#ef4444',t:'Salut tout le monde !',adm:st.adm,rb:st.rb,lvl:st.lvl};
+      const tagAdm=last.adm?'<span style="color:#4ade80">✅ [ADMIN]</span> ':'';
+      const tagStat='[RB '+(last.rb??st.rb)+'] [LVL '+fmt(last.lvl??st.lvl)+'] ';
+      const popHtml=bigChatOpen?'<div id="bigChatBox" style="top:auto;bottom:68px;left:auto;right:18px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span style="font-size:11px;color:#cbd5e1">Max 15 msgs • Reset 24h</span><div style="display:flex;gap:4px"><button class="tab'+(chatChan==='Monde'?' act':'')+'" onclick="chatChan=\'Monde\';openCoopLobby()">Monde</button><button class="tab'+(chatChan==='Serveur'?' act':'')+'" onclick="chatChan=\'Serveur\';openCoopLobby()">Serveur</button></div><button class="closeX" onclick="bigChatOpen=false;openCoopLobby()">X</button></div><div id="coopMsgList" style="flex:1;overflow-y:auto">'+list.map(m=>'<div class="bcRow"><div class="bcAva" style="background:'+(m.c||'#38bdf8')+'">'+m.u[0].toUpperCase()+'</div><div style="flex:1"><b style="color:'+(m.c||'#ef4444')+'">'+(m.adm?'[ADMIN] ':'')+m.u+':</b> '+m.t+'</div></div>').join('')+'</div><div style="display:flex;gap:4px;margin-top:4px"><input id="coopMsgI" style="border-radius:14px;text-align:left" placeholder="Entrez du texte ..." onkeydown="if(event.key===\'Enter\')sendCoopLobbyMsg()"><button class="btn ad" style="width:auto;border-radius:14px" onclick="sendCoopLobbyMsg()">➤</button></div></div>':'';
+      lb.innerHTML='<div class="lbTop"><button class="sbtn" onclick="bigChatOpen=false;document.getElementById(\'coopLobby\').classList.add(\'hide\')">⬅ MENU</button><div style="display:flex;gap:6px"><div class="lbGrp">👥 GROUPE 1/3</div><button class="sbtn" onclick="togglePhone(true)">📱 TEL [P]</button></div></div><div class="lbMid"><div style="text-align:center"><div class="invCircle" onclick="alert(\'Lien d\\\'invitation Duo copié !\')">+</div><div style="font-size:11px;font-weight:800;margin-top:4px">Inviter</div></div><div style="text-align:center"><div style="font-size:22px;letter-spacing:4px;margin-bottom:6px;min-height:28px">'+(eqP.join(' ')||'👾 👾 👾')+'</div><div style="width:74px;height:74px;background:'+st.col+';border:3px solid rgba(255,255,255,.35);border-radius:14px;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 0 22px '+st.col+'">👑</div><div style="background:rgba(15,23,42,.85);border:1px solid #fbbf24;border-radius:8px;padding:3px 12px;margin:8px auto 6px;font-weight:900;font-size:12px;display:inline-block">👑 '+st.name+'</div><br><button class="btn ad" style="padding:8px 18px;font-size:12px;width:auto" onclick="bigChatOpen=false;document.getElementById(\'coopLobby\').classList.add(\'hide\');go()">▶ LANCER LA PARTIE</button></div><div style="text-align:center"><div class="invCircle" onclick="alert(\'Lien d\\\'invitation Duo copié !\')">+</div><div style="font-size:11px;font-weight:800;margin-top:4px">Inviter</div></div></div><div class="lbBot" style="align-items:flex-end"><div style="display:flex;gap:5px"><button class="sbtn" onclick="document.getElementById(\'coopLobby\').classList.add(\'hide\');openQuests()">📋 Quêtes</button><button class="sbtn" onclick="document.getElementById(\'coopLobby\').classList.add(\'hide\')">🏆 Top</button><button class="sbtn" onclick="document.getElementById(\'coopLobby\').classList.add(\'hide\');openClan()">🛡️ Clan</button><button class="sbtn" onclick="document.getElementById(\'coopLobby\').classList.add(\'hide\');document.getElementById(\'sScr\').classList.remove(\'hide\');renderShop()">🛒 Boutique</button></div><div style="flex:1;max-width:440px;margin-left:auto;cursor:pointer" onclick="bigChatOpen=!bigChatOpen;openCoopLobby()"><div style="text-align:center;font-size:11px;font-weight:900;margin-bottom:3px">Appuyez sur <span style="color:#ef4444">[Entrée]</span> pour discuter</div><div class="lbMiniBar"><span style="position:relative;font-size:18px">💬<span class="dot" style="top:-2px;right:-3px;width:9px;height:9px"></span></span><div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px">'+tagAdm+'<b style="color:'+(last.c||'#ef4444')+'">'+tagStat+last.u+':</b> '+last.t+'</div></div></div></div>'+popHtml;
+      const box=document.getElementById('coopMsgList');if(box)box.scrollTop=box.scrollHeight;
+    };
+    window.sendCoopLobbyMsg=()=>{
+      const i=document.getElementById('coopMsgI'),v=i&&i.value.trim();if(!v)return;
+      const msg={u:st.name||'Player',c:st.adm?'#ef4444':'#38bdf8',t:v,adm:!!st.adm,rb:st.rb,lvl:st.lvl};
+      if(chatChan==='Monde')liveData.worldChat.push(msg);else srvChat.push(msg);
+      while(liveData.worldChat.length>15)liveData.worldChat.shift();
+      while(srvChat.length>15)srvChat.shift();
+      if(typeof saveChat24==='function')saveChat24();
+      openCoopLobby();setTimeout(()=>document.getElementById('coopMsgI')?.focus(),30);
+    };
+    const prevPhoneDuoFix=window.phoneGo;
+    window.phoneGo=function(app){
+      if(app==='duo'){
+        document.getElementById('pScr').classList.add('hide');
+        if(typeof openCoopLobby==='function')openCoopLobby();
+        return;
+      }
+      prevPhoneDuoFix(app);
+    };
+    window.bigChatOpen=false;
+    if(typeof chatChan==='undefined')window.chatChan='Monde';
+    if(typeof srvChat==='undefined')window.srvChat=[{u:'ThunderMouse',c:'#38bdf8',t:'GG !',adm:false,rb:2,lvl:15}];
+    window.addEventListener('keydown',e=>{
+      const lb=document.getElementById('coopLobby');
+      if(e.key==='Enter'&&lb&&!lb.classList.contains('hide')&&!window.bigChatOpen&&document.activeElement.tagName!=='INPUT'){
+        window.bigChatOpen=true;openCoopLobby();
+        setTimeout(()=>document.getElementById('coopMsgI')?.focus(),30);
+      }
+    });
+      var frenzyEnd=0,lastCoinsFrenzy=st.coins,manualMiniUntil=0;
+    const rbEl=document.getElementById('rainBtn');
+    if(rbEl){
+      rbEl.textContent='⚡ FRÉNÉSIE x3 (30S)';
+      rbEl.onclick=()=>{frenzyEnd=Date.now()+30000;alert('⚡ FRÉNÉSIE NÉON x3 LANCÉE (30s) !');};
+    }
+    const gOpt=document.querySelector('#miniEvSel option[value="gold"]');
+    if(gOpt)gOpt.textContent='⚡ Frénésie Néon x3 (30s)';
+    const fmEl=document.getElementById('forceMiniBtn');
+    if(fmEl){
+      const origFm=fmEl.onclick;
+      fmEl.onclick=()=>{
+        const v=document.getElementById('miniEvSel')?.value;
+        if(v==='gold'){frenzyEnd=Date.now()+30000;alert('⚡ FRÉNÉSIE NÉON x3 LANCÉE (30s) !');return;}
+        manualMiniUntil=Date.now()+16000;
+        if(origFm)origFm();
+      };
+    }
+    const stEl=document.getElementById('clrEvBtn');
+    if(stEl){
+      const origSt=stEl.onclick;
+      stEl.onclick=()=>{frenzyEnd=0;manualMiniUntil=0;if(typeof liveData!=='undefined')liveData.miniEv=null;if(origSt)origSt();};
+    }
+    setInterval(()=>{
+      if(typeof liveData!=='undefined'){liveData.srvGiftRain=null;if(Date.now()>manualMiniUntil&&liveData.miniEv)liveData.miniEv=null;}
+      if(!run||paused)return;
+      if(Date.now()<frenzyEnd){
+        if(st.coins>lastCoinsFrenzy)st.coins+=(st.coins-lastCoinsFrenzy)*2;
+        score+=1.5;
+        ctx.save();ctx.fillStyle='#fbbf24';ctx.font='900 14px sans-serif';ctx.textAlign='center';
+        ctx.fillText('⚡ FRÉNÉSIE NÉON x3 : '+Math.ceil((frenzyEnd-Date.now())/1000)+'s',480,32);ctx.restore();
+      }
+      lastCoinsFrenzy=st.coins;
+    },30);
+    setInterval(()=>{
+      if(typeof overdrive!=='undefined')overdrive=false;
+      if(typeof overdriveActive!=='undefined')overdriveActive=false;
+      if(typeof overdriveTimer!=='undefined')overdriveTimer=0;
+      if(typeof abOverdriveEnd!=='undefined')abOverdriveEnd=0;
+      if(typeof abGauge!=='undefined')abGauge=0;
+      if(typeof ovEnd!=='undefined')ovEnd=0;
+      if(typeof ovGauge!=='undefined')ovGauge=0;
+      document.querySelectorAll('button,[id*="overdrive" i]').forEach(el=>{
+        if(/overdrive/i.test(el.id||el.textContent))el.style.display='none';
+      });
+      if(typeof obs!=='undefined'&&Array.isArray(obs)){
+        if(obs.length>12)obs.splice(12);
+        obs.forEach(o=>{
+          if(o.v===0)o.v=3.2;
+          if(o.vy===0)o.vy=3.2;
+          if(o.speed===0)o.speed=3.2;
+        });
+      }
+    },20);
+    window.spawnBoss=()=>{};window.spawnWorldBoss=()=>{};window.launchRealBoss=()=>{};
+    setInterval(()=>{
+      if(typeof boss!=='undefined')boss=null;
+      if(typeof activeBoss!=='undefined')activeBoss=null;
+      if(typeof realBoss!=='undefined')realBoss=null;
+      if(typeof bossKilled!=='undefined')bossKilled={0:1,1:1,2:1,3:1,4:1,5:1,6:1,7:1};
+      if(typeof bossDoneW!=='undefined')bossDoneW={0:1,1:1,2:1,3:1,4:1,5:1,6:1,7:1};
+      if(typeof overdrive!=='undefined')overdrive=false;
+      if(typeof overdriveActive!=='undefined')overdriveActive=false;
+      if(typeof overdriveTimer!=='undefined')overdriveTimer=0;
+      if(typeof abOverdriveEnd!=='undefined')abOverdriveEnd=0;
+      if(typeof abGauge!=='undefined')abGauge=0;
+      if(typeof ovEnd!=='undefined')ovEnd=0;
+      if(typeof ovGauge!=='undefined')ovGauge=0;
+      document.querySelectorAll('button,[id*="overdrive" i]').forEach(el=>{
+        if(/overdrive|boss/i.test(el.id||el.textContent))el.style.display='none';
+      });
+      if(typeof obs!=='undefined'&&Array.isArray(obs)){
+        if(obs.length>12)obs.splice(12);
+        for(let i=0;i<obs.length;i++){
+          const o=obs[i];
+          if(o.v===0)o.v=3.2;if(o.vy===0)o.vy=3.2;if(o.speed===0)o.speed=3.2;
+          for(let j=0;j<i;j++){
+            const p=obs[j];
+            if(Math.abs(o.y-p.y)<75&&Math.abs(o.x-p.x)<105){
+              o.x=(p.x+160+Math.random()*520)%860;
+              if(o.y<0)o.y-=45;
+            }
+          }
+        }
+      }
+    },20);
+    var manualMiniLock=false;
+    const fmBtn=document.getElementById('forceMiniBtn');
+    if(fmBtn){
+      const oldFmClick=fmBtn.onclick;
+      fmBtn.onclick=()=>{
+        const v=document.getElementById('miniEvSel')?.value;
+        if(v==='gold'){frenzyEnd=Date.now()+30000;manualMiniLock=true;manualMiniUntil=Date.now()+30000;alert('⚡ FRÉNÉSIE NÉON x3 LANCÉE (30s) !');return;}
+        manualMiniLock=true;manualMiniUntil=Date.now()+16000;
+        if(oldFmClick)oldFmClick();
+      };
+      if(!document.getElementById('stopMiniBtn')){
+        const sb=document.createElement('button');sb.id='stopMiniBtn';sb.className='btn adm';
+        sb.style.cssText='width:auto;margin:0;padding:5px 8px';sb.textContent='🛑 STOPPER LE MINI-EVENT';
+        sb.onclick=()=>{
+          frenzyEnd=0;manualMiniLock=false;manualMiniUntil=0;
+          if(typeof liveData!=='undefined'){liveData.miniEv=null;liveData.srvGiftRain=null;}
+          if(typeof miniEv!=='undefined')miniEv=null;
+          alert('🛑 Mini-event arrêté !');
+        };
+        fmBtn.after(sb);
+      }
+    }
+    setInterval(()=>{
+      if(typeof liveData!=='undefined'){
+        liveData.srvGiftRain=null;
+        if(liveData.miniEv&&liveData.miniEv.type==='gold')liveData.miniEv=null;
+        if(!manualMiniLock||Date.now()>manualMiniUntil){
+          manualMiniLock=false;
+          if(liveData.miniEv)liveData.miniEv=null;
+          if(typeof miniEv!=='undefined'&&miniEv)miniEv=null;
+        }
+      }
+    },25);
+    window.inspectIdxPet=function(pid,mutName,mutMult){
+      const p=allPets.find(x=>x.id===pid);if(!p)return;
+      const rc=(rarities[p.r]||{c:'#38bdf8'}).c,totM=p.m*(mutMult||1);
+      let box=document.getElementById('idxPetPreview');
+      if(!box){box=document.createElement('div');box.id='idxPetPreview';box.style.cssText='position:fixed;inset:0;background:rgba(2,6,23,.85);display:flex;align-items:center;justify-content:center;z-index:200';document.body.appendChild(box);}
+      box.classList.remove('hide');
+      box.innerHTML='<div style="width:310px;background:#0f172a;border:3px solid '+rc+';border-radius:16px;padding:16px;text-align:center;box-shadow:0 0 25px '+rc+'"><div style="font-size:56px;margin-bottom:6px">'+p.ico+'</div><h3 style="font-size:18px;margin-bottom:4px">'+p.n+'</h3><div style="color:'+rc+';font-weight:900;font-size:12px;margin-bottom:8px">['+p.r.toUpperCase()+'] • '+(mutName||'Normal')+'</div><div style="background:#1e293b;padding:8px;border-radius:10px;font-size:13px;margin-bottom:10px">Multiplicateur base : <b>x'+fmt(p.m)+'</b><br>Avec mutation : <b style="color:#4ade80">x'+fmt(totM)+'</b></div><button class="btn adm" onclick="document.getElementById(\'idxPetPreview\').classList.add(\'hide\')">FERMER</button></div>';
+    };
+    const obsIdx=new MutationObserver(()=>{
+      document.querySelectorAll('#idxRoot .idxPet').forEach(card=>{
+        if(card.dataset.bound)return;card.dataset.bound='1';card.style.cursor='pointer';
+        card.onclick=()=>{
+          const txt=card.textContent.trim();
+          const found=allPets.find(p=>txt.includes(p.n))||allPets[Array.from(card.parentElement.children).indexOf(card)];
+          const actTab=document.querySelector('#idxRoot .idxTab.act');
+          const mObj=eggTraits.find(t=>actTab&&actTab.textContent.includes(t.n||'Normal'))||{n:'Normal',m:1};
+          if(found)window.inspectIdxPet(found.id,mObj.n||'Normal',mObj.m||1);
+        };
+      });
+    });
+    const idxR=document.getElementById('idxRoot');if(idxR)obsIdx.observe(idxR,{childList:true,subtree:true});
+    const obsIdxFix=new MutationObserver(()=>{
+      const allCards=Array.from(document.querySelectorAll('#idxRoot .idxPet'));
+      allCards.forEach((card,globalIdx)=>{
+        if(card.dataset.fixed)return;card.dataset.fixed='1';card.style.cursor='pointer';
+        card.onclick=()=>{
+          const txt=card.textContent.trim();
+          const found=allPets.find(p=>txt.includes(p.n))||allPets[globalIdx];
+          const actTab=document.querySelector('#idxRoot .idxTab.act');
+          const mObj=eggTraits.find(t=>actTab&&actTab.textContent.includes(t.n||'Normal'))||{n:'Normal',m:1};
+          if(found)window.inspectIdxPet(found.id,mObj.n||'Normal',mObj.m||1);
+        };
+      });
+    });
+    const idxR2=document.getElementById('idxRoot');if(idxR2)obsIdxFix.observe(idxR2,{childList:true,subtree:true});
+    drawUI();
+    const rOrder=['Commun','Peu commun','Rare','Epique','Legendaire','Mythique','Secret','Divin','Transcendant'];
+    const sortedIdxPets=[...allPets].sort((a,b)=>rOrder.indexOf(a.r)-rOrder.indexOf(b.r));
+    const obsIdxExact=new MutationObserver(()=>{
+      const allCards=Array.from(document.querySelectorAll('#idxRoot .idxPet'));
+      allCards.forEach((card,globalIdx)=>{
+        card.style.cursor='pointer';
+        card.onclick=()=>{
+          const txt=card.textContent.trim();
+          const found=sortedIdxPets.find(p=>txt.includes(p.n))||sortedIdxPets[globalIdx];
+          const actTab=document.querySelector('#idxRoot .idxTab.act');
+          const mObj=eggTraits.find(t=>actTab&&actTab.textContent.includes(t.n||'Normal'))||{n:'Normal',m:1};
+          if(found)window.inspectIdxPet(found.id,mObj.n||'Normal',mObj.m||1);
+        };
+      });
+    });
+    const idxR3=document.getElementById('idxRoot');if(idxR3)obsIdxExact.observe(idxR3,{childList:true,subtree:true});
+    const hackerEv={id:'ev_hk',n:'Hacker Event',mut:'Hacker',m:15,ico:'💻',col:'#22c55e',bg:'rgba(5,46,22,.45)'};
+    
+    if(!eventsList.find(e=>e.id==='ev_hk'))eventsList.push(hackerEv);
+    const evSelH=document.getElementById('evPick');
+    if(evSelH&&!evSelH.querySelector('option[value="ev_hk"]')){
+      const op=document.createElement('option');op.value='ev_hk';op.textContent='💻 Hacker Event (Hacker 15x)';evSelH.appendChild(op);
+    }
+    var abPowerMult=100;
+    const abBtnH=document.getElementById('abuseNowBtn');
+    if(abBtnH&&!document.getElementById('abMultSel')){
+      const ms=document.createElement('select');ms.id='abMultSel';ms.style.cssText='width:78px;margin:0';
+      ms.innerHTML=[20,30,40,50,60,70,80,90,100].map(v=>'<option value="'+v+'"'+(v===100?' selected':'')+'>x'+v+'</option>').join('');
+      ms.onchange=()=>{abPowerMult=parseInt(ms.value,10);abBtnH.textContent='🪩 ABUSE x'+abPowerMult;};
+      abBtnH.before(ms);
+      const origAbClick=abBtnH.onclick;
+      abBtnH.onclick=()=>{
+        abPowerMult=parseInt(ms.value,10);
+        if(origAbClick)origAbClick();
+        const eh=document.getElementById('evHud');if(eh)eh.textContent='🪩 ADMIN ABUSE x'+abPowerMult+'!';
+      };
+    }
+    setInterval(()=>{
+      if(!run||paused)return;
+      if(liveData.abuseEnd>Date.now()){
+        const eh=document.getElementById('evHud');if(eh)eh.textContent='🪩 ADMIN ABUSE x'+abPowerMult+'!';
+      }
+      if(liveData.multiEv&&liveData.multiEv['ev_hk']>Date.now()&&Array.isArray(obs)){
+        obs.forEach((o,idx)=>{
+          const gCol=(fc+idx)%4<2?'#4ade80':'#15803d';
+          o.c=gCol;o.col=gCol;
+          ctx.fillStyle=gCol;ctx.fillRect(o.x+(Math.random()*6-3),o.y,o.w,o.h);
+          ctx.strokeStyle='#bbf7d0';ctx.lineWidth=1.5;ctx.strokeRect(o.x,o.y,o.w,o.h);
+        });
+      }
+    },25);
+    const obsIdxBySection=new MutationObserver(()=>{
+      document.querySelectorAll('#idxRoot .idxPet').forEach(card=>{
+        card.style.cursor='pointer';
+        card.onclick=()=>{
+          const txt=card.textContent.trim();
+          let found=allPets.find(p=>txt.includes(p.n));
+          if(!found){
+            const grid=card.parentElement;
+            const idxInSec=Array.from(grid.children).indexOf(card);
+            let prev=grid.previousElementSibling,secName='';
+            while(prev){if(prev.textContent.trim()){secName=prev.textContent.trim();break;}prev=prev.previousElementSibling;}
+            const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+            const secPets=allPets.filter(p=>norm(secName).includes(norm(p.r))||norm(p.r).includes(norm(secName)));
+            found=secPets[idxInSec]||sortedIdxPets[Array.from(document.querySelectorAll('#idxRoot .idxPet')).indexOf(card)];
+          }
+          const actTab=document.querySelector('#idxRoot .idxTab.act');
+          const mObj=eggTraits.find(t=>actTab&&actTab.textContent.includes(t.n||'Normal'))||{n:'Normal',m:1};
+          if(found)window.inspectIdxPet(found.id,mObj.n||'Normal',mObj.m||1);
+        };
+      });
+    });
+    const idxR4=document.getElementById('idxRoot');if(idxR4)obsIdxBySection.observe(idxR4,{childList:true,subtree:true});
+    const oldOpenAdmAb=window.openAdmin;
+    window.openAdmin=function(){
+      if(oldOpenAdmAb)oldOpenAdmAb();
+      const evSel=document.getElementById('evPick');
+      if(evSel&&!evSel.querySelector('option[value="ev_hk"]')){
+        const op=document.createElement('option');op.value='ev_hk';op.textContent='💻 Hacker Event (Hacker 15x)';evSel.appendChild(op);
+      }
+      const abBtn=Array.from(document.querySelectorAll('#aScr button')).find(b=>b.textContent.includes('ABUSE'));
+      if(abBtn&&!document.getElementById('abMultSel')){
+        const ms=document.createElement('select');ms.id='abMultSel';ms.style.cssText='width:80px;margin:0';
+        ms.innerHTML=[20,30,40,50,60,70,80,90,100].map(v=>'<option value="'+v+'"'+(v===abPowerMult?' selected':'')+'>x'+v+'</option>').join('');
+        ms.onchange=()=>{abPowerMult=parseInt(ms.value,10);abBtn.textContent='🪩 ADMIN ABUSE x'+abPowerMult;};
+        abBtn.before(ms);
+        const origAb=abBtn.onclick;
+        abBtn.onclick=()=>{abPowerMult=parseInt(ms.value,10);if(origAb)origAb();};
+      }
+    };
+    const idxRootEl=document.getElementById('idxRoot');
+    if(idxRootEl){
+      idxRootEl.addEventListener('click',e=>{
+        const card=e.target.closest('.idxPet');
+        if(!card)return;
+        e.stopImmediatePropagation();
+        const txt=card.textContent.trim();
+        let found=allPets.find(p=>txt.includes(p.n));
+        if(!found){
+          const grid=card.parentElement;
+          const pos=Array.from(grid.children).indexOf(card);
+          let hdr='',node=grid;
+          while(node&&node!==idxRootEl&&!hdr){
+            let prev=node.previousElementSibling;
+            while(prev){
+              const t=prev.textContent.trim();
+              if(t&&!prev.querySelector('.idxPet')){hdr=t;break;}
+              prev=prev.previousElementSibling;
+            }
+            node=node.parentElement;
+          }
+          const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+          const secPets=allPets.filter(p=>hdr&&(norm(hdr).includes(norm(p.r))||norm(p.r).includes(norm(hdr))));
+          found=secPets[pos]||sortedIdxPets[Array.from(idxRootEl.querySelectorAll('.idxPet')).indexOf(card)];
+        }
+        const actTab=idxRootEl.querySelector('.idxTab.act');
+        const mObj=eggTraits.find(t=>actTab&&actTab.textContent.includes(t.n||'Normal'))||{n:'Normal',m:1};
+        if(found)window.inspectIdxPet(found.id,mObj.n||'Normal',mObj.m||1);
+      },true);
+    }
+    var abPowerMult=100;
+    function injectAdminExtras(){
+      const aScrEl=document.getElementById('aScr');if(!aScrEl)return;
+      aScrEl.querySelectorAll('select').forEach(sel=>{
+        const txt=sel.textContent;
+        if((txt.includes('Blood')||txt.includes('Yin')||txt.includes('Event'))&&!sel.querySelector('option[value="ev_hk"]')){
+          const op=document.createElement('option');op.value='ev_hk';op.textContent='💻 Hacker Event (Hacker 15x)';
+          sel.appendChild(op);
+        }
+      });
+      const abBtn=Array.from(aScrEl.querySelectorAll('button')).find(b=>/ABUSE/i.test(b.textContent));
+      if(abBtn&&!document.getElementById('abMultSel')){
+        const ms=document.createElement('select');ms.id='abMultSel';ms.style.cssText='width:82px;margin:0';
+        ms.innerHTML=[20,30,40,50,60,70,80,90,100].map(v=>'<option value="'+v+'"'+(v===abPowerMult?' selected':'')+'>x'+v+'</option>').join('');
+        ms.onchange=()=>{abPowerMult=parseInt(ms.value,10);abBtn.textContent='🪩 ADMIN ABUSE x'+abPowerMult;};
+        abBtn.before(ms);
+        const origAb=abBtn.onclick;
+        abBtn.onclick=()=>{
+          abPowerMult=parseInt(ms.value,10);
+          if(origAb)origAb();
+          liveData.abuseEnd=Date.now()+parseInt((document.getElementById('abD')||document.getElementById('abDurSel'))?.value||900000,10);
+          alert('🪩 ADMIN ABUSE x'+abPowerMult+' LANCÉ !');
+        };
+      }
+    }
+    const obsAdm=new MutationObserver(injectAdminExtras);
+    const aScrNode=document.getElementById('aScr');if(aScrNode)obsAdm.observe(aScrNode,{childList:true,subtree:true,attributes:true});
+    injectAdminExtras();
+    setInterval(()=>{
+      if(!run||paused)return;
+      if(liveData.abuseEnd>Date.now()){
+        const eh=document.getElementById('evHud');if(eh)eh.textContent='🪩 ADMIN ABUSE x'+abPowerMult+'!';
+      }
+      if(liveData.multiEv&&liveData.multiEv['ev_hk']>Date.now()&&Array.isArray(obs)){
+        obs.forEach((o,idx)=>{
+          const gCol=(fc+idx)%4<2?'#4ade80':'#15803d';
+          o.c=gCol;o.col=gCol;
+          ctx.fillStyle=gCol;ctx.fillRect(o.x+(Math.random()*6-3),o.y,o.w,o.h);
+          ctx.strokeStyle='#bbf7d0';ctx.lineWidth=1.5;ctx.strokeRect(o.x,o.y,o.w,o.h);
+        });
+      }
+    },25);
+    drawUI();
   </script>
 </body>
 </html>
