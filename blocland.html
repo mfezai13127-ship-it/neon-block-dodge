@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Blocland.io - Arcade Neon Hub</title>
+    <style>
+        * { box-sizing: border-box; user-select: none; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { margin: 0; background: #070514; color: white; min-height: 100vh; overflow-x: hidden; }
+
+        .arcade-bg { position: fixed; inset: 0; z-index: -1; background: radial-gradient(circle at 50% 15%, #2b1055 0%, #090418 70%); overflow: hidden; transition: 0.4s; }
+        body.theme-cyber .arcade-bg { background: radial-gradient(circle at 50% 15%, #083344 0%, #040d1a 70%); }
+        .neon-grid {
+            position: absolute; bottom: -20%; left: -50%; width: 200%; height: 75%;
+            background-image: linear-gradient(to right, rgba(0, 229, 255, 0.35) 2px, transparent 2px), linear-gradient(to bottom, rgba(255, 0, 128, 0.35) 2px, transparent 2px);
+            background-size: 60px 60px; transform: perspective(450px) rotateX(65deg); animation: gridMove 3s linear infinite;
+        }
+        @keyframes gridMove { 0% { background-position: 0 0; } 100% { background-position: 0 60px; } }
+
+        #global-banner {
+            display: none; background: linear-gradient(90deg, #dc2626, #ff007f, #dc2626);
+            color: white; text-align: center; padding: 10px; font-weight: 900; font-size: 15px;
+            padding-left: 75px; position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+        }
+
+        .friends-dock {
+            position: fixed; top: 0; left: 0; bottom: 0; width: 66px; background: #0a1428;
+            border-right: 2px solid #0077ff; transition: width 0.22s ease-out; z-index: 150;
+            overflow: hidden; display: flex; flex-direction: column;
+        }
+        .friends-dock:hover { width: 310px; border-right-color: #00e5ff; }
+        .dock-mini { display: flex; flex-direction: column; align-items: center; padding-top: 12px; gap: 12px; width: 66px; }
+        .friends-dock:hover .dock-mini { display: none; }
+        .dock-full { display: none; flex-direction: column; width: 310px; height: 100%; }
+        .friends-dock:hover .dock-full { display: flex; }
+
+        .fd-header { background: linear-gradient(135deg, #0077ff, #0044aa); padding: 12px; display: flex; align-items: center; gap: 10px; }
+        .fd-avatar {
+            width: 44px; height: 44px; background: #1e293b; border-radius: 12px; border: 2px solid #38bdf8;
+            display: flex; align-items: center; justify-content: center; font-size: 24px; position: relative; flex-shrink: 0;
+        }
+        .online-dot { width: 12px; height: 12px; background: #00e676; border: 2px solid #0a1428; border-radius: 50%; position: absolute; bottom: -3px; right: -3px; }
+        .red-verified-badge { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; background: #d93025; color: white; border-radius: 50%; font-size: 11px; font-weight: 900; margin-left: 5px; }
+        .mahdi-red-name { color: #ff3d3d; font-weight: 900; }
+
+        /* LES 11 CADRES ANIMES */
+        .frame-0 { border: 3px solid #808080 !important; background: #334155; }
+        .frame-1 { border: 3px solid #2ECC71 !important; box-shadow: inset 0 0 6px #14532d, 0 2px 0 #15803d; }
+        .frame-2 { border: 3px solid #3498DB !important; box-shadow: inset 3px 3px 0 rgba(255,255,255,0.65); }
+        .frame-3 { border: 3px solid #00E5FF !important; box-shadow: 0 0 12px #00E5FF; }
+        .frame-4 { border: 3px dashed #9B59B6 !important; background: #1e1024; box-shadow: 0 0 14px #9B59B6; }
+        .frame-5 { border: 3px solid #F1C40F !important; box-shadow: 0 0 16px #F1C40F; overflow: hidden; }
+        .frame-5::after { content:''; position:absolute; top:0; left:-100%; width:60%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.85),transparent); transform:skewX(-25deg); animation: legShine 3s infinite; }
+        @keyframes legShine { 0%,60% { left:-100%; } 100% { left:160%; } }
+        .frame-6 { border: 3px solid #E74C3C !important; background: #1c0505; animation: magmaPulse 1.4s infinite alternate; }
+        @keyframes magmaPulse { from { box-shadow: 0 0 8px #E74C3C; } to { box-shadow: 0 0 20px #ff6d00, inset 0 0 10px #E74C3C; } }
+        .frame-7 { border: 3px solid #00FF41 !important; background: #0A0A0A; box-shadow: 0 0 12px #00FF41; animation: glitchFrame 0.35s infinite; }
+        @keyframes glitchFrame { 0%,100% { transform:translate(0,0); } 33% { transform:translate(-1px,1px); } 66% { transform:translate(1px,-1px); } }
+        .frame-8 { border: 3px solid #FFD700 !important; background: #FFFDF0; color: #1e293b; box-shadow: 0 0 22px #FFD700; }
+        .frame-9 { border: 3px solid #D946EF !important; background: radial-gradient(circle, #3b0764, #0F172A); box-shadow: 0 0 20px #D946EF; }
+        .frame-10 { border: 4px solid transparent !important; background: linear-gradient(#090418,#090418) padding-box, linear-gradient(45deg,#ff0000,#ff9900,#ffff00,#00ff00,#00ffff,#0000ff,#ff00ff,#ff0000) border-box; animation: prismSpin 2s linear infinite; box-shadow: 0 0 26px #ff007f; }
+        @keyframes prismSpin { 0% { filter: hue-rotate(0deg); } 100% { filter: hue-rotate(360deg); } }
+        .fd-search { display: flex; padding: 8px; gap: 6px; background: #16213e; }
+        .fd-search input { flex: 1; background: #334155; border: none; border-radius: 8px; padding: 8px 10px; color: white; font-weight: bold; outline: none; }
+        .fd-add-btn { background: #0077ff; color: white; border: none; border-radius: 8px; width: 38px; font-weight: 900; cursor: pointer; }
+        .fd-tabs { display: flex; background: #1e293b; }
+        .fd-tab { flex: 1; padding: 10px; border: none; background: transparent; color: #94a3b8; font-weight: 900; cursor: pointer; border-bottom: 3px solid transparent; font-size: 12px; }
+        .fd-tab.active { color: white; border-bottom-color: #00e5ff; background: rgba(255,255,255,0.05); }
+        .fd-list { overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+        .fd-item { display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.05); padding: 8px; border-radius: 10px; }
+        .btn-ref { background: #ef4444; color: white; border: none; width: 28px; height: 28px; border-radius: 6px; font-weight: 900; cursor: pointer; }
+
+        .topbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px 12px 84px; background: rgba(12, 8, 36, 0.85); border-bottom: 2px solid #00e5ff; position: relative; z-index: 40; }
+        .nav-left, .nav-right { display: flex; align-items: center; gap: 10px; }
+        .logo-box { background: linear-gradient(135deg, #ff007f, #ff9800); color: white; font-weight: 900; font-size: 20px; padding: 8px 16px; border-radius: 12px; }
+        .tab-btn { background: rgba(255,255,255,0.08); color: #cbd5e1; border: none; padding: 10px 18px; border-radius: 12px; font-weight: 900; font-size: 15px; cursor: pointer; }
+        .tab-btn.active { background: #00e5ff; color: #050814; box-shadow: 0 0 15px rgba(0, 229, 255, 0.7); }
+        .icon-btn { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; width: 42px; height: 42px; border-radius: 12px; font-size: 20px; cursor: pointer; position: relative; }
+        .notif-dot { position: absolute; top: -4px; right: -4px; width: 14px; height: 14px; background: #ef4444; border: 2px solid #0c0824; border-radius: 50%; }
+        .currency-pill { display: flex; align-items: center; gap: 8px; background: rgba(0,0,0,0.6); padding: 6px 12px; border-radius: 14px; font-weight: 900; font-size: 17px; border: 1px solid rgba(0, 229, 255, 0.4); }
+        .hex-b { width: 26px; height: 26px; background: #00e5ff; color: #00363a; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px; clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%); }
+        .plus-btn { background: #00e676; color: #003300; border: none; border-radius: 8px; width: 26px; height: 26px; font-weight: 900; cursor: pointer; }
+        .resume-btn { background: linear-gradient(135deg, #ffca28, #ff6f00); color: #1a0b00; border: none; padding: 10px 20px; border-radius: 12px; font-weight: 900; font-size: 15px; cursor: pointer; }
+
+        .container { padding: 28px 40px 28px 94px; max-width: 1400px; margin: auto; position: relative; z-index: 10; }
+        .games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px; }
+        .game-card { background: rgba(18, 12, 48, 0.9); border-radius: 18px; overflow: hidden; cursor: pointer; border: 2px solid #7c4dff; transition: 0.2s; position: relative; }
+        .game-card:hover { transform: translateY(-6px) scale(1.02); border-color: #00e5ff; }
+        .game-thumb { height: 170px; background: #050214; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+        .badge-top { position: absolute; top: 10px; left: 10px; background: #ff007f; padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 900; z-index: 5; }
+        .badge-new { background: #00e676; color: #003300; }
+        .paused-badge { display: none; position: absolute; top: 10px; right: 10px; background: #ffca28; color: #1a0b00; padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 900; z-index: 5; }
+        .admin-abuse-badge { display: none; position: absolute; bottom: 10px; right: 10px; background: rgba(6, 40, 20, 0.95); border: 2px solid #00e676; color: white; padding: 5px 9px; border-radius: 10px; text-align: center; z-index: 5; }
+        .admin-abuse-badge span { display: block; font-size: 10px; color: #00e676; font-weight: 900; }
+        .game-info { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; background: rgba(10, 6, 30, 0.95); font-weight: 800; }
+        .sim-banner { background: linear-gradient(135deg, #1e1b4b, #311042); border: 3px solid #a855f7; border-radius: 20px; padding: 20px; display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 28px; flex-wrap: wrap; }
+        .tokens-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 18px; margin-top: 12px; }
+        .token-pack { background: linear-gradient(160deg, #1e1b4b, #0f172a); border: 2px solid #00e5ff; border-radius: 18px; padding: 16px; text-align: center; position: relative; }
+        .token-pack.premium { border-color: #ffca28; background: linear-gradient(160deg, #3b1d5e, #1a0b2e); }
+        .pack-tag { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); background: #00e676; color: #003300; font-size: 11px; font-weight: 900; padding: 3px 12px; border-radius: 20px; white-space: nowrap; }
+        .pack-tag.gold { background: #ffca28; color: #1a0b00; }
+        .pack-tag.pink { background: #ff007f; color: white; }
+
+        .wheel-stage { position: relative; width: 650px; max-width: 96vw; text-align: center; }
+        .wheel-pointer { width: 0; height: 0; border-left: 16px solid transparent; border-right: 16px solid transparent; border-top: 28px solid #94a3b8; margin: 0 auto -12px auto; position: relative; z-index: 20; }
+        .wheel-controls-row { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+        .btn-spin-rainbow { background: linear-gradient(90deg, #ec4899, #a855f7, #38bdf8, #facc15); color: #0f172a; border: 3px solid white; border-radius: 12px; padding: 8px 14px; font-weight: 900; font-size: 13px; cursor: pointer; }
+        .btn-spin-green { background: linear-gradient(180deg, #4ade80, #16a34a); color: #052e16; border: 3px solid #bbf7d0; border-radius: 12px; padding: 10px 22px; font-weight: 900; font-size: 16px; cursor: pointer; }
+        .win-card-reveal { display: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #0f172a; border-radius: 20px; padding: 22px; width: 320px; z-index: 50; text-align: center; box-shadow: 0 0 50px rgba(0,0,0,0.95); }
+
+        .daily-modal-card { background: #f8fafc; color: #1e293b; border-radius: 22px; overflow: hidden; width: 820px; max-width: 96vw; position: relative; }
+        .daily-header { background: linear-gradient(180deg, #3b82f6, #1d4ed8); color: white; text-align: center; padding: 14px 20px; position: relative; }
+        .chests-row { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; gap: 8px; overflow-x: auto; }
+        .chest-card { flex: 1; min-width: 132px; border-radius: 16px; padding: 12px 8px; text-align: center; position: relative; display: flex; flex-direction: column; align-items: center; }
+        .chest-silver { background: linear-gradient(180deg, #e2e8f0, #cbd5e1); border: 2px solid #94a3b8; }
+        .chest-gold { background: linear-gradient(180deg, #fef3c7, #fde68a); border: 2px solid #f59e0b; }
+        .chest-diamond { background: linear-gradient(180deg, #bae6fd, #7dd3fc); border: 2px solid #0284c7; }
+        .chest-active { transform: scale(1.05); border: 3px solid #1e293b !important; }
+        .chest-lock { position: absolute; top: -8px; right: -6px; width: 26px; height: 26px; background: #334155; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; border: 2px solid white; }
+        .chest-range { background: rgba(15, 23, 42, 0.55); color: white; font-weight: 900; font-size: 13px; padding: 4px 10px; border-radius: 8px; margin: 6px 0 8px 0; }
+        .btn-watch-ad { background: linear-gradient(180deg, #22c55e, #16a34a); color: white; border: none; padding: 8px 10px; border-radius: 10px; font-weight: 900; font-size: 12px; width: 100%; cursor: pointer; }
+
+        #game-overlay { display: none; position: fixed; inset: 0; background: #000; z-index: 200; }
+        #game-frame { width: 100%; height: 100%; border: none; }
+        .back-menu-pill { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); background: rgba(12, 8, 36, 0.9); color: #00e5ff; border: 2px solid #00e5ff; padding: 6px 16px; border-radius: 20px; font-weight: 900; font-size: 13px; cursor: pointer; z-index: 210; }
+        .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); align-items: center; justify-content: center; z-index: 300; }
+        .modal-box { background: #120c30; color: white; border-radius: 20px; padding: 22px; border: 2px solid #00e5ff; width: 780px; max-width: 96vw; position: relative; max-height: 92vh; overflow-y: auto; }
+        .close-x { position: absolute; top: 12px; right: 12px; background: #ef4444; color: white; border: none; width: 34px; height: 34px; border-radius: 10px; font-weight: 900; cursor: pointer; }
+        .quests-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
+        .q-panel { background: #091124; border: 1px solid #1e3a8a; border-radius: 14px; padding: 10px; height: 350px; overflow-y: auto; }
+        .q-row { display: flex; justify-content: space-between; align-items: center; background: #131f3a; padding: 8px 10px; border-radius: 8px; margin-bottom: 6px; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="arcade-bg"><div class="neon-grid"></div></div>
+    <div id="global-banner">📢 ANNONCE ADMIN</div>
+
+    <div class="friends-dock">
+        <div class="dock-mini">
+            <div class="fd-avatar" id="mini-my-avatar" style="cursor:pointer;" onclick="openProfileModal()">👑<div class="online-dot"></div></div>
+            <div style="color:#94a3b8; font-size:18px;">👥</div>
+            <div style="width:40px; height:2px; background:rgba(255,255,255,0.15);"></div>
+            <div id="mini-avatars-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+        <div class="dock-full">
+            <div class="fd-header">
+                <div class="fd-avatar" id="full-my-avatar">👑<div class="online-dot"></div></div>
+                <div style="flex:1; min-width:0;">
+                    <div style="font-size:17px; display:flex; align-items:center;">
+                        <span id="fd-pseudo" class="mahdi-red-name">Mahdi</span>
+                        <span class="red-verified-badge" title="Admin Certifié">✔</span>
+                    </div>
+                    <div id="fd-title-tag" style="font-size:11px; color:#ffca28; font-weight:900;">👑 Créateur Blocland</div>
+                    <div style="font-size:11px; color:#bae6fd; font-weight:800; cursor:pointer; margin-top:2px;" onclick="openProfileModal()">VOIR LE PROFIL 👤</div>
+                </div>
+            </div>
+            <div class="fd-search">
+                <input type="text" id="friend-input" placeholder="Entre un pseudo..." maxlength="12">
+                <button class="fd-add-btn" onclick="sendFriendRequest()">👤+</button>
+            </div>
+            <div class="fd-tabs">
+                <button class="fd-tab active" id="f-tab-friends" onclick="switchFriendTab('friends')">AMIS (<span id="f-count">0</span>/100)</button>
+                <button class="fd-tab" id="f-tab-reqs" onclick="switchFriendTab('reqs')">DEMANDES (<span id="req-count">0</span>/500)</button>
+            </div>
+            <div class="fd-list" id="fd-list"></div>
+        </div>
+    </div>
+
+    <div class="topbar">
+        <div class="nav-left">
+            <div class="logo-box">BLOCLAND.IO</div>
+            <button class="tab-btn active" id="tab-games" onclick="switchTab('games')">🕹️ JEUX (5)</button>
+            <button class="tab-btn" id="tab-shop" onclick="switchTab('shop')">💎 BOUTIQUE BLOCBITS</button>
+            <button class="tab-btn" style="background:#1e3a8a;color:#38bdf8;" onclick="openGlobalQuests()">📜 QUÊTES (<span id="quest-chest-prog">0</span>/3)</button>
+            <button class="icon-btn" onclick="openModal('admin-modal')" title="Panneau Admin">👑</button>
+        </div>
+        <div class="nav-right">
+            <div class="currency-pill">
+                <div class="hex-b">B</div>
+                <span id="ui-tokens">100</span>
+                <span style="font-size:12px;color:#00e5ff;">BlocBits</span>
+                <button class="plus-btn" onclick="switchTab('shop')">+</button>
+            </div>
+            <button class="icon-btn" onclick="openDailyModal()" title="Caisses du jour">🎁<span class="notif-dot" id="daily-notif-dot"></span></button>
+            <button class="resume-btn" id="btn-resume" onclick="openGame(lastGameFile)">▶ JOUER</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div id="view-games">
+            <h2 style="color:#00e5ff; margin-top:0;">⚡ UNIVERS BLOCLAND ARCADE</h2>
+            <div class="games-grid">
+                <div class="game-card" onclick="openGame('index.html')">
+                    <div class="game-thumb">
+                        <div class="badge-top">MIS À JOUR</div>
+                        <div class="paused-badge" id="pause-index.html">⏸ EN PAUSE</div>
+                        <canvas id="thumb-dodge" width="300" height="170" style="width:100%;height:100%;object-fit:cover;"></canvas>
+                        <div class="admin-abuse-badge" id="card-abuse-badge"><span>⏳ ADMIN ABUSE</span><strong id="card-abuse-timer">00:00:00</strong></div>
+                    </div>
+                    <div class="game-info"><span>Neon Block Dodge</span><span style="color:#00e5ff;">👤 1,240</span></div>
+                </div>
+                <div class="game-card" onclick="openGame('block_blast.html')">
+                    <div class="game-thumb">
+                        <div class="badge-top badge-new">INÉDIT</div>
+                        <div class="paused-badge" id="pause-block_blast.html">⏸ EN PAUSE</div>
+                        <canvas id="thumb-blast" width="300" height="170" style="width:100%;height:100%;object-fit:cover;"></canvas>
+                    </div>
+                    <div class="game-info"><span>Block Blast Neon</span><span style="color:#00e5ff;">👤 890</span></div>
+                </div>
+                <div class="game-card" onclick="openGame('core_keeper.html')">
+                    <div class="game-thumb">
+                        <div class="badge-top badge-new">INÉDIT</div>
+                        <div class="paused-badge" id="pause-core_keeper.html">⏸ EN PAUSE</div>
+                        <canvas id="thumb-core" width="300" height="170" style="width:100%;height:100%;object-fit:cover;"></canvas>
+                    </div>
+                    <div class="game-info"><span>Core Keeper Mines</span><span style="color:#00e5ff;">👤 745</span></div>
+                </div>
+                <div class="game-card" onclick="openGame('terraria_2d.html')">
+                    <div class="game-thumb">
+                        <div class="badge-top badge-new">INÉDIT</div>
+                        <div class="paused-badge" id="pause-terraria_2d.html">⏸ EN PAUSE</div>
+                        <canvas id="thumb-terraria" width="300" height="170" style="width:100%;height:100%;object-fit:cover;"></canvas>
+                    </div>
+                    <div class="game-info"><span>Terraria Block World</span><span style="color:#00e5ff;">👤 1,105</span></div>
+                </div>
+                <div class="game-card" onclick="openGame('boxboy.html')">
+                    <div class="game-thumb">
+                        <div class="badge-top badge-new">INÉDIT</div>
+                        <div class="paused-badge" id="pause-boxboy.html">⏸ EN PAUSE</div>
+                        <canvas id="thumb-boxboy" width="300" height="170" style="width:100%;height:100%;object-fit:cover;"></canvas>
+                    </div>
+                    <div class="game-info"><span>BoxBoy Neon Puzzle</span><span style="color:#00e5ff;">👤 520</span></div>
+                </div>
+            </div>
+        </div>
+        <div id="view-shop" style="display:none;">
+            <div class="sim-banner">
+                <div style="display:flex; align-items:center; gap:18px;">
+                    <div style="font-size:58px;">🎡</div>
+                    <div>
+                        <div style="background:#ff007f; display:inline-block; padding:3px 10px; border-radius:8px; font-size:11px; font-weight:900;">2 ROUES DE LA FORTUNE • MULTIPLICATEURS</div>
+                        <h2 style="margin:6px 0; color:#ffca28;">🎡 Roue BlocBits & Roue des Cadres</h2>
+                        <p style="margin:0; font-size:13px; color:#cbd5e1;">Chaque cadre débloqué multiplie tes gains de BlocBits (jusqu'à <b>x2,50</b>) !</p>
+                        <div style="margin-top:8px; font-weight:900; color:#00e676;">
+                            🎟️ Spins : <span id="shop-spins-cnt">1</span> • 🍀 Luck : <span id="shop-luck-txt">x1</span> • ⚡ Bonus Cadre : <span id="shop-mult-txt">x1,00</span>
+                        </div>
+                    </div>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:7px; min-width:240px;">
+                    <button class="resume-btn" style="background:linear-gradient(90deg,#00e5ff,#22c55e); color:#050814; font-size:14px;" onclick="openWheelModal('coins')">🪙 ROUE DES BLOCBITS (10 → 10k)</button>
+                    <button class="resume-btn" style="background:linear-gradient(90deg,#a855f7,#ff007f); color:white; font-size:14px;" onclick="openWheelModal('frames')">🖼️ ROUE DES CADRES (11 CADRES)</button>
+                    <div style="display:flex; gap:6px;">
+                        <button class="resume-btn" id="btn-buy-luck3" style="flex:1; background:#38bdf8; color:#050814; font-size:11px; padding:7px;" onclick="buyPermanentLuck(3, 499)">🍀 Luck x3 (499 B)</button>
+                        <button class="resume-btn" id="btn-buy-luck10" style="flex:1; background:#f59e0b; color:#1a0b00; font-size:11px; padding:7px;" onclick="buyPermanentLuck(10, 999)">🍀 Luck x10 (999 B)</button>
+                    </div>
+                </div>
+            </div>
+
+            <h2 style="color:#ff007f; margin-top:0;">🖼️ MES 11 CADRES (MULTIPLICATEURS DE BLOCBITS)</h2>
+            <div class="tokens-grid" id="frames-gallery-grid" style="margin-bottom:35px;"></div>
+
+            <h2 style="color:#ffca28;">💳 GROS LOTS DE BLOCBITS & PASS VIP</h2>
+            <div class="tokens-grid">
+                <div class="token-pack"><div class="pack-tag pink">VIP UNIVERSEL</div><div style="font-size:38px;margin:6px 0;">⚡💎</div><h3 style="color:#ff007f;">Pass VIP x2 Jeux</h3><button class="resume-btn" style="width:100%;" id="btn-vip-x2" onclick="buyPerks(500)">500 BlocBits</button></div>
+                <div class="token-pack premium"><div class="pack-tag gold">STARTER</div><div style="font-size:38px;margin:6px 0;">💎</div><h3 style="color:#ffca28;">500 BlocBits</h3><button class="resume-btn" style="width:100%;" onclick="buyPaidPack(500, '4,99 €')">4,99 €</button></div>
+                <div class="token-pack premium"><div class="pack-tag gold">POPULAIRE</div><div style="font-size:38px;margin:6px 0;">💰</div><h3 style="color:#ffca28;">1 500 BlocBits</h3><button class="resume-btn" style="width:100%;" onclick="buyPaidPack(1500, '12,99 €')">12,99 €</button></div>
+                <div class="token-pack premium"><div class="pack-tag gold">MEGA COFFRE</div><div style="font-size:38px;margin:6px 0;">👑</div><h3 style="color:#ffca28;">5 000 BlocBits</h3><button class="resume-btn" style="width:100%;" onclick="buyPaidPack(5000, '39,99 €')">39,99 €</button></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="game-overlay">
+        <button class="back-menu-pill" onclick="pauseToMenu()">⏸ MENU BLOCLAND [M]</button>
+        <iframe id="game-frame" src=""></iframe>
+    </div>
+
+    <div class="modal-bg" id="wheel-modal">
+        <div class="wheel-stage">
+            <button class="close-x" style="top:0; right:20px;" onclick="closeModals()">X</button>
+            <div style="display:flex; justify-content:center; gap:8px; margin-bottom:8px;">
+                <button id="tab-w-coins" onclick="switchWheelMode('coins')" style="padding:6px 14px; border-radius:10px; border:2px solid #00e5ff; font-weight:900; cursor:pointer;">🪙 Roue BlocBits</button>
+                <button id="tab-w-frames" onclick="switchWheelMode('frames')" style="padding:6px 14px; border-radius:10px; border:2px solid #ff007f; font-weight:900; cursor:pointer;">🖼️ Roue Cadres</button>
+            </div>
+            <div class="wheel-pointer"></div>
+            <canvas id="fortuneWheelCanvas" width="390" height="390" style="border-radius:50%; border:8px solid #1e293b; box-shadow:0 0 35px rgba(0,229,255,0.55);"></canvas>
+            <div style="position:absolute; right:10px; bottom:95px; background:rgba(15,23,42,0.9); border:2px solid #475569; padding:6px 10px; border-radius:10px; font-weight:900; font-size:13px;">
+                <label style="cursor:pointer;"><input type="checkbox" id="chk-fast-spin"> Fast Spin ⚡</label>
+            </div>
+            <div class="wheel-controls-row">
+                <button class="btn-spin-rainbow" onclick="spinRealMoney(1, '$0.15')">🍀 x10 Luck!<br>Buy 1 ($0.15)</button>
+                <button class="btn-spin-green" onclick="spinWithStock()">Spins (<span id="wheel-spins-lbl">1</span>)<br><small style="font-size:10px;">Chance x<span id="wheel-luck-lbl">1</span></small></button>
+                <button class="btn-spin-rainbow" onclick="spinRealMoney(10, '$2.99')">🍀 x10 Luck!<br>Buy 10 ($2.99)</button>
+            </div>
+            <div style="margin-top:8px; display:flex; justify-content:center; gap:10px;">
+                <button class="resume-btn" style="padding:5px 12px; font-size:12px;" onclick="buySpinsBlocBits(1, 100)">+1 Spin (100 BlocBits)</button>
+                <button class="resume-btn" style="padding:5px 12px; font-size:12px;" onclick="buySpinsBlocBits(10, 850)">+10 Spins (850 BlocBits)</button>
+            </div>
+            <div class="win-card-reveal" id="win-card-reveal">
+                <div id="win-card-badge" style="font-size:12px; font-weight:900; padding:3px 10px; border-radius:8px; display:inline-block;">GAIN</div>
+                <div id="win-card-avatar" class="fd-avatar" style="width:76px; height:76px; font-size:38px; margin:14px auto;">👑</div>
+                <h3 id="win-card-title" style="margin:4px 0; font-size:22px;">Résultat</h3>
+                <div id="win-card-sub" style="font-weight:900; color:#ffca28; font-size:15px; margin-bottom:14px;"></div>
+                <button class="btn-spin-green" style="width:100%;" onclick="document.getElementById('win-card-reveal').style.display='none'">CONTINUER</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-bg" id="global-quests-modal">
+        <div class="modal-box" style="width:880px;">
+            <button class="close-x" onclick="closeModals()">X</button>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-right:45px;">
+                <div><h2 style="margin:0; color:#38bdf8;">📜 Quêtes Globales (20 Quotidiennes + 50 Saisonnières)</h2><small style="color:#00e676; font-weight:bold;">🎁 Complète 3 quêtes = +1 Spin gratuit !</small></div>
+                <button class="resume-btn" style="background:#00e676; color:#003300;" onclick="claimAllGlobalQuests()">✔ CLAIM ALL</button>
+            </div>
+            <div class="quests-cols">
+                <div class="q-panel"><div style="text-align:center;font-weight:900;color:#38bdf8;margin-bottom:8px;">📅 20 QUÊTES QUOTIDIENNES (24H)</div><div id="g-daily-list"></div></div>
+                <div class="q-panel"><div style="text-align:center;font-weight:900;color:#ffca28;margin-bottom:8px;">🏆 50 QUÊTES SAISONNIÈRES (MOIS)</div><div id="g-season-list"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-bg" id="crates-modal">
+        <div class="daily-modal-card">
+            <div class="daily-header"><button class="close-x" onclick="closeModals()">X</button><h2 style="margin:0;">Caisses du jour</h2><div style="font-size:13px; color:#dbeafe; margin-top:4px;" id="daily-reset-timer">🕒 Nouvelles caisses dans 23 h 59 min</div></div>
+            <div class="chests-row" id="daily-chests-container"></div>
+        </div>
+    </div>
+
+    <div class="modal-bg" id="profile-modal"><div class="modal-box" style="background:white;color:#1e293b;width:460px;"><button class="close-x" onclick="closeModals()">X</button><h2 style="color:#dc2626;margin-top:0;">👑 Profil Certifié : Mahdi ✔</h2><p><b>Temps de Jeu :</b> <span id="prof-playtime">0,1 heures</span></p><p><b>Inscription :</b> 30 décembre 2026</p></div></div>
+    <div class="modal-bg" id="ad-modal"><div class="modal-box" style="text-align:center;width:400px;border-color:#00e676;"><h2 style="color:#00e676;margin-top:0;">📺 Publicité en cours...</h2><p id="ad-timer-text" style="font-size:18px;font-weight:900;">5 secondes...</p></div></div>
+
+    <div class="modal-bg" id="admin-modal">
+        <div class="modal-box" style="border-color:#00e676; width:640px;">
+            <button class="close-x" onclick="closeModals()">X</button>
+            <h2 style="margin-top:0; color:#00e676;">👑 Panneau Admin Mahdi</h2>
+            <div style="background:rgba(255,255,255,0.07); padding:10px; border-radius:12px; margin-bottom:10px;">
+                <b>📢 Annonce Globale (5 secondes) :</b>
+                <input type="text" id="announce-input" placeholder="Message..." style="padding:6px; border-radius:8px; width:50%; margin-left:6px;">
+                <button class="resume-btn" style="background:#00e5ff; padding:6px 12px;" onclick="sendGlobalAnnounce()">PUBLIER</button>
+            </div>
+            <div style="background:rgba(255,255,255,0.07); padding:10px; border-radius:12px; margin-bottom:10px; border:1px solid #ffca28;">
+                <b style="color:#ffca28; font-size:13px;">🎡 Contrôle des 2 Roues :</b>
+                <div style="display:flex; gap:6px; margin-top:6px; flex-wrap:wrap;" id="admin-wheel-controls"></div>
+            </div>
+            <div style="background:rgba(255,255,255,0.07); padding:10px; border-radius:12px; margin-bottom:10px;">
+                <b>⏳ Admin Abuse Neon Block Dodge :</b>
+                <input type="number" id="abuse-minutes" value="5" min="1" style="padding:6px; border-radius:8px; width:60px; margin-left:6px;"> min
+                <button class="resume-btn" style="background:#00e676; padding:6px 10px;" onclick="scheduleAdminAbuse()">PRÉVOIR</button>
+                <button class="resume-btn" style="background:#ff007f; color:white; padding:6px 10px;" onclick="cancelAdminAbuse()">STOP</button>
+            </div>
+            <div style="background:rgba(255,255,255,0.07); padding:10px; border-radius:12px; display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="resume-btn" style="padding:6px 12px;" onclick="addTokens(1000)">+1 000 BlocBits</button>
+                <button class="resume-btn" style="background:#a855f7;color:white;padding:6px 12px;" onclick="wheelSpins+=3;saveAll()">+3 Spins Roues</button>
+                <button class="resume-btn" style="background:#00e5ff;padding:6px 12px;" onclick="adminResetDaily()">Reset Caisses 24h</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        let tokens = parseInt(localStorage.getItem('blocland_tokens')) || 107;
+        let wheelSpins = parseInt(localStorage.getItem('blocland_wheel_spins')) || 1;
+        let luckLevel = parseInt(localStorage.getItem('blocland_luck_lvl')) || 1;
+        let questStreak = parseInt(localStorage.getItem('blocland_q_streak')) || 0;
+        let ownedFrames = JSON.parse(localStorage.getItem('blocland_owned_frames')) || [];
+        let activeFrame = localStorage.getItem('blocland_frame') || '';
+        let vipUnlocked = localStorage.getItem('blocland_vip_x2') === 'true';
+
+        let playMinutes = parseFloat(localStorage.getItem('blocland_playmins')) || 6;
+        let gamesLaunched = parseInt(localStorage.getItem('blocland_games_launched')) || 1;
+        let friendsList = JSON.parse(localStorage.getItem('blocland_friends')) || [];
+        let requestsList = JSON.parse(localStorage.getItem('blocland_reqs')) || [];
+        let abuseEndTime = parseInt(localStorage.getItem('blocland_abuse_end')) || 0;
+
+        const WHEEL_COINS_DATA = [
+            { label: '10', val: 10, prob: 35, visualAngle: 82, color: '#78716c' },
+            { label: '25', val: 25, prob: 23, visualAngle: 62, color: '#16a34a' },
+            { label: '60', val: 60, prob: 15, visualAngle: 48, color: '#64748b' },
+            { label: '150', val: 150, prob: 10, visualAngle: 42, color: '#2563eb' },
+            { label: '400', val: 400, prob: 6, visualAngle: 32, color: '#9333ea' },
+            { label: '1 k', val: 1000, prob: 4.5, visualAngle: 24, color: '#ca8a04' },
+            { label: '2,5 k', val: 2500, prob: 3, visualAngle: 20, color: '#ea580c' },
+            { label: '5 k', val: 5000, prob: 2, visualAngle: 17, color: '#0891b2' },
+            { label: '7,5 k', val: 7500, prob: 1, visualAngle: 14, color: '#d97706' },
+            { label: '9 k', val: 9000, prob: 0.4, visualAngle: 11, color: '#4f46e5' },
+            { label: '10 k', val: 10000, prob: 0.1, visualAngle: 8, color: '#ff007f' }
+        ];
+
+        const WHEEL_FRAMES_DATA = [
+            { label: 'Pierre', rarity: 'Ordinaire', mult: 1.05, idx: 0, prob: 40, visualAngle: 82, color: '#78716c' },
+            { label: 'Feuillage', rarity: 'Peu commun', mult: 1.10, idx: 1, prob: 25, visualAngle: 62, color: '#16a34a' },
+            { label: 'Fer Poli', rarity: 'Commun', mult: 1.15, idx: 2, prob: 15, visualAngle: 48, color: '#64748b' },
+            { label: 'Saphir', rarity: 'Rare', mult: 1.25, idx: 3, prob: 10, visualAngle: 42, color: '#2563eb' },
+            { label: 'Runes Magiques', rarity: 'Épique', mult: 1.35, idx: 4, prob: 5, visualAngle: 32, color: '#9333ea' },
+            { label: 'Or Massif', rarity: 'Légendaire', mult: 1.50, idx: 5, prob: 3, visualAngle: 24, color: '#ca8a04' },
+            { label: 'Magma', rarity: 'Mythique', mult: 1.70, idx: 6, prob: 1.2, visualAngle: 20, color: '#ea580c' },
+            { label: 'Glitch', rarity: 'Secret', mult: 1.90, idx: 7, prob: 0.5, visualAngle: 17, color: '#0891b2' },
+            { label: 'Sacré', rarity: 'Divin', mult: 2.10, idx: 8, prob: 0.2, visualAngle: 14, color: '#d97706' },
+            { label: 'Galaxie', rarity: 'Celestial', mult: 2.30, idx: 9, prob: 0.09, visualAngle: 11, color: '#4f46e5' },
+            { label: 'Prismatique', rarity: 'Prismatique', mult: 2.50, idx: 10, prob: 0.01, visualAngle: 8, color: '#ff007f' }
+        ];
+
+        function getActiveFrameMultiplier() {
+            if (!activeFrame || !activeFrame.startsWith('frame-')) return 1;
+            const idx = parseInt(activeFrame.replace('frame-', ''));
+            const f = WHEEL_FRAMES_DATA.find(x => x.idx === idx);
+            return f ? f.mult : 1;
+        }
+        let activeWheelMode = 'coins', wheelAngle = 0, isSpinning = false;
+        let riggedCoinsIdx = -1, riggedFramesIdx = -1;
+        const wCanvas = document.getElementById('fortuneWheelCanvas'), wCtx = wCanvas.getContext('2d');
+
+        function switchWheelMode(mode) {
+            if (isSpinning) return;
+            activeWheelMode = mode;
+            document.getElementById('tab-w-coins').style.background = mode === 'coins' ? '#00e5ff' : '#1e293b';
+            document.getElementById('tab-w-coins').style.color = mode === 'coins' ? '#050814' : 'white';
+            document.getElementById('tab-w-frames').style.background = mode === 'frames' ? '#ff007f' : '#1e293b';
+            document.getElementById('tab-w-frames').style.color = 'white';
+            drawFortuneWheel();
+        }
+
+        function drawFortuneWheel() {
+            const cx = 195, cy = 195, r = 186;
+            const data = activeWheelMode === 'coins' ? WHEEL_COINS_DATA : WHEEL_FRAMES_DATA;
+            wCtx.clearRect(0, 0, 390, 390);
+            let currentStart = wheelAngle;
+
+            data.forEach((item, i) => {
+                const sliceRad = (item.visualAngle / 360) * Math.PI * 2, end = currentStart + sliceRad;
+                wCtx.beginPath(); wCtx.moveTo(cx, cy); wCtx.arc(cx, cy, r, currentStart, end); wCtx.closePath();
+                if (i === 10) {
+                    const grad = wCtx.createLinearGradient(0, 0, 390, 390);
+                    grad.addColorStop(0, '#ff007f'); grad.addColorStop(0.5, '#00e5ff'); grad.addColorStop(1, '#ffca28');
+                    wCtx.fillStyle = grad;
+                } else wCtx.fillStyle = item.color;
+                wCtx.fill(); wCtx.strokeStyle = '#1e293b'; wCtx.lineWidth = 2; wCtx.stroke();
+
+                wCtx.save(); wCtx.translate(cx, cy); wCtx.rotate(currentStart + sliceRad / 2); wCtx.textAlign = 'right';
+                wCtx.fillStyle = '#ffffff'; wCtx.font = '900 12px Segoe UI'; wCtx.fillText(item.label, r - 14, 4); wCtx.restore();
+                currentStart = end;
+            });
+
+            wCtx.beginPath(); wCtx.arc(cx, cy, 34, 0, Math.PI * 2); wCtx.fillStyle = '#1e293b'; wCtx.fill();
+            wCtx.beginPath(); wCtx.arc(cx, cy, 12, 0, Math.PI * 2); wCtx.fillStyle = '#64748b'; wCtx.fill();
+        }
+
+function openWheelModal(mode) { switchWheelMode(mode || 'coins'); saveAll(); openModal('wheel-modal'); }
+
+        function buyPermanentLuck(targetLvl, cost) {
+            if (luckLevel >= targetLvl) { alert(`✅ Tu possèdes déjà la Chance x${luckLevel} !`); return; }
+            if (tokens < cost) { alert(`❌ Solde insuffisant ! Il te faut ${cost} BlocBits.`); return; }
+            if (!confirm(`Confirmer l'achat de Luck x${targetLvl} pour ${cost} BlocBits ?`)) return;
+            tokens -= cost; luckLevel = targetLvl; localStorage.setItem('blocland_luck_lvl', luckLevel); saveAll();
+        }
+
+        function buySpinsBlocBits(qty, cost) { if (tokens < cost) { alert(`❌ Il te faut ${cost} BlocBits.`); return; } tokens -= cost; wheelSpins += qty; saveAll(); }
+        function spinWithStock() { if (isSpinning) return; if (wheelSpins <= 0) { alert("🎟️ Plus de Spins !"); return; } wheelSpins--; saveAll(); launchWheelSpin(luckLevel); }
+        function spinRealMoney(qty, price) { if (isSpinning) return; if (!confirm(`Confirmer le paiement de ${price} pour ${qty} Spin(s) avec 🍀 Luck x10 ?`)) return; if (qty > 1) { wheelSpins += (qty - 1); saveAll(); } launchWheelSpin(10); }
+
+        function launchWheelSpin(effectiveLuck) {
+            isSpinning = true; document.getElementById('win-card-reveal').style.display = 'none';
+            const data = activeWheelMode === 'coins' ? WHEEL_COINS_DATA : WHEEL_FRAMES_DATA;
+            let winIdx = -1;
+            if (activeWheelMode === 'coins' && riggedCoinsIdx !== -1) { winIdx = riggedCoinsIdx; riggedCoinsIdx = -1; }
+            else if (activeWheelMode === 'frames' && riggedFramesIdx !== -1) { winIdx = riggedFramesIdx; riggedFramesIdx = -1; }
+            else {
+                const weighted = data.map((item, idx) => ({ idx, w: idx >= 3 ? item.prob * effectiveLuck : item.prob }));
+                const tot = weighted.reduce((s, x) => s + x.w, 0); let rnd = Math.random() * tot;
+                for (const x of weighted) { if (rnd < x.w) { winIdx = x.idx; break; } rnd -= x.w; }
+            }
+
+            let offsetDeg = 0; for (let i = 0; i < winIdx; i++) offsetDeg += data[i].visualAngle; offsetDeg += data[winIdx].visualAngle / 2;
+            const targetAngle = -Math.PI / 2 - (offsetDeg * Math.PI / 180), fast = document.getElementById('chk-fast-spin').checked;
+            const startAngle = wheelAngle, finalAngle = startAngle + (Math.PI * 2) * (fast ? 4 : 8) + ((targetAngle - startAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+            const duration = fast ? 1100 : 3500, startTime = performance.now();
+
+            function anim(now) {
+                const progress = Math.min(1, (now - startTime) / duration);
+                wheelAngle = startAngle + (finalAngle - startAngle) * (1 - Math.pow(1 - progress, 4));
+                drawFortuneWheel();
+                if (progress < 1) requestAnimationFrame(anim);
+                else {
+                    isSpinning = false; const won = data[winIdx], rev = document.getElementById('win-card-reveal');
+                    rev.style.border = `3px solid ${won.color}`; document.getElementById('win-card-badge').style.background = won.color; document.getElementById('win-card-badge').style.color = '#050814';
+                    if (activeWheelMode === 'coins') {
+                        const mult = getActiveFrameMultiplier(), finalGain = Math.round(won.val * mult); tokens += finalGain;
+                        document.getElementById('win-card-badge').innerText = `BLOCBITS GAGNÉS (${won.prob}%)`;
+                        document.getElementById('win-card-avatar').className = 'fd-avatar'; document.getElementById('win-card-avatar').innerText = '💎';
+                        document.getElementById('win-card-title').innerText = `+ ${finalGain.toLocaleString()} BlocBits !`; document.getElementById('win-card-title').style.color = '#ffca28';
+                        document.getElementById('win-card-sub').innerText = mult > 1 ? `Base ${won.label} × ${mult.toFixed(2)} (Bonus Cadre)` : 'Ajoutés à ton solde Blocland.io';
+                    } else {
+                        if (!ownedFrames.includes(won.idx)) ownedFrames.push(won.idx);
+                        activeFrame = 'frame-' + won.idx; localStorage.setItem('blocland_owned_frames', JSON.stringify(ownedFrames));
+                        document.getElementById('win-card-badge').innerText = `${won.rarity.toUpperCase()} (${won.prob}%)`;
+                        document.getElementById('win-card-avatar').className = `fd-avatar frame-${won.idx}`; document.getElementById('win-card-avatar').innerText = '👑';
+                        document.getElementById('win-card-title').innerText = `Cadre ${won.label}`; document.getElementById('win-card-title').style.color = won.color;
+                        document.getElementById('win-card-sub').innerText = `Équipé ! Bonus BlocBits : x${won.mult.toFixed(2).replace('.', ',')}`;
+                    }
+                    saveAll(); rev.style.display = 'block';
+                }
+            }
+            requestAnimationFrame(anim);
+        }
+
+        function equipRarityFrame(idx) {
+            if (!ownedFrames.includes(idx)) { openWheelModal('frames'); return; }
+            activeFrame = (activeFrame === 'frame-' + idx) ? '' : ('frame-' + idx);
+            saveAll();
+        }
+        let claimedGlobalQ = JSON.parse(localStorage.getItem('blocland_global_q')) || [];
+        const GLOBAL_QUESTS = [];
+        for (let i = 1; i <= 20; i++) GLOBAL_QUESTS.push({ id: 'gd' + i, cat: 'daily', txt: `Quotidienne #${i} : Jouer ${i * 2} min sur Blocland`, req: i * 2, key: 'playMinutes', rew: 15 + i * 2 });
+        for (let i = 1; i <= 50; i++) GLOBAL_QUESTS.push({ id: 'gs' + i, cat: 'season', txt: `Saison #${i} : Lancer ${i * 2} parties de jeux`, req: i * 2, key: 'gamesLaunched', rew: 30 + i * 5 });
+
+        function getStatVal(k) { return k === 'playMinutes' ? Math.floor(playMinutes) : gamesLaunched; }
+        function openGlobalQuests() { renderGlobalQuests(); openModal('global-quests-modal'); }
+        function renderGlobalQuests() {
+            const dBox = document.getElementById('g-daily-list'), sBox = document.getElementById('g-season-list');
+            dBox.innerHTML = ''; sBox.innerHTML = '';
+            GLOBAL_QUESTS.forEach(q => {
+                const cur = getStatVal(q.key), done = claimedGlobalQ.includes(q.id), ready = cur >= q.req && !done;
+                const row = `<div class="q-row"><div><b>${q.txt}</b><br><span style="color:#00e5ff;">${Math.min(cur, q.req)}/${q.req} (+${q.rew} BlocBits)</span></div><button class="resume-btn" style="padding:5px 10px; font-size:11px; background:${done ? '#334155' : (ready ? '#00e676' : '#1e293b')}; color:${done || !ready ? '#94a3b8' : '#003300'};" onclick="claimGlobalQuest('${q.id}')">${done ? 'REÇU ✔' : (ready ? 'RÉCLAMER' : 'EN COURS')}</button></div>`;
+                if (q.cat === 'daily') dBox.innerHTML += row; else sBox.innerHTML += row;
+            });
+        }
+        function claimGlobalQuest(id) {
+            const q = GLOBAL_QUESTS.find(x => x.id === id);
+            if (!q || claimedGlobalQ.includes(id) || getStatVal(q.key) < q.req) return;
+            claimedGlobalQ.push(id); localStorage.setItem('blocland_global_q', JSON.stringify(claimedGlobalQ));
+            tokens += Math.round(q.rew * getActiveFrameMultiplier()); questStreak++;
+            if (questStreak >= 3) { questStreak -= 3; wheelSpins++; alert("🎡 3 Quêtes complétées = +1 Spin gratuit pour les Roues !"); }
+            saveAll(); renderGlobalQuests();
+        }
+        function claimAllGlobalQuests() { GLOBAL_QUESTS.forEach(q => claimGlobalQuest(q.id)); }
+
+        let dailyStep = parseInt(localStorage.getItem('blocland_daily_step')) || 0;
+        let dailyResetTime = parseInt(localStorage.getItem('blocland_daily_reset')) || 0;
+        if (dailyResetTime > 0 && Date.now() >= dailyResetTime) { dailyStep = 0; dailyResetTime = 0; localStorage.setItem('blocland_daily_step', 0); localStorage.setItem('blocland_daily_reset', 0); }
+
+        const DAILY_CHESTS = [
+            { name: 'Caisse en argent', type: 'silver', min: 5, max: 20 },
+            { name: 'Caisse en or', type: 'gold', min: 15, max: 30 },
+            { name: 'Caisse en argent', type: 'silver', min: 5, max: 20 },
+            { name: 'Caisse en or', type: 'gold', min: 15, max: 30 },
+            { name: 'Caisse en diamant', type: 'diamond', min: 25, max: 50 }
+        ];
+
+        function drawChestIcon(canvas, type) {
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d'), w = canvas.width, h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+            let bodyCol = '#cbd5e1', lidCol = '#f1f5f9', trimCol = '#64748b';
+            if (type === 'gold') { bodyCol = '#f59e0b'; lidCol = '#fcd34d'; trimCol = '#b45309'; }
+            if (type === 'diamond') { bodyCol = '#38bdf8'; lidCol = '#bae6fd'; trimCol = '#0369a1'; }
+            ctx.fillStyle = bodyCol; ctx.strokeStyle = trimCol; ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.roundRect(w*0.16, h*0.38, w*0.68, h*0.48, 6); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = lidCol; ctx.beginPath(); ctx.roundRect(w*0.13, h*0.18, w*0.74, h*0.26, 8); ctx.fill(); ctx.stroke();
+            const cx = w * 0.5, cy = h * 0.54, r = w * 0.17;
+            ctx.fillStyle = '#00e5ff'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2;
+            ctx.beginPath();
+            for (let i = 0; i < 6; i++) { const ang = (Math.PI / 3) * i - Math.PI / 2; const px = cx + r * Math.cos(ang), py = cy + r * Math.sin(ang); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); }
+            ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#00363a'; ctx.font = `900 ${Math.floor(r*1.15)}px Segoe UI`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('B', cx, cy + 1);
+        }
+
+        function openDailyModal() { renderDailyChests(); openModal('crates-modal'); }
+        function renderDailyChests() {
+            const container = document.getElementById('daily-chests-container'); container.innerHTML = '';
+            document.getElementById('daily-notif-dot').style.display = (dailyStep < 5) ? 'block' : 'none';
+            DAILY_CHESTS.forEach((ch, idx) => {
+                const isDone = idx < dailyStep, isCurrent = idx === dailyStep, isLocked = idx > dailyStep;
+                container.innerHTML += `<div class="chest-card chest-${ch.type} ${isCurrent ? 'chest-active' : ''}" style="${isDone ? 'opacity:0.75;' : ''}">${isLocked ? '<div class="chest-lock">🔒</div>' : ''}<canvas id="chest-cvs-${idx}" width="76" height="72"></canvas><div style="font-weight:900; font-size:13px; color:#1e293b;">${ch.name}</div><div class="chest-range">${ch.min}–${ch.max} BlocBits</div>${isCurrent ? `<button class="btn-watch-ad" onclick="claimDailyChest(${ch.min}, ${ch.max})">🎬 REGARDER</button>` : ''}${isDone ? `<div style="font-weight:900; font-size:12px; color:#16a34a; margin-top:4px;">✔ OUVERT</div>` : ''}</div>`;
+            });
+            DAILY_CHESTS.forEach((ch, idx) => drawChestIcon(document.getElementById('chest-cvs-' + idx), ch.type));
+        }
+
+        function claimDailyChest(min, max) {
+            if (dailyStep >= 5) return; closeModals();
+            let sec = 5; document.getElementById('ad-timer-text').innerText = `Récompense dans ${sec} secondes...`; openModal('ad-modal');
+            const iv = setInterval(() => {
+                sec--;
+                if (sec > 0) document.getElementById('ad-timer-text').innerText = `Récompense dans ${sec} secondes...`;
+                else {
+                    clearInterval(iv);
+                    const base = Math.floor(Math.random() * (max - min + 1)) + min;
+                    const mult = getActiveFrameMultiplier(), reward = Math.round(base * mult);
+                    tokens += reward; dailyStep++;
+                    if (dailyStep === 1 && dailyResetTime === 0) { dailyResetTime = Date.now() + 24 * 3600000; localStorage.setItem('blocland_daily_reset', dailyResetTime); }
+                    localStorage.setItem('blocland_daily_step', dailyStep); saveAll(); openDailyModal();
+                    alert(`🎉 +${reward} BlocBits gagnés` + (mult > 1 ? ` (Bonus Cadre x${mult.toFixed(2)}) !` : ' !'));
+                }
+            }, 1000);
+        }
+        function adminResetDaily() { dailyStep = 0; dailyResetTime = 0; localStorage.setItem('blocland_daily_step', 0); localStorage.setItem('blocland_daily_reset', 0); renderDailyChests(); alert("🎁 Caisses réinitialisées !"); }
+        let currentFriendTab = 'friends', currentGameFile = '', lastGameFile = 'index.html';
+
+        function drawAllThumbnails() {
+            let c = document.getElementById('thumb-dodge').getContext('2d');
+            c.fillStyle = '#09021a'; c.fillRect(0, 0, 300, 170);
+            c.beginPath(); c.moveTo(120, 65); c.lineTo(180, 65); c.lineTo(280, 170); c.lineTo(20, 170); c.closePath();
+            c.fillStyle = '#140836'; c.fill(); c.strokeStyle = '#00e5ff'; c.lineWidth = 3; c.stroke();
+            c.fillStyle = '#dc2626'; c.fillRect(105, 85, 22, 16); c.fillRect(175, 105, 26, 18); c.fillRect(85, 130, 32, 22);
+            c.fillStyle = '#ff9800'; c.beginPath(); c.moveTo(150, 125); c.lineTo(172, 162); c.lineTo(150, 150); c.lineTo(128, 162); c.closePath(); c.fill();
+            c.font = '900 20px Segoe UI'; c.textAlign = 'center'; c.fillStyle = '#fff'; c.fillText('NEON BLOCK', 150, 30); c.fillStyle = '#ffca28'; c.fillText('DODGE', 150, 52);
+
+            c = document.getElementById('thumb-blast').getContext('2d');
+            c.fillStyle = '#0f172a'; c.fillRect(0, 0, 300, 170);
+            const bCols = ['#00e5ff', '#ff007f', '#ffca28', '#00e676', '#a855f7'];
+            for (let r = 0; r < 4; r++) for (let col = 0; col < 5; col++) { c.fillStyle = bCols[(r + col) % bCols.length]; c.fillRect(75 + col * 30, 55 + r * 24, 26, 20); }
+            c.font = '900 20px Segoe UI'; c.textAlign = 'center'; c.fillStyle = '#00e5ff'; c.fillText('BLOCK BLAST NEON', 150, 35);
+
+            c = document.getElementById('thumb-core').getContext('2d');
+            c.fillStyle = '#1a0b2e'; c.fillRect(0, 0, 300, 170); c.fillStyle = '#4c1d95'; c.fillRect(20, 45, 70, 110); c.fillRect(210, 45, 70, 110);
+            c.fillStyle = '#00e5ff'; c.beginPath(); c.arc(150, 110, 26, 0, Math.PI * 2); c.fill();
+            c.font = '900 20px Segoe UI'; c.textAlign = 'center'; c.fillStyle = '#a855f7'; c.fillText('CORE KEEPER MINES', 150, 32);
+
+            c = document.getElementById('thumb-terraria').getContext('2d');
+            c.fillStyle = '#0284c7'; c.fillRect(0, 0, 300, 110); c.fillStyle = '#16a34a'; c.fillRect(0, 105, 300, 14); c.fillStyle = '#78350f'; c.fillRect(0, 119, 300, 51);
+            c.font = '900 19px Segoe UI'; c.textAlign = 'center'; c.fillStyle = '#fff'; c.fillText('TERRARIA 2D WORLD', 150, 28);
+
+            c = document.getElementById('thumb-boxboy').getContext('2d');
+            c.fillStyle = '#090418'; c.fillRect(0, 0, 300, 170); c.fillStyle = '#fff'; c.fillRect(60, 102, 28, 28);
+            c.strokeStyle = '#00e5ff'; c.lineWidth = 3; c.strokeRect(88, 102, 28, 28); c.strokeRect(116, 102, 28, 28);
+            c.font = '900 20px Segoe UI'; c.textAlign = 'center'; c.fillStyle = '#ffca28'; c.fillText('BOXBOY PUZZLE', 150, 35);
+        }
+
+        function openGame(file) {
+            gamesLaunched++; localStorage.setItem('blocland_games_launched', gamesLaunched);
+            const overlay = document.getElementById('game-overlay'), frame = document.getElementById('game-frame');
+            if (currentGameFile !== file) { frame.src = file; currentGameFile = file; lastGameFile = file; }
+            document.querySelectorAll('.paused-badge').forEach(b => b.style.display = 'none');
+            overlay.style.display = 'block';
+            setTimeout(() => { try { frame.contentWindow.focus(); } catch(e){} }, 100);
+        }
+
+        function pauseToMenu() {
+            document.getElementById('game-overlay').style.display = 'none';
+            if (currentGameFile) { const b = document.getElementById('pause-' + currentGameFile); if (b) b.style.display = 'block'; document.getElementById('btn-resume').innerText = '▶ REPRENDRE'; }
+        }
+        window.addEventListener('message', (e) => { if (e.data === 'PAUSE_BLOCLAND') pauseToMenu(); });
+        window.addEventListener('keydown', (e) => { if ((e.code === 'KeyM' || e.key.toLowerCase() === 'm') && document.getElementById('game-overlay').style.display === 'block') pauseToMenu(); });
+
+        let portalAnnounceTimer = null;
+        function sendGlobalAnnounce() {
+            const inp = document.getElementById('announce-input'), m = inp.value.trim(); if (!m) return;
+            const b = document.getElementById('global-banner'); b.style.display = 'block'; b.innerText = "📢 [ADMIN MAHDI] : " + m;
+            inp.value = ''; closeModals(); clearTimeout(portalAnnounceTimer);
+            portalAnnounceTimer = setTimeout(() => { b.style.display = 'none'; }, 5000);
+        }
+
+        function adminRigWheel(type) {
+            if (type === 'coins') {
+                riggedCoinsIdx = parseInt(document.getElementById('adm-rig-coins').value);
+                alert(riggedCoinsIdx === -1 ? "🪙 Roue BlocBits remise en aléatoire." : `🪙 Prochain tour forcé sur : ${WHEEL_COINS_DATA[riggedCoinsIdx].label} BlocBits !`);
+            } else {
+                riggedFramesIdx = parseInt(document.getElementById('adm-rig-frames').value);
+                if (riggedFramesIdx !== -1) {
+                    const f = WHEEL_FRAMES_DATA[riggedFramesIdx];
+                    if (!ownedFrames.includes(f.idx)) ownedFrames.push(f.idx);
+                    activeFrame = 'frame-' + f.idx; localStorage.setItem('blocland_owned_frames', JSON.stringify(ownedFrames));
+                    saveAll(); alert(`🖼️ Cadre ${f.label} (x${f.mult}) débloqué et équipé !`);
+                }
+            }
+        }
+        function buyPerks(cost) { if (vipUnlocked || tokens < cost) return; tokens -= cost; vipUnlocked = true; saveAll(); alert("⚡ Pass VIP x2 Jeux activé !"); }
+        function buyPaidPack(amount, price) { if (confirm(`Acheter ${amount.toLocaleString()} BlocBits pour ${price} ?`)) { tokens += amount; saveAll(); } }
+        function addTokens(a) { tokens += a; saveAll(); }
+
+        function switchTab(t) {
+            document.getElementById('tab-games').classList.toggle('active', t === 'games');
+            document.getElementById('tab-shop').classList.toggle('active', t === 'shop');
+            document.getElementById('view-games').style.display = t === 'games' ? 'block' : 'none';
+            document.getElementById('view-shop').style.display = t === 'shop' ? 'block' : 'none';
+        }
+
+        function switchFriendTab(t) { currentFriendTab = t; document.getElementById('f-tab-friends').classList.toggle('active', t === 'friends'); document.getElementById('f-tab-reqs').classList.toggle('active', t === 'reqs'); renderFriends(); }
+        function renderFriends() {
+            const list = document.getElementById('fd-list'); list.innerHTML = '';
+            const arr = currentFriendTab === 'friends' ? friendsList : requestsList;
+            if (arr.length === 0) { list.innerHTML = `<div style="text-align:center;color:#94a3b8;font-size:13px;padding:20px;">Liste vide</div>`; return; }
+            arr.forEach((f, i) => list.innerHTML += `<div class="fd-item"><b>🧑 ${f.name}</b><button class="btn-ref" onclick="friendsList.splice(${i},1);renderFriends()">✖</button></div>`);
+        }
+        function sendFriendRequest() { const inp = document.getElementById('friend-input'), n = inp.value.trim(); if (n.length < 3) return; requestsList.unshift({ name: n }); inp.value = ''; switchFriendTab('reqs'); }
+
+        function scheduleAdminAbuse() { abuseEndTime = Date.now() + (parseInt(document.getElementById('abuse-minutes').value) || 5) * 60000; localStorage.setItem('blocland_abuse_end', abuseEndTime); updateAbuseTimer(); closeModals(); }
+        function cancelAdminAbuse() { abuseEndTime = 0; localStorage.removeItem('blocland_abuse_end'); updateAbuseTimer(); }
+        function updateAbuseTimer() {
+            const b = document.getElementById('card-abuse-badge'), diff = abuseEndTime - Date.now();
+            if (diff > 0) { b.style.display = 'block'; document.getElementById('card-abuse-timer').innerText = new Date(diff).toISOString().substr(11, 8); }
+            else b.style.display = 'none';
+        }
+
+        setInterval(() => {
+            playMinutes += 1 / 60; localStorage.setItem('blocland_playmins', playMinutes.toFixed(2)); updateAbuseTimer();
+            const target = dailyResetTime > 0 ? dailyResetTime : (Date.now() + 24 * 3600000), diff = Math.max(0, target - Date.now());
+            const el = document.getElementById('daily-reset-timer');
+            if (el) el.innerText = `🕒 Nouvelles caisses dans ${Math.floor(diff / 3600000)} h ${Math.floor((diff % 3600000) / 60000)} min`;
+        }, 1000);
+
+        function openProfileModal() { document.getElementById('prof-playtime').innerText = (playMinutes / 60).toFixed(1).replace('.', ',') + ' heures'; openModal('profile-modal'); }
+        function openModal(id) { closeModals(); document.getElementById(id).style.display = 'flex'; }
+        function closeModals() { document.querySelectorAll('.modal-bg').forEach(m => m.style.display = 'none'); }
+
+        function saveAll() {
+            localStorage.setItem('blocland_tokens', tokens); localStorage.setItem('blocland_wheel_spins', wheelSpins);
+            localStorage.setItem('blocland_q_streak', questStreak); localStorage.setItem('blocland_frame', activeFrame);
+            localStorage.setItem('blocland_vip_x2', vipUnlocked);
+
+            document.getElementById('ui-tokens').innerText = tokens.toLocaleString();
+            document.getElementById('quest-chest-prog').innerText = questStreak;
+            document.getElementById('shop-spins-cnt').innerText = wheelSpins;
+            document.getElementById('wheel-spins-lbl').innerText = wheelSpins;
+            document.getElementById('shop-luck-txt').innerText = 'x' + luckLevel;
+            document.getElementById('wheel-luck-lbl').innerText = luckLevel;
+            document.getElementById('shop-mult-txt').innerText = 'x' + getActiveFrameMultiplier().toFixed(2).replace('.', ',');
+
+            ['mini-my-avatar', 'full-my-avatar'].forEach(id => document.getElementById(id).className = 'fd-avatar ' + activeFrame);
+            if (vipUnlocked) document.getElementById('btn-vip-x2').innerText = '✔ ACTIVÉ';
+            if (luckLevel >= 3) document.getElementById('btn-buy-luck3').innerText = '✔ LUCK x3';
+            if (luckLevel >= 10) document.getElementById('btn-buy-luck10').innerText = '✔ LUCK x10';
+
+            WHEEL_FRAMES_DATA.forEach((f) => {
+                const btn = document.getElementById('btn-eq-frame-' + f.idx);
+                if (!btn) return;
+                if (activeFrame === 'frame-' + f.idx) { btn.innerText = '✔ ÉQUIPÉ (Retirer)'; btn.style.background = '#00e676'; }
+                else if (ownedFrames.includes(f.idx)) { btn.innerText = 'ÉQUIPER'; btn.style.background = '#38bdf8'; }
+                else { btn.innerText = '🔒 ROUE CADRES'; btn.style.background = ''; }
+            });
+        }
+
+        // Initialisation de la galerie des 11 cadres & des controles Admin des roues
+        document.getElementById('frames-gallery-grid').innerHTML = WHEEL_FRAMES_DATA.map((f) => `
+            <div class="token-pack" style="border-color:${f.color};">
+                <div class="pack-tag" style="background:${f.color}; color:#050814;">${f.rarity.toUpperCase()} (${f.prob}%)</div>
+                <div class="fd-avatar frame-${f.idx}" style="margin:12px auto; width:56px; height:56px; font-size:28px;">👑</div>
+                <div style="font-weight:900; color:${f.color}; font-size:14px;">Cadre ${f.label}</div>
+                <div style="font-size:12px; color:#00e676; font-weight:900; margin-top:3px;">Bonus : x${f.mult.toFixed(2).replace('.', ',')}</div>
+                <button class="resume-btn" id="btn-eq-frame-${f.idx}" style="width:100%; padding:6px; font-size:12px; margin-top:8px;" onclick="equipRarityFrame(${f.idx})">🔒 ROUE CADRES</button>
+            </div>
+        `).join('');
+
+        document.getElementById('admin-wheel-controls').innerHTML = `
+            <select id="adm-rig-coins" style="padding:6px; border-radius:8px; background:#0f172a; color:white; font-weight:bold;">
+                <option value="-1">🪙 Roue BlocBits : Aléatoire</option>
+                ${WHEEL_COINS_DATA.map((c, i) => `<option value="${i}">Forcer : ${c.label} BlocBits</option>`).join('')}
+            </select>
+            <button class="resume-btn" style="padding:6px 10px; font-size:12px;" onclick="adminRigWheel('coins')">APPLIQUER</button>
+            <select id="adm-rig-frames" style="padding:6px; border-radius:8px; background:#0f172a; color:white; font-weight:bold;">
+                <option value="-1">🖼️ Roue Cadres : Aléatoire</option>
+                ${WHEEL_FRAMES_DATA.map((f, i) => `<option value="${i}">Forcer : ${f.label} (x${f.mult})</option>`).join('')}
+            </select>
+            <button class="resume-btn" style="padding:6px 10px; font-size:12px; background:#ff007f; color:white;" onclick="adminRigWheel('frames')">FORCER / OBTENIR</button>
+        `;
+
+        drawFortuneWheel();
+        drawAllThumbnails();
+        saveAll();
+        renderFriends();
+        renderDailyChests();
+        updateAbuseTimer();
+        // --- OPTION ADMIN : RESERVER LES ACHATS EN $ A MAHDI ---
+        let adminOnlyDollar = localStorage.getItem('blocland_admin_only_usd') !== 'false';
+
+        document.querySelector('#admin-modal .modal-box').insertAdjacentHTML('beforeend', `
+            <div style="background:rgba(255,255,255,0.07); padding:10px; border-radius:12px; margin-top:10px; border:1px solid #38bdf8;">
+                <label style="font-weight:900; font-size:13px; cursor:pointer; display:flex; align-items:center; gap:8px;">
+                    <input type="checkbox" id="chk-admin-only-usd" ${adminOnlyDollar ? 'checked' : ''} onchange="toggleAdminOnlyUSD(this.checked)" style="width:18px; height:18px;">
+                    💳 Réserver les achats en vrai argent ($0.15 / $2.99) uniquement à l'Admin Mahdi
+                </label>
+            </div>
+        `);
+
+        function toggleAdminOnlyUSD(val) {
+            adminOnlyDollar = val;
+            localStorage.setItem('blocland_admin_only_usd', val);
+        }
+
+        const origSpinRealMoney = spinRealMoney;
+        spinRealMoney = function(qty, price) {
+            const currentPseudo = (localStorage.getItem('blocland_pseudo') || 'Mahdi').trim().toUpperCase();
+            if (adminOnlyDollar && currentPseudo !== 'MAHDI' && currentPseudo !== 'MHD') {
+                alert("🔒 Les achats en vrai argent ($) sont réservés à l'Admin en mode local. Utilise tes BlocBits !");
+                return;
+            }
+            origSpinRealMoney(qty, price);
+        };
+        // --- RENOMMAGE AUTOMATIQUE DU 3E JEU EN NEON CANDY CRUSH ---
+        document.querySelectorAll('.game-info span').forEach(sp => {
+            if (sp.innerText.trim() === 'Core Keeper Mines') sp.innerText = 'Neon Candy Crush';
+        });
+
+        const candyThumb = document.getElementById('thumb-core');
+        if (candyThumb) {
+            const c = candyThumb.getContext('2d');
+            c.fillStyle = '#19082e'; c.fillRect(0, 0, 300, 170);
+            const cols = ['#ff007f', '#00e5ff', '#ffca28', '#00e676', '#a855f7'];
+            for (let r = 0; r < 3; r++) {
+                for (let col = 0; col < 5; col++) {
+                    c.fillStyle = cols[(r + col) % cols.length];
+                    c.beginPath(); c.arc(70 + col * 40, 68 + r * 33, 13, 0, Math.PI * 2); c.fill();
+                    c.fillStyle = 'rgba(255,255,255,0.35)';
+                    c.beginPath(); c.arc(66 + col * 40, 64 + r * 33, 4, 0, Math.PI * 2); c.fill();
+                }
+            }
+            c.font = '900 19px Segoe UI'; c.textAlign = 'center';
+            c.fillStyle = '#ff007f'; c.fillText('NEON CANDY CRUSH', 150, 30);
+        }
+        // --- RENOMMAGE DU 4E JEU EN NEON GEOMETRY DASH ---
+        document.querySelectorAll('.game-info span').forEach(sp => {
+            if (sp.innerText.trim() === 'Terraria Block World') sp.innerText = 'Neon Geometry Dash';
+        });
+
+        const dashThumb = document.getElementById('thumb-terraria');
+        if (dashThumb) {
+            const c = dashThumb.getContext('2d');
+            c.fillStyle = '#1d4ed8'; c.fillRect(0, 0, 300, 170);
+            c.fillStyle = '#070b1e'; c.fillRect(0, 130, 300, 40);
+            c.strokeStyle = '#ffffff'; c.lineWidth = 3;
+            c.beginPath(); c.moveTo(0, 130); c.lineTo(300, 130); c.stroke();
+            c.fillStyle = '#00ff00'; c.fillRect(55, 92, 36, 36); c.strokeRect(55, 92, 36, 36);
+            c.fillStyle = '#05050a';
+            c.beginPath(); c.moveTo(175, 130); c.lineTo(195, 94); c.lineTo(215, 130); c.closePath();
+            c.fill(); c.stroke();
+            c.font = '900 18px Segoe UI'; c.textAlign = 'center';
+            c.fillStyle = '#ffca28'; c.fillText('NEON GEOMETRY DASH', 150, 32);
+        }
+        // --- RENOMMAGE DU 5E JEU EN NEON TOWER OBBY ---
+        document.querySelectorAll('.game-info span').forEach(sp => {
+            if (sp.innerText.trim() === 'BoxBoy Neon Puzzle') sp.innerText = 'Neon Tower Obby';
+        });
+        const obbyThumb = document.getElementById('thumb-boxboy');
+        if (obbyThumb) {
+            const c = obbyThumb.getContext('2d');
+            c.fillStyle = '#07070f'; c.fillRect(0, 0, 300, 170);
+            c.fillStyle = '#b829ff'; c.fillRect(60, 115, 70, 12); c.fillRect(170, 82, 70, 12);
+            c.fillStyle = '#00ff66'; c.fillRect(105, 50, 65, 12);
+            c.fillStyle = '#00f3ff'; c.fillRect(125, 24, 24, 24);
+            c.fillStyle = 'rgba(255, 0, 85, 0.85)'; c.fillRect(0, 145, 300, 25);
+            c.font = '900 19px Segoe UI'; c.textAlign = 'center'; c.fillStyle = '#ffd700'; c.fillText('NEON TOWER OBBY', 150, 22);
+        }
+    </script>
+</body>
+</html>
